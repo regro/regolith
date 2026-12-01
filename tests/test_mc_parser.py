@@ -20,7 +20,7 @@ DOCUMENT = """# Mission control — Adib Kabir
 - 1.1  get clean PDFs  ^a8s8ec  (carried since 2026Q2)
 - 1.2  ~~a fitting recipe~~  ^dab3ap
 
-## Week of 2026-09-07
+## By Mon 2026-09-07
 
 - [ ] 1.1.1  reprocess the September data  ^66e5ty
   - [x] ~~re-integrate the images~~  ^bfvvj6
@@ -181,14 +181,14 @@ def test_a_sub_task_on_deck_hangs_under_the_task_above_it():
         ),
         # C2: a task in two weeks, expect no refusal, since that is a roll
         (
-            "## Week of 2026-09-14\n\n- [ ] 1.1.1  a task  ^66e5ty\n",
-            "## Week of 2026-09-07\n\n- [ ] 1.1.1  a task  ^66e5ty\n",
+            "## By Mon 2026-09-14\n\n- [ ] 1.1.1  a task  ^66e5ty\n",
+            "## By Mon 2026-09-07\n\n- [ ] 1.1.1  a task  ^66e5ty\n",
             None,
         ),
         # C3: a task in a week and on deck, expect no refusal, since on deck is
         # a week not chosen yet and that is a roll too
         (
-            "## Week of 2026-09-07\n\n- [ ] 1.1.1  a task  ^66e5ty\n",
+            "## By Mon 2026-09-07\n\n- [ ] 1.1.1  a task  ^66e5ty\n",
             "## On-deck tasks\n\n- [ ] 1.1.1  a task  ^66e5ty\n",
             None,
         ),
@@ -220,7 +220,7 @@ def test_a_thing_is_in_one_place_at_a_time(first, second, expected_message):
     ],
 )
 def test_a_strike_finishes_a_task_even_without_the_box(line, expected_status):
-    text = "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n## Week of 2026-09-07\n\n" + line
+    text = "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n## By Mon 2026-09-07\n\n" + line
     assert parse_document(text)["tasks"][0]["status"] == expected_status
 
 
@@ -234,11 +234,55 @@ def test_a_task_belongs_to_the_task_it_is_written_under(read):
     assert "parent" not in by_id["66e5ty"]
 
 
-def test_a_task_is_due_in_the_week_it_is_written_under(read):
-    # Test that moving a task between week headings is what moves its due
-    # date, and that a task on deck has no week to be due in
-    weekly = [t for t in read["tasks"] if t["_id"] != "d3ck01"]
-    assert all(t["due_date"] == dt.date(2026, 9, 7) for t in weekly)
+def test_a_task_is_due_by_the_date_it_is_written_under(read):
+    # Test that moving a task between headings is what moves its due date,
+    # and that a task on deck has no date to be due by
+    dated = [t for t in read["tasks"] if t["_id"] != "d3ck01"]
+    assert all(t["due_date"] == dt.date(2026, 9, 7) for t in dated)
+
+
+@pytest.mark.parametrize(
+    "heading, expected_due_date",
+    [
+        # Test the date a heading says the tasks under it are due by
+        # C1: a heading as a build writes it, with the day, expect its date
+        pytest.param("## By Wed 2026-12-09", dt.date(2026, 12, 9), id="as-built"),
+        # C2: a heading changed by hand,
+        # 1. to a date with no day, expect the date
+        pytest.param("## By 2026-12-11", dt.date(2026, 12, 11), id="no-day"),
+        # 2. with the day spelled out and in small letters, expect the date
+        pytest.param("## by friday 2026-12-11", dt.date(2026, 12, 11), id="day-spelled-out"),
+        # C3: a week heading from before targets, expect the end of that week
+        pytest.param("## Week of 2026-11-18", dt.date(2026, 11, 25), id="old-week-heading"),
+    ],
+)
+def test_a_heading_says_the_date_tasks_are_due_by(heading, expected_due_date):
+    text = (
+        "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n"
+        f"{heading}\n\n- [ ] 1.1.1  a task  ^t1\n"
+    )
+    assert parse_document(text)["tasks"][0]["due_date"] == expected_due_date
+
+
+@pytest.mark.parametrize(
+    "heading, expected_message",
+    [
+        # Test a heading whose date cannot be believed.  A build writes the day
+        # from the date, so a day changed alone would quietly be changed back
+        # C1: a day that is not the day of the date, expect the document
+        # refused naming the day it is
+        pytest.param("## By Wed 2026-12-11", "2026-12-11 is a Friday, not Wed", id="wrong-day"),
+        # C2: a date that is not a date, expect the document refused
+        pytest.param("## By Wed 2026-12-32", "2026-12-32 is not a date", id="not-a-date"),
+    ],
+)
+def test_a_heading_with_a_wrong_date_is_refused(heading, expected_message):
+    text = (
+        "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n"
+        f"{heading}\n\n- [ ] 1.1.1  a task  ^t1\n"
+    )
+    with pytest.raises(DocumentError, match=expected_message):
+        parse_document(text)
 
 
 def test_something_typed_without_an_id_is_given_one(read):
@@ -263,7 +307,7 @@ COPIED = """# Mission control — Caden Myers
 - 1.1  separate the srreal from the srfit  ^g1
 - 1.2  add a few features  ^g1
 
-## Week of 2026-09-14
+## By Mon 2026-09-14
 
 - [ ] 1.1.1  a task  ^t1
 - [ ] 1.1.2  a task copied from it  ^t1
@@ -320,7 +364,7 @@ def test_two_lines_sharing_an_id_are_both_read(kind, expected_texts, collection)
         ),
         # C2: a goal copied into a week, where a line is a task
         (
-            "## Week of 2026-09-14\n\n- [ ] 1.1.1  get clean PDFs  ^a8s8ec",
+            "## By Mon 2026-09-14\n\n- [ ] 1.1.1  get clean PDFs  ^a8s8ec",
             r"line \d+: \^a8s8ec is the id of a goal written earlier.*read as a task",
         ),
     ],
@@ -363,7 +407,7 @@ def test_a_rolled_goal_in_the_archive_is_not_taken_for_a_copy():
     ],
 )
 def test_a_line_that_cannot_be_placed_says_which(line, expected_message):
-    text = "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n## Week of 2026-09-07\n\n" + line
+    text = "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n## By Mon 2026-09-07\n\n" + line
     with pytest.raises(DocumentError, match=expected_message):
         parse_document(text)
 
@@ -514,7 +558,7 @@ def test_a_project_with_nothing_written_under_it_has_no_description():
     assert "project_description" not in project
 
 
-HEAD = "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n## Week of 2026-09-07\n\n"
+HEAD = "## Projects\n\n1. **p**  ^p1\n\n## Goals — 2026Q3\n\n- 1.1  g  ^g1\n\n## By Mon 2026-09-07\n\n"
 
 
 @pytest.mark.parametrize(

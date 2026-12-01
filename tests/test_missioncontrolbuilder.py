@@ -13,7 +13,7 @@ from regolith.builders.missioncontrolbuilder import (
     mark_read,
     number_key,
 )
-from regolith.mc import WIDTH, as_a_date, parse_document, week_of
+from regolith.mc import WIDTH, as_a_date, by_heading, meeting_day, parse_document, target_date
 
 PROJECTS = [
     {
@@ -109,38 +109,56 @@ def documents():
 
 
 @pytest.mark.parametrize(
-    "date, week_start, expected_week",
+    "today, day, expected_target",
     [
-        # Test which week a date is rendered under, since a task is grouped by
-        # the week its due date falls in
-        # C1: a Monday, with weeks starting on Monday, expect itself
-        (dt.date(2026, 9, 7), None, dt.date(2026, 9, 7)),
-        # C2: midweek, expect the Monday before it
-        (dt.date(2026, 9, 9), None, dt.date(2026, 9, 7)),
-        # C3: the Sunday that ends the week, expect the same Monday
-        (dt.date(2026, 9, 13), None, dt.date(2026, 9, 7)),
-        # C4: the next Monday, expect the following week
-        (dt.date(2026, 9, 14), None, dt.date(2026, 9, 14)),
-        # C5: weeks starting on Wednesday, for a group that meets then,
-        # 1. a Wednesday, expect itself
-        (dt.date(2026, 10, 21), "wednesday", dt.date(2026, 10, 21)),
-        # 2. the Tuesday after, expect the same Wednesday
-        (dt.date(2026, 10, 27), "wednesday", dt.date(2026, 10, 21)),
-        # 3. the Monday before, expect the Wednesday of the week before
-        (dt.date(2026, 10, 19), "wednesday", dt.date(2026, 10, 14)),
-        # C6: the day written with a capital, as somebody types it, expect it read
-        (dt.date(2026, 10, 23), "Wednesday", dt.date(2026, 10, 21)),
+        # Test the date a task given out today is due by.  It is the first
+        # meeting day at least a week away, so nothing is due in two days
+        # C1: a group that meets on Wednesday,
+        # 1. given out on the Wednesday of a meeting, expect the next one
+        pytest.param(dt.date(2026, 12, 2), "wednesday", dt.date(2026, 12, 9), id="at-the-meeting"),
+        # 2. given out on the Monday before a meeting, expect the one after it
+        pytest.param(dt.date(2026, 11, 30), "wednesday", dt.date(2026, 12, 9), id="monday-before"),
+        # 3. given out on the Tuesday before a meeting, expect the one after it
+        pytest.param(dt.date(2026, 12, 1), "wednesday", dt.date(2026, 12, 9), id="tuesday-before"),
+        # 4. given out the Thursday after a meeting, expect the one after next
+        pytest.param(dt.date(2026, 12, 3), "wednesday", dt.date(2026, 12, 16), id="thursday-after"),
+        # C2: a group that has not said, expect a Monday at least a week away
+        pytest.param(dt.date(2026, 12, 2), None, dt.date(2026, 12, 14), id="default-monday"),
+        # C3: the day written with a capital, as somebody types it, expect it read
+        pytest.param(dt.date(2026, 12, 2), "Wednesday", dt.date(2026, 12, 9), id="capitalized-day"),
     ],
 )
-def test_week_of_places_a_date_in_its_week(date, week_start, expected_week):
-    assert week_of(date, week_start) == expected_week
+def test_target_date_is_a_meeting_at_least_a_week_away(today, day, expected_target):
+    assert target_date(today, day) == expected_target
 
 
-def test_a_week_cannot_start_on_a_day_that_is_not_one():
-    # Test a week start that is mistyped in regolithrc.json.  Expect an
-    # error saying which setting to fix, rather than weeks placed anywhere
-    with pytest.raises(ValueError, match="mission_control_week_start"):
-        week_of(dt.date(2026, 10, 21), "weds-ish")
+def test_a_meeting_day_that_is_not_a_day_is_refused():
+    # Test a meeting day that is mistyped in regolithrc.json.  Expect an
+    # error saying which setting to fix, rather than targets set anywhere
+    with pytest.raises(ValueError, match="mission_control_meeting_day"):
+        target_date(dt.date(2026, 10, 21), "weds-ish")
+
+
+@pytest.mark.parametrize(
+    "settings, expected_day",
+    [
+        # Test which runcontrol setting names the day a group meets
+        # C1: the meeting day set, expect it
+        pytest.param({"mission_control_meeting_day": "wednesday"}, "wednesday", id="meeting-day"),
+        # C2: only the old week start set, expect it still read
+        pytest.param({"mission_control_week_start": "thursday"}, "thursday", id="old-week-start"),
+        # C3: both set, expect the meeting day
+        pytest.param(
+            {"mission_control_meeting_day": "wednesday", "mission_control_week_start": "thursday"},
+            "wednesday",
+            id="both-set",
+        ),
+        # C4: neither set, expect None, which is the default
+        pytest.param({}, None, id="neither-set"),
+    ],
+)
+def test_meeting_day_is_read_from_the_runcontrol(settings, expected_day):
+    assert meeting_day(SimpleNamespace(**settings)) == expected_day
 
 
 @pytest.mark.parametrize(
@@ -265,22 +283,23 @@ def test_a_task_is_rendered_with_its_state_and_id(expected_line, documents):
     assert expected_line in documents["pliu"]
 
 
-def test_weeks_run_backwards_from_the_most_recent(documents):
-    # Test that the newest week is nearest the top, which is the order the
+def test_targets_run_backwards_from_the_latest(documents):
+    # Test that the latest target is nearest the top, which is the order the
     # meeting reads in
     doc = documents["pliu"]
-    assert doc.index("## Week of 2026-09-07") < doc.index("## Week of 2026-08-31")
+    assert doc.index("## By Fri 2026-09-11") < doc.index("## By Fri 2026-09-04")
 
 
-def test_weeks_start_on_the_day_the_group_says():
-    # Test a group whose week turns over on Wednesday.  Expect a task due on a
-    # Friday under the Wednesday before it, rather than the Monday
+def test_a_task_is_under_the_date_it_is_due_by():
+    # Test a group that meets on Wednesday, with tasks due on a Friday, as
+    # when somebody has changed a heading's date by hand.  Expect them under
+    # that Friday, not moved to a meeting day
     builder = MissionControlBuilder.__new__(MissionControlBuilder)
     builder.gtx = {"mc_projects": PROJECTS, "mc_goals": GOALS, "mc_tasks": TASKS}
-    builder.week_start = "wednesday"
+    builder.meeting_day = "wednesday"
     doc = "\n".join(builder.documents()["pliu"])
-    assert "## Week of 2026-09-09" in doc
-    assert "## Week of 2026-09-07" not in doc
+    assert "## By Fri 2026-09-11" in doc
+    assert "## By Wed 2026-09-09" not in doc
 
 
 def test_nobody_has_to_type_the_numbers_or_the_ids(documents):
@@ -726,11 +745,10 @@ def test_every_section_is_written_even_with_nothing_in_it():
         "people": [],
     }
     document = "\n".join(builder.documents()["pliu"])
-    monday = week_of(dt.date.today()).isoformat()
     for heading in [
         "## Projects",
         "## Goals — ",
-        f"## Week of {monday}",
+        f"## {by_heading(target_date(dt.date.today()))}",
         "## On-deck tasks",
         "## Wishlist goals",
         "## Archive",

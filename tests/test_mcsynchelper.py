@@ -11,7 +11,7 @@ from regolith.database import connect
 from regolith.fsclient import dump_yaml, load_yaml
 from regolith.helpers.mcsynchelper import brief
 from regolith.main import main
-from regolith.mc import week_of
+from regolith.mc import by_heading, target_date
 from regolith.runcontrol import DEFAULT_RC, filter_databases, load_rcfile
 
 DOCUMENT = """# Mission control — Pei Liu
@@ -25,7 +25,7 @@ DOCUMENT = """# Mission control — Pei Liu
 
 - 1.1  a goal  ^mcg001
 
-## Week of 2026-09-07
+## By Mon 2026-09-07
 
 - [ ] 1.1.1  a task  ^mct001
 """
@@ -124,7 +124,7 @@ def stored(where, collection, _id):
         # the goal held
         (
             lambda t: t.replace(
-                "## Goals — 2026Q3\n\n- 1.1  a goal  ^mcg001\n\n## Week of 2026-09-07\n\n",
+                "## Goals — 2026Q3\n\n- 1.1  a goal  ^mcg001\n\n## By Mon 2026-09-07\n\n",
                 "## Goals — 2026Q3\n\n## Wishlist goals\n\n- 1.1  a goal  ^mcg001\n\n## On-deck tasks\n\n",
             ),
             "mc_goals",
@@ -136,8 +136,8 @@ def stored(where, collection, _id):
         # expect it on deck and still of its goal
         (
             lambda t: t.replace(
-                "## Week of 2026-09-07\n\n- [ ] 1.1.1  a task  ^mct001\n",
-                "## Week of 2026-09-07\n\n## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n",
+                "## By Mon 2026-09-07\n\n- [ ] 1.1.1  a task  ^mct001\n",
+                "## By Mon 2026-09-07\n\n## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n",
             ),
             "mc_tasks",
             "mct001",
@@ -434,9 +434,9 @@ def test_a_task_copied_into_the_coming_week_is_rolled(mc_repo, capsys):
     # take the old line out rather than refuse the document.
     repo, mcdir = mc_repo
     path = mcdir / "pei.md"
-    old_week = "## Week of 2026-09-07"
+    old_week = "## By Mon 2026-09-07"
     path.write_text(
-        path.read_text().replace(old_week, f"## Week of 2026-09-14\n\n- [ ] 1.1.1  a task  ^mct001\n\n{old_week}")
+        path.read_text().replace(old_week, f"## By Mon 2026-09-14\n\n- [ ] 1.1.1  a task  ^mct001\n\n{old_week}")
     )
 
     main(["helper", "u-mcsync"])
@@ -487,16 +487,16 @@ def ask_for_a_todo(tmp_path, mcdir, task_text):
 
 def test_a_person_in_braces_is_given_a_todo(mc_repo, capsys):
     # Test a todo asked for in a task.  Expect the person in braces to be given
-    # the sentence before them, assigned by whoever's document it is and due a
-    # week after the week the task is under, and the task to say so
+    # the sentence before them, assigned by whoever's document it is and due
+    # by the date the task is, and the task to say so
     tmp_path, mcdir = mc_repo
     ask_for_a_todo(tmp_path, mcdir, "a task. Send Pei the data {sbillinge}")
     main(["helper", "u-mcsync"])
-    assert 'made a todo for sbillinge, due 2026-09-14: "Send Pei the data"' in capsys.readouterr().out
+    assert 'made a todo for sbillinge, due 2026-09-07: "Send Pei the data"' in capsys.readouterr().out
     [todo] = load_yaml(tmp_path / "db" / "todos.yaml")["sbillinge"]["todos"]
     expected_todo = {
         "description": "Send Pei the data",
-        "due_date": dt.date(2026, 9, 14),
+        "due_date": dt.date(2026, 9, 7),
         "deadline": False,
         "duration": 30.0,
         "importance": 2,
@@ -552,7 +552,7 @@ def test_a_task_reworded_does_not_ask_again(mc_repo):
         (
             ["--dry-run"],
             "Send Pei the data {sbillinge}",
-            'would make a todo for sbillinge, due 2026-09-14: "Send Pei the data"',
+            'would make a todo for sbillinge, due 2026-09-07: "Send Pei the data"',
         ),
         # C2: somebody with no todos, expect it to say so and how to fix it
         (
@@ -708,10 +708,10 @@ def test_a_task_pasted_down_and_back_up_keeps_its_record(mc_repo):
     # on deck; pasted back into a week, it is the same task due that week
     repo, mcdir = mc_repo
     path = mcdir / "pei.md"
-    week = "## Week of 2026-09-07\n\n- [ ] 1.1.1  a task  ^mct001\n"
+    week = "## By Mon 2026-09-07\n\n- [ ] 1.1.1  a task  ^mct001\n"
     path.write_text(
         path.read_text().replace(
-            week, "## Week of 2026-09-07\n\n## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n"
+            week, "## By Mon 2026-09-07\n\n## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n"
         )
     )
     main(["helper", "u-mcsync"])
@@ -724,7 +724,7 @@ def test_a_task_pasted_down_and_back_up_keeps_its_record(mc_repo):
     built = path.read_text()
     assert "## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001" in built
 
-    this_week = f"## Week of {week_of(dt.date.today()).isoformat()}\n"
+    this_week = f"## {by_heading(target_date(dt.date.today()))}\n"
     assert this_week in built
     path.write_text(
         built.replace("## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n", "## On-deck tasks\n").replace(
@@ -734,7 +734,7 @@ def test_a_task_pasted_down_and_back_up_keeps_its_record(mc_repo):
     main(["helper", "u-mcsync"])
     task = stored(mc_repo, "mc_tasks", "mct001")
     assert task["status"] == "active"
-    assert task["due_date"] == week_of(dt.date.today())
+    assert task["due_date"] == target_date(dt.date.today())
     assert str(task["first_due_date"]) == "2026-09-07"
 
 

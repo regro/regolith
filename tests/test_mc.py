@@ -381,7 +381,7 @@ BUILT = """# Mission control — Simon Billinge
 
 - 1.1  a stored goal  ^g1
 
-## Week of 2026-09-07
+## By Mon 2026-09-07
 
 - [ ] 1.1.1  a stored task  ^t1
 

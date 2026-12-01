@@ -27,10 +27,12 @@ from regolith.mc import (
     UNASSIGNED,
     DocumentError,
     as_a_date,
+    by_heading,
     display_name,
     document_name,
     in_the_group,
     led_by,
+    meeting_day,
     normal_periods,
     of_no_goal,
     parse_document,
@@ -38,8 +40,8 @@ from regolith.mc import (
     period_of,
     retired,
     struck,
+    target_date,
     unassigned,
-    week_of,
     would_lose,
     wrap,
 )
@@ -316,9 +318,9 @@ class MissionControlBuilder(BuilderBase):
     # mc.DEFAULT_PERIODS gives, and stands for a builder made without a
     # runcontrol, as the sync helper makes one to name documents with.
     periods = None
-    # the day a week starts on, which a group says in regolithrc.json.  None
-    # is Monday
-    week_start = None
+    # the day a group meets and its tasks are due on, which it says in
+    # regolithrc.json.  None is Monday
+    meeting_day = None
     # whose documents to write.  None is everybody in the group, which is the
     # point: a group of any age has more people who have left than people in
     # it, and nobody wants to read through the documents of both.
@@ -341,7 +343,7 @@ class MissionControlBuilder(BuilderBase):
         # group says in regolithrc.json and which decides both the period a new
         # goal belongs to and the order the archive reads in
         self.periods = getattr(rc, "mission_control_periods", None)
-        self.week_start = getattr(rc, "mission_control_week_start", None)
+        self.meeting_day = meeting_day(rc)
         self.only_people = getattr(rc, "people", None)
         self.build_all = bool(getattr(rc, "build_all", False))
         self.keep_finished_days = getattr(rc, "mission_control_keep_finished_days", KEEP_FINISHED_DAYS)
@@ -592,7 +594,7 @@ class MissionControlBuilder(BuilderBase):
         lines = [f"# Mission control — {self.display_name(person)}", ""]
         lines += self.render_projects(projects)
         lines += self.render_goals(goals, goal_number)
-        lines += self.render_weeks(weekly, goal_number, order)
+        lines += self.render_due(weekly, goal_number, order)
         lines += self.render_on_deck(held, goal_number, order)
         lines += self.render_bucket("Wishlist goals", goals, goal_number, "wishlist")
         lines += self.render_archive(goals, goal_number, done)
@@ -714,13 +716,16 @@ class MissionControlBuilder(BuilderBase):
         lines.append("")
         return lines
 
-    def render_weeks(self, tasks, goal_number, order=()):
-        """Return the lines of one section per week that has tasks.
+    def render_due(self, tasks, goal_number, order=()):
+        """Return the lines of one section per date tasks are due by.
 
-        A task with no parent is one of the week's tasks and the rest
-        hang under it, indented, as deep as they were written.  A week
-        is chosen by the due date of the task at the top, so a sub task
-        stays with the one it belongs to.
+        A task with no parent heads its section and the rest hang under
+        it, indented, as deep as they were written.  The section is
+        chosen by the due date of the task at the top, so a sub task
+        stays with the one it belongs to.  A date is used as it is, so a
+        heading changed by hand to a date of somebody's choosing stays.
+        There is always a section for the date a task given out today
+        would be due by, for writing the next tasks into.
         """
         shown = {task["_id"] for task in tasks}
         children = defaultdict(list)
@@ -729,17 +734,17 @@ class MissionControlBuilder(BuilderBase):
             # than hanging off something that is no longer there
             parent = task.get("parent")
             children[parent if parent in shown else None].append(task)
-        by_week = defaultdict(list)
+        by_date = defaultdict(list)
         for task in children[None]:
             due = as_a_date(task.get("due_date"))
             if due is not None:
-                by_week[week_of(due, self.week_start)].append(task)
+                by_date[due].append(task)
         lines = []
-        by_week.setdefault(week_of(dt.date.today(), self.week_start), [])
-        for start in sorted(by_week, reverse=True):
-            lines += [f"## Week of {start.isoformat()}", ""]
+        by_date.setdefault(target_date(dt.date.today(), self.meeting_day), [])
+        for due in sorted(by_date, reverse=True):
+            lines += [f"## {by_heading(due)}", ""]
             counts = defaultdict(int)
-            roots = in_document_order(by_week[start], order, lambda t: t["_id"])
+            roots = in_document_order(by_date[due], order, lambda t: t["_id"])
             for task in sorted(roots, key=lambda t: number_key(goal_number[t["goal"]])):
                 counts[task["goal"]] += 1
                 number = f"{goal_number[task['goal']]}.{counts[task['goal']]}"
