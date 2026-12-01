@@ -44,42 +44,72 @@ def short_id(taken=(), length=ID_LENGTH):
             return candidate
 
 
-# The day a week starts on, for a group that has not said.  A group whose week
-# turns over on its group meeting says so in regolithrc.json under
-# mission_control_week_start, as the name of the day.
+# The day tasks are due on, for a group that has not said.  A group that
+# reports out at a group meeting says which day that is in regolithrc.json
+# under mission_control_meeting_day, as the name of the day.
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
-DEFAULT_WEEK_START = "monday"
+DAY_ABBREVIATIONS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+DEFAULT_MEETING_DAY = "monday"
+# how far ahead the default target is at least.  Nothing given out at a
+# meeting should be due in two days' time
+TARGET_LEAD_DAYS = 7
 
 
-def week_of(date, week_start=None):
-    """Return the first day of the week a date falls in.
+def meeting_day(rc):
+    """Return the name of the day a group's tasks are due on, as its
+    runcontrol says, or None when it does not say.
+
+    ``mission_control_week_start`` was the name before targets replaced
+    weeks, and is still read.
+    """
+    return getattr(rc, "mission_control_meeting_day", None) or getattr(rc, "mission_control_week_start", None)
+
+
+def _weekday(day):
+    """Return the number of a day named in the runcontrol."""
+    name = (day or DEFAULT_MEETING_DAY).strip().lower()
+    if name not in WEEKDAYS:
+        raise ValueError(
+            f"The meeting day is set to {day!r}, which is not a day of the week. "
+            f"Please set mission_control_meeting_day in regolithrc.json to the name of a day, "
+            f"such as wednesday."
+        )
+    return WEEKDAYS.index(name)
+
+
+def target_date(today, day=None):
+    """Return the date a task given out today is due by, unless somebody
+    says otherwise.
+
+    It is the first meeting day at least a week away, so a task given
+    out at a meeting is due at the next one, and one given out a few
+    days before a meeting is due at the one after.
 
     Parameters
     ----------
-    date : datetime.date
-        The date to place.
-    week_start : str, optional
-        The name of the day a week starts on, e.g. ``wednesday``.  The
+    today : datetime.date
+        The date the task is given out.
+    day : str, optional
+        The name of the day the group meets, e.g. ``wednesday``.  The
         default is Monday.
 
     Returns
     -------
     datetime.date
-        The first day of that week.
+        The date the task is due by.
 
     Raises
     ------
     ValueError
-        When the day a week starts on is not the name of a day.
+        When the meeting day is not the name of a day.
     """
-    day = (week_start or DEFAULT_WEEK_START).strip().lower()
-    if day not in WEEKDAYS:
-        raise ValueError(
-            f"The week is set to start on {week_start!r}, which is not a day of the week. "
-            f"Please set mission_control_week_start in regolithrc.json to the name of a day, "
-            f"such as wednesday."
-        )
-    return date - dt.timedelta(days=(date.weekday() - WEEKDAYS.index(day)) % 7)
+    earliest = today + dt.timedelta(days=TARGET_LEAD_DAYS)
+    return earliest + dt.timedelta(days=(_weekday(day) - earliest.weekday()) % 7)
+
+
+def by_heading(date):
+    """Return the heading of the section of tasks due by a date."""
+    return f"By {DAY_ABBREVIATIONS[date.weekday()]} {date.isoformat()}"
 
 
 # When the periods of the year begin, for a group that has not said.  Most
@@ -502,7 +532,57 @@ HELD_HEADINGS = {
 # it is not of one yet
 UNASSIGNED_PROJECT = "tbd"
 UNASSIGNED_GOAL = "tbd"
+BY_HEADING = re.compile(r"^By\s+(?:(?P<day>[A-Za-z]+)\s+)?(?P<date>\d{4}-\d{2}-\d{2})$", re.IGNORECASE)
+# The heading a section of tasks had before it said a target.  It named the
+# first day of a week, and its tasks were due by the end of it, so a
+# document written then still reads the way it was meant.
 WEEK_HEADING = re.compile(r"^Week of\s+(?P<start>\d{4}-\d{2}-\d{2})$")
+WEEK_DAYS = 7
+
+
+def due_by(heading, number):
+    """Return the date a ``By`` heading says its tasks are due by.
+
+    The day of the week is optional, so a date can be changed by hand
+    without working out what day it falls on.  When the day is given it
+    has to agree with the date: a build writes the day from the date, so
+    a day changed on its own would be quietly undone.
+
+    Parameters
+    ----------
+    heading : re.Match
+        The heading, matched by ``BY_HEADING``.
+    number : int
+        The number of the heading's line, for saying where a problem is.
+
+    Returns
+    -------
+    datetime.date
+        The date the tasks are due by.
+
+    Raises
+    ------
+    DocumentError
+        When the date is not a date, or the day is not the day it falls on.
+    """
+    try:
+        date = dt.date.fromisoformat(heading.group("date"))
+    except ValueError:
+        raise DocumentError(
+            f"line {number}: {heading.group('date')} is not a date. "
+            f"Please write the date the tasks are due by as year-month-day, such as 2026-12-09"
+        )
+    day = heading.group("day")
+    if day is None:
+        return date
+    named = day.strip().lower()[:3]
+    actual = DAY_ABBREVIATIONS[date.weekday()]
+    if named != actual.lower():
+        raise DocumentError(
+            f"line {number}: {date.isoformat()} is a {WEEKDAYS[date.weekday()].capitalize()}, not {day}. "
+            f"Please change the day or the date so they agree, or leave the day out and only give the date"
+        )
+    return date
 
 
 def read_text(raw):
@@ -760,7 +840,7 @@ class _Reader:
         self.tasks = []
         self.section = None
         self.period = None
-        self.week = None
+        self.due = None
         self.by_number = {}
         self.stack = []
         self.goal_stack = []
@@ -845,7 +925,7 @@ class _Reader:
         """Take one line of the document."""
         heading = HEADING.match(line)
         if heading:
-            self.enter(heading.group(1), heading.group(2))
+            self.enter(heading.group(1), heading.group(2), number)
             return
         if not line.strip():
             return
@@ -853,10 +933,10 @@ class _Reader:
             return
         if self.section in ("goals", "wishlist", "archive") and self.goal(line, number):
             return
-        if self.section in ("week", "on-deck") and self.task(line, number):
+        if self.section in ("due", "on-deck") and self.task(line, number):
             return
 
-    def enter(self, hashes, title):
+    def enter(self, hashes, title, number):
         """Note which section of the document we have reached."""
         if len(hashes) == 1:
             self.person = title.split("—")[-1].strip()
@@ -864,6 +944,7 @@ class _Reader:
         self.stack = []
         self.goal_stack = []
         goals = GOALS_HEADING.match(title)
+        by = BY_HEADING.match(title)
         week = WEEK_HEADING.match(title)
         if title == "Projects":
             self.section = "projects"
@@ -871,9 +952,12 @@ class _Reader:
             # a goals heading inside the archive is a period that has passed
             self.section = "archive" if self.section == "archive" else "goals"
             self.period = goals.group("period")
+        elif by:
+            self.section = "due"
+            self.due = due_by(by, number)
         elif week:
-            self.section = "week"
-            self.week = dt.date.fromisoformat(week.group("start"))
+            self.section = "due"
+            self.due = dt.date.fromisoformat(week.group("start")) + dt.timedelta(days=WEEK_DAYS)
         elif title.lower() in HELD_HEADINGS:
             self.section = HELD_HEADINGS[title.lower()]
         elif title == "Archive":
@@ -1007,7 +1091,7 @@ class _Reader:
             "text": text,
         }
         if not held:
-            task["due_date"] = self.week
+            task["due_date"] = self.due
         while self.stack and self.stack[-1][0] >= indent:
             self.stack.pop()
         if self.stack:
@@ -1047,8 +1131,8 @@ class _Reader:
     def place(self):
         """Return where the reader is, and whether that is a holding
         section."""
-        if self.section == "week":
-            return f"the week of {self.week.isoformat()}", False
+        if self.section == "due":
+            return f"the tasks due by {self.due.isoformat()}", False
         if self.section == "goals":
             return f"Goals — {self.period}", False
         if self.section == "on-deck":
@@ -1095,7 +1179,7 @@ class _Reader:
 
 HELD = ("on-deck", "wishlist")
 # the sections a task is written in, between which a copy is a roll
-TASK_SECTIONS = {"week", "on-deck"}
+TASK_SECTIONS = {"due", "on-deck"}
 OPEN = ("proposed", "active")
 
 
@@ -1185,7 +1269,7 @@ def adopt(read, existing, claimed, elsewhere=None):
     return {}
 
 
-def changes(parsed, person, existing, today=None, elsewhere=None, periods=None, week_start=None):
+def changes(parsed, person, existing, today=None, elsewhere=None, periods=None, meeting_day=None):
     """Return the records a document says to write, and the ids to drop.
 
     Nothing is deleted.  A line somebody removed sets the record's status
@@ -1213,9 +1297,9 @@ def changes(parsed, person, existing, today=None, elsewhere=None, periods=None, 
     periods : dict, optional
         The periods as ``{name: "MM-DD"}``, which say how a period's
         name is spelled.  The default is semesters.
-    week_start : str, optional
-        The name of the day a week starts on, which says the week a task
-        typed on deck is due in.  The default is Monday.
+    meeting_day : str, optional
+        The name of the day the group meets, which says the date a task
+        typed on deck is due by.  The default is Monday.
 
     Returns
     -------
@@ -1290,7 +1374,7 @@ def changes(parsed, person, existing, today=None, elsewhere=None, periods=None, 
         record.update({k: v for k, v in read.items() if k != "status"})
         record["status"] = settled_status(read["status"], was.get("status"))
         record.setdefault("goal", UNASSIGNED_GOAL)
-        record.setdefault("due_date", week_of(today, week_start))
+        record.setdefault("due_date", target_date(today, meeting_day))
         record.setdefault("first_due_date", record["due_date"])
         _close(record, was, today)
         writes["mc_tasks"].append(record)

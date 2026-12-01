@@ -190,20 +190,21 @@ The order the periods are given in does not matter, since they are put in the
 order they come round by the dates. That order is what mission control sorts an
 archive by, rather than the letters of the names, which do not agree with it.
 
-``mission_control_week_start``
-==============================
-The day of the week a mission control week starts on, by name. Each week of
-tasks is headed with the date of this day, and a build adds a new, empty week
-when this day comes round. If none is provided it defaults to ``monday``. A
-group that meets on Wednesdays, and plans the week from that meeting, says:
+``mission_control_meeting_day``
+===============================
+The day of the week a group meets and reports out on, by name. A new mission
+control task is due by the first meeting day at least a week away, and a build
+always has a section of tasks headed with that date, ready to be written into.
+If none is provided it defaults to ``monday``. A group that meets on
+Wednesdays says:
 
 .. code-block:: json
 
-    "mission_control_week_start": "wednesday"
+    "mission_control_meeting_day": "wednesday"
 
-Changing it moves every task to the week its due date falls in under the new
-start, so the tasks of the week the change is made in show up under the week
-before it, ready to be rolled into the new week.
+Changing it changes the date new tasks are due by. Tasks already given a date
+keep it. ``mission_control_week_start``, its name before tasks had target
+dates, is still read when this is not set.
 
 ``mission_control_also_build``
 ==============================

@@ -4,7 +4,7 @@ import datetime as dt
 
 import pytest
 
-from regolith.mc import adopt, changes, settled_status, week_of
+from regolith.mc import adopt, changes, settled_status, target_date
 
 SEMESTERS = {"spring": "01-01", "summer": "06-01", "fall": "09-01"}
 
@@ -140,23 +140,23 @@ def on_deck(**kw):
     [
         # Test what a task on deck is of and when it is due.  The line says
         # nothing about either, so a task pasted down keeps its goal and its
-        # dates, and a new one is of no goal, of the person, and due the week
-        # it was read
+        # dates, and a new one is of no goal, of the person, and due by the
+        # default target of the day it was read
         # C1: a stored task, expect its goal and dates kept
         (
             [on_deck()],
             [{"_id": "t1", "goal": "g1", "due_date": dt.date(2026, 9, 7), "first_due_date": dt.date(2026, 9, 7)}],
             {"t1": ("g1", None, dt.date(2026, 9, 7), dt.date(2026, 9, 7))},
         ),
-        # C2: a new task, expect it of no goal, of the person, due this week
-        ([on_deck(_id="t-new")], [], {"t-new": ("tbd", "pliu", week_of(TODAY), week_of(TODAY))}),
+        # C2: a new task, expect it of no goal, of the person, due by the default target
+        ([on_deck(_id="t-new")], [], {"t-new": ("tbd", "pliu", target_date(TODAY), target_date(TODAY))}),
         # C3: a new piece under a stored task, expect it of that task's goal
         (
             [on_deck(), on_deck(_id="t-piece", parent="t1")],
             [{"_id": "t1", "goal": "g1", "due_date": dt.date(2026, 9, 7), "first_due_date": dt.date(2026, 9, 7)}],
             {
                 "t1": ("g1", None, dt.date(2026, 9, 7), dt.date(2026, 9, 7)),
-                "t-piece": ("g1", None, week_of(TODAY), week_of(TODAY)),
+                "t-piece": ("g1", None, target_date(TODAY), target_date(TODAY)),
             },
         ),
     ],
@@ -170,13 +170,14 @@ def test_a_task_on_deck_keeps_its_goal_or_is_of_none(tasks, stored_tasks, expect
     assert all(t["status"] == "on-deck" for t in writes["mc_tasks"])
 
 
-def test_a_new_task_on_deck_is_due_in_the_week_the_group_keeps():
-    # Test a new task on deck for a group whose week starts on Wednesday.
-    # Expect it due the Wednesday before the Sunday it was read, not the Monday
+def test_a_new_task_on_deck_is_due_on_the_day_the_group_meets():
+    # Test a new task on deck, read on a Sunday, for a group that meets on
+    # Wednesday.  Expect it due by the first Wednesday at least a week away,
+    # not by the Monday
     writes, _ = changes(
-        parsed(tasks=[on_deck(_id="t-new")]), "pliu", existing(), today=TODAY, week_start="wednesday"
+        parsed(tasks=[on_deck(_id="t-new")]), "pliu", existing(), today=TODAY, meeting_day="wednesday"
     )
-    assert writes["mc_tasks"][0]["due_date"] == dt.date(2026, 9, 16)
+    assert writes["mc_tasks"][0]["due_date"] == dt.date(2026, 9, 30)
 
 
 def test_something_newly_typed_is_written():

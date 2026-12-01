@@ -28,6 +28,7 @@ from regolith.mc import (
     document_name,
     in_the_group,
     led_by,
+    meeting_day,
     of_no_goal,
     parse_document,
     period_of,
@@ -44,9 +45,8 @@ COLLECTIONS = ("mc_projects", "mc_goals", "mc_tasks")
 # a document that has lost more than this share of what it held is more
 # likely to be damaged than edited
 DROP_SHARE = 1 / 3
-# what a todo made from a task in a document is given.  It is due a week
-# after the week the task is under
-TODO_DAYS = 7
+# what a todo made from a task in a document is given.  It is due by the
+# date the task is
 TODO_DURATION = 30.0
 TODO_IMPORTANCE = 2
 # how much of a line the sync quotes when naming it
@@ -401,7 +401,7 @@ class MCSyncHelper(DbHelperBase):
             existing,
             elsewhere=self.everything(),
             periods=getattr(rc, "mission_control_periods", None),
-            week_start=getattr(rc, "mission_control_week_start", None),
+            meeting_day=meeting_day(rc),
         )
         if not self.copies_are_settled(path, parsed):
             return
@@ -465,7 +465,7 @@ class MCSyncHelper(DbHelperBase):
 
         Somebody named in braces in a task, ``{sbillinge}``, is given the
         sentence before the braces as a todo, assigned by whoever's
-        document it is and due a week after the week the task is under.
+        document it is and due by the date the task is.
         A task records the todos it has made, so however often it is
         read, somebody named in it once is given one todo, and somebody
         named twice is given two.  The task is changed here for that.
@@ -515,7 +515,7 @@ class MCSyncHelper(DbHelperBase):
                 todo = {
                     "description": said,
                     "uuid": get_uuid(),
-                    "due_date": due + dt.timedelta(days=TODO_DAYS),
+                    "due_date": due,
                     "begin_date": dt.date.today(),
                     "deadline": False,
                     "duration": TODO_DURATION,

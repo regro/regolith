@@ -18,7 +18,17 @@ from gooey import GooeyParser
 
 from regolith.fsclient import _id_key
 from regolith.helpers.basehelper import DbHelperBase
-from regolith.mc import next_period, period_of, project_id, project_prefix, short_id, slug, unled, week_of
+from regolith.mc import (
+    meeting_day,
+    next_period,
+    period_of,
+    project_id,
+    project_prefix,
+    short_id,
+    slug,
+    target_date,
+    unled,
+)
 from regolith.schemas import MC_STATI
 from regolith.tools import all_docs_from_collection
 
@@ -198,12 +208,12 @@ class MCProjectAdderHelper(DbHelperBase):
             "status": rc.status,
         }
         taken.add(goal["_id"])
-        week = week_of(today, getattr(rc, "mission_control_week_start", None))
+        due = target_date(today, meeting_day(rc))
         task = {
             "_id": short_id(taken),
             "goal": goal["_id"],
-            "due_date": week,
-            "first_due_date": week,
+            "due_date": due,
+            "first_due_date": due,
             "text": TBD,
             "status": rc.status,
         }

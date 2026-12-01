@@ -63,7 +63,7 @@ be opened from anywhere.
     - 1.2  Get the fits converging on the test set  ^dab3ap  (carried since 2026summer)
     - 2.1  ~~Benchmark against GSAS-II~~  ^i57pvc  (finished 2026-09-11)
 
-    ## Week of 2026-09-14
+    ## By Wed 2026-09-16
 
     - [ ] 1.2.1  Re-run the fits with the new background model  ^66e5ty
       - [x] ~~Check the Qmax cutoff~~  ^4mynvu
@@ -101,13 +101,19 @@ front says which project a goal is of: ``2.1`` is the first goal of project
 group's own, set by ``mission_control_periods``. A goal that was set in an
 earlier period says so in the note at the end.
 
-**Weeks** hold the tasks, one section per week, most recent first, with a box
-in front of each. A week starts on a Monday unless the group sets
-``mission_control_week_start``. The number says which goal a task is of: ``1.2.1`` is the
-first task of goal ``1.2``. A task indented under another is a piece of it and
-carries no number.
+**By sections** hold the tasks, one section per date they are due by, latest
+first, with a box in front of each. A build always has a section for the
+default target: the first meeting day at least a week away, so a task given
+out at Wednesday's meeting is due at the next one, and one given out on the
+Monday before it is due at the one after. The meeting day is a Monday unless
+the group sets ``mission_control_meeting_day``. To give tasks a different
+date, change the date in the heading, ``## By 2026-12-11``; the day of the
+week can be left out, and the next build writes it in. A day that does not
+agree with the date is refused rather than guessed at. The number says which
+goal a task is of: ``1.2.1`` is the first task of goal ``1.2``. A task
+indented under another is a piece of it and carries no number.
 
-**On-deck tasks** holds tasks that are not this week's work, and **Wishlist
+**On-deck tasks** holds tasks that are not due by any date yet, and **Wishlist
 goals** holds goals that are not this period's. Paste a line down as it is,
 number, id and all: the id keeps it the same record, and the number is kept as
 a reminder of where it came from but not read, since the numbers of a period
@@ -136,10 +142,10 @@ You type:
   Either does it; the strike is believed when they disagree, since the box is
   the one that gets forgotten. A struck project is finished, and goes to the
   archive on the next build with everything under it.
-- **A move.** Cut a task from its week to On-deck tasks to hold it, or a goal
+- **A move.** Cut a task from its section to On-deck tasks to hold it, or a goal
   from Goals to Wishlist goals, and back to take it up again. Move a task to
-  another week to roll it. Copying works for a task too: copy its line into
-  another week, or onto On-deck tasks (a week not chosen yet), and leave the
+  a later date to roll it. Copying works for a task too: copy its line under
+  a later date, or onto On-deck tasks (a date not chosen yet), and leave the
   old one; the sync says it rolled and the next build takes the old line out.
   A goal has to be cut. Reorder lines to say what matters most: a build keeps
   the order you chose.
@@ -152,8 +158,8 @@ You type:
   next build cannot put back.
 - **A todo for somebody.** Write a person's id in braces after a sentence in a
   task, ``Send Pei the fits {sbillinge}.``, and the next sync gives them that
-  sentence as a todo: assigned by whoever's document it is, due a week after
-  the week the task is under, importance 2 and 30 minutes long. It goes to the
+  sentence as a todo: assigned by whoever's document it is, due by the date
+  the task is, importance 2 and 30 minutes long. It goes to the
   first database in the run control, or to ``--database``. Each time a task
   names somebody is one todo, however often it is read, so rewording the task
   does not make another. A task in ``unassigned.md`` makes none, since there is
@@ -250,7 +256,7 @@ Settings
 ========
 
 Five run control settings, all optional, described under :doc:`rc`:
-``mission_control_dir``, ``mission_control_periods``, ``mission_control_week_start``,
+``mission_control_dir``, ``mission_control_periods``, ``mission_control_meeting_day``,
 ``mission_control_also_build`` and ``mission_control_keep_finished_days``.
 
 When something goes wrong

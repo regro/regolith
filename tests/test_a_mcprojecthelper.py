@@ -9,7 +9,7 @@ import pytest
 
 from regolith.database import connect
 from regolith.main import main
-from regolith.mc import led_by, next_period, period_of, slug, week_of
+from regolith.mc import led_by, next_period, period_of, slug, target_date
 from regolith.runcontrol import DEFAULT_RC, filter_databases, load_rcfile
 
 
@@ -189,7 +189,7 @@ def test_a_new_project_comes_with_a_goal_and_a_task_under_it(make_db):
     assert goal["first_period"] == "2026fall"
     assert len(tasks) == 1
     assert tasks[0]["text"] == "tbd"
-    assert tasks[0]["due_date"] == tasks[0]["first_due_date"] == week_of(dt.date.today())
+    assert tasks[0]["due_date"] == tasks[0]["first_due_date"] == target_date(dt.date.today())
 
 
 def test_the_seeded_goal_is_of_the_period_we_are_in(make_db):
