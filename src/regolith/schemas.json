@@ -796,7 +796,13 @@
         },
         "awardnr": {
             "description": "the number of the award from the agency",
-            "type": "string",
+            "type": [
+                "string",
+                "integer"
+            ],
+            "noneof_type": [
+                "boolean"
+            ],
             "required": false
         },
         "begin_date": {
