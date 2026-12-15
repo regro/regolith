@@ -3,14 +3,14 @@ name: Build and Publish Docs on Dispatch
 on:
   workflow_dispatch:
 
-  permissions:
-    contents: write
+permissions:
+  contents: write
 
-  jobs:
-    docs:
-      uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.2.0-rc.0
-      with:
-        project: regolith
-        c_extension: false
-        headless: false
-        python_version: 0
+jobs:
+  docs:
+    uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.2.0-rc.0
+    with:
+      project: regolith
+      c_extension: false
+      headless: false
+      python_version: 0
