@@ -5,7 +5,7 @@ on:
 
 jobs:
   docs:
-    uses: scikit-package/release-scripts/.github/workflows/_publish-docs-on-release.yml@v0
+    uses: scikit-package/release-scripts/.github/workflows/_publish-docs-on-release.yml@0.2.0-rc.0
     with:
       project: regolith
       c_extension: false
