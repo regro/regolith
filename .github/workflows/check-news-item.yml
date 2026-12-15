@@ -11,6 +11,6 @@
 
   jobs:
     check-news-item:
-      uses: scikit-package/release-scripts/.github/workflows/_check-news-item.yml@0.1.0-rc.1
+      uses: scikit-package/release-scripts/.github/workflows/_check-news-item.yml@0.2.0-rc.0
       with:
         project: regolith
