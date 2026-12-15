@@ -67,6 +67,33 @@ def test_validate_partial(record, partial, expected_errors):
     assert errors == expected_errors
 
 
+# Test award number types, expect only strings and integers accepted when the field is present
+@pytest.mark.parametrize(
+    "record, expected_valid",
+    [
+        # C1: Integer and string identifiers, expect validation to succeed
+        pytest.param({"awardnr": 1234567}, True, id="integer"),
+        pytest.param({"awardnr": "DMR-0001"}, True, id="string"),
+        pytest.param({"awardnr": "0012345"}, True, id="leading-zeros"),
+        # C2: Zero, an empty string or no award number, expect validation to succeed
+        pytest.param({"awardnr": 0}, True, id="zero"),
+        pytest.param({"awardnr": ""}, True, id="empty"),
+        pytest.param({}, True, id="missing"),
+        # C3: Unsupported values, expect validation to fail for the award number
+        pytest.param({"awardnr": 1.5}, False, id="float"),
+        pytest.param({"awardnr": True}, False, id="boolean"),
+        pytest.param({"awardnr": False}, False, id="false"),
+        pytest.param({"awardnr": None}, False, id="null"),
+        pytest.param({"awardnr": []}, False, id="list"),
+        pytest.param({"awardnr": {}}, False, id="dict"),
+    ],
+)
+def test_grant_award_number_types(record, expected_valid):
+    valid, errors = validate("grants", record, SCHEMAS, partial=True)
+    assert valid is expected_valid
+    assert set(errors) == (set() if expected_valid else {"awardnr"})
+
+
 def test_insert_alloweds():
     alloweds = {"TEST": ["string", "float"], "TEST2": "string"}
     doc = {

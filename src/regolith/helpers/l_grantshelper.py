@@ -151,7 +151,7 @@ class GrantsListerHelper(SoutHelperBase):
             sub_grants.sort(key=lambda k: get_dates(k).get("end_date"), reverse=True)
             for g in sub_grants:
                 print(
-                    f"  {g.get('alias', '').ljust(15)}\t awardnr: {g.get('awardnr', '').ljust(15)}\t "
+                    f"  {g.get('alias', '').ljust(15)}\t awardnr: {str(g.get('awardnr', '')).ljust(15)}\t "
                     f"acctn: {g.get('account', 'n/a').ljust(20)}\t {get_dates(g).get('begin_date')} "
                     f"to {get_dates(g).get('end_date')}"
                 )
