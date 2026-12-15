@@ -51,6 +51,7 @@ YAML Example
 .. code-block:: yaml
 
 	Cyclus:
+	  active: true
 	  description: Agent-Based Nuclear Fuel Cycle Simulator
 	  grants:
 	    - dmref15
@@ -84,6 +85,7 @@ JSON/Mongo Example
 
 	{
 	    "_id": "Cyclus",
+	    "active": true,
 	    "description": "Agent-Based Nuclear Fuel Cycle Simulator",
 	    "grants": [
 	        "dmref15"

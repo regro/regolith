@@ -8,15 +8,14 @@ Shell commands for regolith
 .. code-block:: bash
 
 	usage: regolith [-h] [--version]
-	                {helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,validate}
-	                ...
+	                {helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,gh-extractor,validate} ...
 
 	options:
 	  -h, --help            show this help message and exit
 	  --version
 
 	cmd:
-	  {helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,validate}
+	  {helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,gh-extractor,validate}
 	    helper              runs an available helper target
 	    rc                  prints run control
 	    add                 adds a record to a database and collection
@@ -44,6 +43,8 @@ Shell commands for regolith
 	                        destination specified by the 'database':'dst_url' key.
 	                        For this to work, ensure that the database is included
 	                        in the dst_url, and that local is set to true.
+	    gh-extractor        Extract GitHub repository metadata and write software
+	                        YAML
 	    validate            Validates db
 
 
@@ -58,6 +59,7 @@ Shell commands for regolith
     deploy
     email
     fs-to-mongo
+    gh-extractor
     grade
     helper
     ingest

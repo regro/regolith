@@ -41,8 +41,8 @@ YAML Example
 	    postfix: Royalty
 	    title: Sir
 	  paras:
-	    - first paragraph made long enough to make sure the wrapping gives the desired
-	      result and that it looks nice all around.
+	    - first paragraph made long enough to make sure the wrapping gives the 
+	      desired result and that it looks nice all around.
 	    - para 2
 	    - para 3
 	  refs:

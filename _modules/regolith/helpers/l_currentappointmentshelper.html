@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helpers.l_currentappointmentshelper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helpers/l_currentappointmentshelper.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,32 +99,32 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helpers.l_currentappointmentshelper</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span> <span class="nn">calendar</span>
-<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">calendar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
 
-<span class="kn">from</span> <span class="nn">regolith.dates</span> <span class="kn">import</span> <span class="n">get_dates</span>
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers.basehelper</span> <span class="kn">import</span> <span class="n">SoutHelperBase</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers.makeappointmentshelper</span> <span class="kn">import</span> <span class="n">_future_grant</span>
-<span class="kn">from</span> <span class="nn">regolith.sorters</span> <span class="kn">import</span> <span class="n">position_key</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">fuzzy_retrieval</span><span class="p">,</span> <span class="n">merge_collections_superior</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_dates</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helpers.basehelper</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoutHelperBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helpers.makeappointmentshelper</span><span class="w"> </span><span class="kn">import</span> <span class="n">_future_grant</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.sorters</span><span class="w"> </span><span class="kn">import</span> <span class="n">position_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">fuzzy_retrieval</span><span class="p">,</span> <span class="n">merge_collections_superior</span>
 
-<span class="n">SEMESTER_START_MONTH</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;fall&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="s2">&quot;spring&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">&quot;summer&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">)}</span>
+<span class="n">SEMESTER_START_MONTH</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fall"</span><span class="p">:</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="s2">"spring"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"summer"</span><span class="p">:</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">)}</span>
 
 
 <div class="viewcode-block" id="subparser">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_currentappointmentshelper.subparser">[docs]</a>
-<span class="k">def</span> <span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-d&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--date&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;the date from which its current appointments will be listed, &quot;</span> <span class="s2">&quot;defaults to today&#39;s date&quot;</span><span class="p">,</span>
+        <span class="s2">"-d"</span><span class="p">,</span>
+        <span class="s2">"--date"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"the date from which its current appointments will be listed, "</span> <span class="s2">"defaults to today's date"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-s&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--semester&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;list all the appointments for the semester of the specified date&quot;</span><span class="p">,</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
+        <span class="s2">"-s"</span><span class="p">,</span>
+        <span class="s2">"--semester"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"list all the appointments for the semester of the specified date"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">subpi</span></div>
 
@@ -121,40 +132,41 @@
 
 <div class="viewcode-block" id="CurrentAppointmentsListerHelper">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_currentappointmentshelper.CurrentAppointmentsListerHelper">[docs]</a>
-<span class="k">class</span> <span class="nc">CurrentAppointmentsListerHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for managing appointments on grants and studying the burn of grants over time.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CurrentAppointmentsListerHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper for managing appointments on grants and studying the burn</span>
+<span class="sd">    of grants over time."""</span>
 
     <span class="c1"># btype must be the same as helper target in helper.py</span>
-    <span class="n">btype</span> <span class="o">=</span> <span class="s2">&quot;currentappointments&quot;</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">,</span> <span class="s2">&quot;grants&quot;</span><span class="p">,</span> <span class="s2">&quot;proposals&quot;</span><span class="p">]</span>
+    <span class="n">btype</span> <span class="o">=</span> <span class="s2">"currentappointments"</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"people"</span><span class="p">,</span> <span class="s2">"grants"</span><span class="p">,</span> <span class="s2">"proposals"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="CurrentAppointmentsListerHelper.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_currentappointmentshelper.CurrentAppointmentsListerHelper.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;people&quot;</span><span class="p">),</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"people"</span><span class="p">),</span>
             <span class="n">key</span><span class="o">=</span><span class="n">position_key</span><span class="p">,</span>
             <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;grants&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;grants&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;proposals&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;proposals&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"grants"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"grants"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"proposals"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"proposals"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="CurrentAppointmentsListerHelper.sout">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_currentappointmentshelper.CurrentAppointmentsListerHelper.sout">[docs]</a>
-    <span class="k">def</span> <span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="n">since</span><span class="p">,</span> <span class="n">before</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="p">:</span>
-            <span class="n">ondate</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)])</span>
+            <span class="n">ondate</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)])</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">ondate</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
 
@@ -165,52 +177,55 @@
                     <span class="n">last_day</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">monthrange</span><span class="p">(</span><span class="n">ondate</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">])[</span><span class="mi">1</span><span class="p">]</span>
                     <span class="n">before</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="n">ondate</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">last_day</span><span class="p">)</span>
 
-        <span class="n">people</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]</span>
-        <span class="n">jg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;grants&quot;</span><span class="p">]</span>
-        <span class="n">proposals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;proposals&quot;</span><span class="p">]</span>
-        <span class="n">grants</span> <span class="o">=</span> <span class="n">merge_collections_superior</span><span class="p">(</span><span class="n">proposals</span><span class="p">,</span> <span class="n">jg</span><span class="p">,</span> <span class="s2">&quot;proposal_id&quot;</span><span class="p">)</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;budget&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;budget&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
+        <span class="n">people</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span>
+        <span class="n">jg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"grants"</span><span class="p">]</span>
+        <span class="n">proposals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"proposals"</span><span class="p">]</span>
+        <span class="n">grants</span> <span class="o">=</span> <span class="n">merge_collections_superior</span><span class="p">(</span><span class="n">proposals</span><span class="p">,</span> <span class="n">jg</span><span class="p">,</span> <span class="s2">"proposal_id"</span><span class="p">)</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"budget"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"budget"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ondate</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
         <span class="n">grants</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_future_grant</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">people</span><span class="p">:</span>
-            <span class="n">p_appt</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;appointments&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">p_appt</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"appointments"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">p_appt</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">_id</span><span class="p">,</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">p_appt</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                    <span class="n">grantid</span> <span class="o">=</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;grant&quot;</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="ow">not</span> <span class="n">grantid</span><span class="p">:</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No grant found in </span><span class="si">{</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;_id&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> appt </span><span class="si">{</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;appt&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="n">grant</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span><span class="n">grants</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;_id&quot;</span><span class="p">,</span> <span class="s2">&quot;alias&quot;</span><span class="p">],</span> <span class="n">grantid</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="ow">not</span> <span class="n">grant</span><span class="p">:</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No grant found for </span><span class="si">{</span><span class="n">grantid</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">try</span><span class="p">:</span>
-                        <span class="n">accountnr</span> <span class="o">=</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;account&quot;</span><span class="p">,</span> <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;alias&quot;</span><span class="p">])</span>
-                    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                        <span class="n">accountnr</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-                    <span class="n">loading</span> <span class="o">=</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;loading&quot;</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"outside_funding"</span><span class="p">):</span>
+                        <span class="n">grantid</span><span class="p">,</span> <span class="n">accountnr</span> <span class="o">=</span> <span class="n">appt</span><span class="p">[</span><span class="s2">"outside_funding"</span><span class="p">],</span> <span class="s2">"outside"</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">grantid</span> <span class="o">=</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">grantid</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No grant found in </span><span class="si">{</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_id'</span><span class="p">)</span><span class="si">}</span><span class="s2"> appt </span><span class="si">{</span><span class="n">_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">grant</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span><span class="n">grants</span><span class="p">,</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"_id"</span><span class="p">,</span> <span class="s2">"alias"</span><span class="p">],</span> <span class="n">grantid</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">grant</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No grant found for </span><span class="si">{</span><span class="n">grantid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="k">try</span><span class="p">:</span>
+                            <span class="n">accountnr</span> <span class="o">=</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"account"</span><span class="p">,</span> <span class="n">grant</span><span class="p">[</span><span class="s2">"alias"</span><span class="p">])</span>
+                        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                            <span class="n">accountnr</span> <span class="o">=</span> <span class="s2">""</span>
+                    <span class="n">loading</span> <span class="o">=</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"loading"</span><span class="p">)</span>
                     <span class="n">appt_dates</span> <span class="o">=</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)</span>
-                    <span class="n">bd</span> <span class="o">=</span> <span class="n">appt_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;begin_date&quot;</span><span class="p">)</span>
-                    <span class="n">ed</span> <span class="o">=</span> <span class="n">appt_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;end_date&quot;</span><span class="p">)</span>
+                    <span class="n">bd</span> <span class="o">=</span> <span class="n">appt_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin_date"</span><span class="p">)</span>
+                    <span class="n">ed</span> <span class="o">=</span> <span class="n">appt_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"end_date"</span><span class="p">)</span>
                     <span class="k">if</span> <span class="n">since</span> <span class="ow">and</span> <span class="n">before</span><span class="p">:</span>
                         <span class="k">if</span> <span class="p">(</span><span class="n">ed</span> <span class="o">&gt;=</span> <span class="n">since</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">bd</span> <span class="o">&lt;=</span> <span class="n">before</span><span class="p">):</span>
                             <span class="nb">print</span><span class="p">(</span>
-                                <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">),</span>
+                                <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">),</span>
                                 <span class="n">grantid</span><span class="p">,</span>
                                 <span class="n">accountnr</span><span class="p">,</span>
                                 <span class="n">loading</span><span class="p">,</span>
-                                <span class="n">bd</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">),</span>
-                                <span class="n">ed</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">),</span>
+                                <span class="n">bd</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">),</span>
+                                <span class="n">ed</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">),</span>
                             <span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="k">if</span> <span class="n">bd</span> <span class="o">&lt;=</span> <span class="n">ondate</span> <span class="o">&lt;=</span> <span class="n">ed</span><span class="p">:</span>
                             <span class="nb">print</span><span class="p">(</span>
-                                <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">),</span>
+                                <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">),</span>
                                 <span class="n">grantid</span><span class="p">,</span>
                                 <span class="n">accountnr</span><span class="p">,</span>
                                 <span class="n">loading</span><span class="p">,</span>
-                                <span class="n">bd</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">),</span>
-                                <span class="n">ed</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">),</span>
+                                <span class="n">bd</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">),</span>
+                                <span class="n">ed</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">),</span>
                             <span class="p">)</span></div>
 </div>
 
@@ -223,7 +238,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

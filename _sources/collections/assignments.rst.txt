@@ -9,6 +9,7 @@ The following lists key names mapped to its type and meaning for each entry.
 :_id: string, A unique id for the assignment, such as HW01-EMCH-558-2016-S, required
 :category: string, such as 'homework' or 'final', required
 :courses: ['string', 'list'], ids of the courses that have this assignment, required
+:due_date: ['string', 'date', 'list'], Deadline(s) for the assignment in ISO format (YYYY-MM-DD). Use a single date string for one deadline, or a two-element list [submission_due, review_due] when there are sequential deadlines (e.g. a PR submission deadline followed by a peer-review comment deadline)., optional
 :file: string, path to assignment file in store, optional
 :points: list, list of number of points possible for each question. Length is the number of questions, required
 

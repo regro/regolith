@@ -7,17 +7,20 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grants &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/collections/grants.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -74,6 +80,9 @@
 <li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="institutions.html">Institutions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="jobs.html">Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_goals.html">Mc_Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_projects.html">Mc_Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_tasks.html">Mc_Tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meetings.html">Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="news.html">News</a></li>
 <li class="toctree-l2"><a class="reference internal" href="people.html">People</a></li>
@@ -84,14 +93,21 @@
 <li class="toctree-l2"><a class="reference internal" href="proposals.html">Proposals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reading_lists.html">Reading_Lists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="refereeReports.html">Refereereports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slides.html">Slides</a></li>
 <li class="toctree-l2"><a class="reference internal" href="software.html">Software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="students.html">Students</a></li>
+<li class="toctree-l2"><a class="reference internal" href="talks.html">Talks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="todos.html">Todos</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../commands/index.html">Regolith Commands</a></li>
@@ -117,6 +133,7 @@
           <li class="breadcrumb-item"><a href="index.html">Collections</a></li>
       <li class="breadcrumb-item active">Grants</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/collections/grants.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -147,19 +164,19 @@
 <dd class="field-odd"><p>[‘integer’, ‘float’], value of award, required</p>
 </dd>
 <dt class="field-even">awardnr<span class="colon">:</span></dt>
-<dd class="field-even"><p>string, the number of the award from the agency, optional</p>
+<dd class="field-even"><p>[‘string’, ‘integer’], the number of the award from the agency, optional</p>
 </dd>
 <dt class="field-odd">begin_date<span class="colon">:</span></dt>
 <dd class="field-odd"><p>[‘string’, ‘date’], start date of the grant (if string, in format YYYY-MM-DD), optional</p>
 </dd>
 <dt class="field-even">begin_day<span class="colon">:</span></dt>
-<dd class="field-even"><p>integer, start day of the grant, optional</p>
+<dd class="field-even"><p>integer, start day of the grant. Legacy, kept so older entries still validate: please use begin_date instead., optional</p>
 </dd>
 <dt class="field-odd">begin_month<span class="colon">:</span></dt>
-<dd class="field-odd"><p>[‘string’, ‘integer’], start month of the grant, optional</p>
+<dd class="field-odd"><p>[‘string’, ‘integer’], start month of the grant. Legacy, kept so older entries still validate: please use begin_date instead., optional</p>
 </dd>
 <dt class="field-even">begin_year<span class="colon">:</span></dt>
-<dd class="field-even"><p>integer, start year of the grant, optional</p>
+<dd class="field-even"><p>integer, start year of the grant. Legacy, kept so older entries still validate: please use begin_date instead., optional</p>
 </dd>
 <dt class="field-odd">benefit_of_collaboration<span class="colon">:</span></dt>
 <dd class="field-odd"><p>string, optional</p>
@@ -199,16 +216,16 @@
 <dd class="field-even"><p>string, typically ‘$’ or ‘USD’, optional</p>
 </dd>
 <dt class="field-odd">end_date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>[‘string’, ‘date’], start date of the grant (if string, in format YYYY-MM-DD), optional</p>
+<dd class="field-odd"><p>[‘string’, ‘date’], end date of the grant (if string, in format YYYY-MM-DD), optional</p>
 </dd>
 <dt class="field-even">end_day<span class="colon">:</span></dt>
-<dd class="field-even"><p>[‘string’, ‘integer’], end day of the grant, optional</p>
+<dd class="field-even"><p>[‘string’, ‘integer’], end day of the grant. Legacy, kept so older entries still validate: please use end_date instead., optional</p>
 </dd>
 <dt class="field-odd">end_month<span class="colon">:</span></dt>
-<dd class="field-odd"><p>[‘string’, ‘integer’], end month of the grant, optional</p>
+<dd class="field-odd"><p>[‘string’, ‘integer’], end month of the grant. Legacy, kept so older entries still validate: please use end_date instead., optional</p>
 </dd>
 <dt class="field-even">end_year<span class="colon">:</span></dt>
-<dd class="field-even"><p>integer, end year of the grant, optional</p>
+<dd class="field-even"><p>integer, end year of the grant. Legacy, kept so older entries still validate: please use end_date instead., optional</p>
 </dd>
 <dt class="field-odd">funder<span class="colon">:</span></dt>
 <dd class="field-odd"><p>string, the agency funding the work, required</p>
@@ -245,7 +262,10 @@
 <dd class="field-even"><p>integer, optional</p>
 </dd>
 <dt class="field-odd">description<span class="colon">:</span></dt>
-<dd class="field-odd"><p>string, optional</p>
+<dd class="field-odd"><p>string, any tags for the type of the highlight.  Use any that you want but ones currently used are (principal_discipline, other_discipline,human_resource_development, physical_infrastructure, institutional_infrastructure, information_infrastructure, technology_transfer, broader_society) which correspond to US DOE/NSF progress reports, optional</p>
+</dd>
+<dt class="field-even">tags<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, optional</p>
 </dd>
 </dl>
 </dd>
@@ -266,17 +286,34 @@
 <dt class="field-odd">person_months_summer<span class="colon">:</span></dt>
 <dd class="field-odd"><p>[‘integer’, ‘float’], Number of months of funding during the summer, optional</p>
 </dd>
-<dt class="field-even">program<span class="colon">:</span></dt>
-<dd class="field-even"><p>string, the program the work was funded under, optional</p>
+<dt class="field-even">prior_support<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict, everything we need to generate a prior support section in the proposal, optional</p>
+<dl class="field-list simple">
+<dt class="field-odd">introduction<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, text for the intellectual merit section, optional</p>
 </dd>
-<dt class="field-odd">proposal_id<span class="colon">:</span></dt>
-<dd class="field-odd"><p>string, initial proposal made for grant, optional</p>
+<dt class="field-even">intellectual_merit<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, text for the intellectual merit section, optional</p>
 </dd>
-<dt class="field-even">scope<span class="colon">:</span></dt>
-<dd class="field-even"><p>string, The scope of the grant, answers the prompt: Describe Research Including Synergies and Delineation with Respect to this Proposal/Award:, optional</p>
+<dt class="field-odd">broader_impact<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, text for the broader impacts section, optional</p>
 </dd>
-<dt class="field-odd">status<span class="colon">:</span></dt>
-<dd class="field-odd"><p>string, status of the grant, optional</p>
+<dt class="field-even">products<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, text describing non-publication products, optional</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">program<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, the program the work was funded under, optional</p>
+</dd>
+<dt class="field-even">proposal_id<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, initial proposal made for grant, optional</p>
+</dd>
+<dt class="field-odd">scope<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, The scope of the grant, answers the prompt: Describe Research Including Synergies and Delineation with Respect to this Proposal/Award:, optional</p>
+</dd>
+<dt class="field-even">status<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, status of the grant, optional</p>
 <dl class="simple">
 <dt>Allowed values:</dt><dd><ul class="simple">
 <li><p>pending</p></li>
@@ -287,8 +324,8 @@
 </dd>
 </dl>
 </dd>
-<dt class="field-even">team<span class="colon">:</span></dt>
-<dd class="field-even"><p>list, information about the team members participating in the grant., required</p>
+<dt class="field-odd">team<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list, information about the team members participating in the grant., required</p>
 <dl class="field-list">
 <dt class="field-odd">type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict, optional</p>
@@ -311,6 +348,7 @@
 <dt>Allowed values:</dt><dd><ul class="simple">
 <li><p>pi</p></li>
 <li><p>copi</p></li>
+<li><p>co-pi</p></li>
 </ul>
 </dd>
 </dl>
@@ -322,8 +360,8 @@
 </dd>
 </dl>
 </dd>
-<dt class="field-odd">title<span class="colon">:</span></dt>
-<dd class="field-odd"><p>string, actual title of proposal / grant, required</p>
+<dt class="field-even">title<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, actual title of proposal / grant, required</p>
 </dd>
 </dl>
 </section>
@@ -339,37 +377,43 @@
 <span class="w">  </span><span class="nt">begin_year</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2030</span>
 <span class="w">  </span><span class="nt">budget</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2030-05-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2030-06-30&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2030-05-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2030-06-30'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2030-07-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2030-09-30&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2030-07-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2030-09-30'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2030-10-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2030-12-31&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2030-10-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2030-12-31'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
-<span class="w">  </span><span class="nt">call_for_proposals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ</span>
+<span class="w">  </span><span class="nt">call_for_proposals</span><span class="p">:</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ</span>
 <span class="w">  </span><span class="nt">end_day</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">31</span>
 <span class="w">  </span><span class="nt">end_month</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">December</span>
 <span class="w">  </span><span class="nt">end_year</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2030</span>
 <span class="w">  </span><span class="nt">funder</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NumFOCUS</span>
 <span class="w">  </span><span class="nt">funds_available</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-04-01&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-04-01'</span>
 <span class="w">      </span><span class="nt">funds_available</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2800.0</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2021-01-03&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2021-01-03'</span>
 <span class="w">      </span><span class="nt">funds_available</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2100.0</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-07-21&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-07-21'</span>
 <span class="w">      </span><span class="nt">funds_available</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2600.0</span>
 <span class="w">  </span><span class="nt">narrative</span><span class="p">:</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">https://docs.google.com/document/d/1nZxqoL-Ucni_aXLWmXtRDd3IWqW0mZBO65CEvDrsXZM/edit?usp=sharing</span>
+<span class="w">  </span><span class="nt">prior_support</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">broader_impact</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all of science became higher quality</span>
+<span class="w">    </span><span class="nt">intellectual_merit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Open source software got much better</span>
+<span class="w">    </span><span class="nt">introduction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A general overview of the project</span>
+<span class="w">    </span><span class="nt">products</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all of science became higher quality</span>
 <span class="w">  </span><span class="nt">program</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Small Development Grants</span>
 <span class="w">  </span><span class="nt">team</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">institution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">University of South Carolina</span>
@@ -379,27 +423,24 @@
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A. D. Ministrator</span>
 <span class="w">      </span><span class="nt">institution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">University of South Carolina</span>
 <span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Aaron Meurer</span>
-<span class="w">      </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">researcher</span>
+<span class="w">      </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">copi</span>
 <span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SymPy 1.1 Release Support</span>
 <span class="nt">SymPy-2.0</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">admin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">APAM</span>
 <span class="w">  </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sym2.0</span>
 <span class="w">  </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3000.0</span>
 <span class="w">  </span><span class="nt">awardnr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NF-1234</span>
-<span class="w">  </span><span class="nt">begin_day</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<span class="w">  </span><span class="nt">begin_month</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
-<span class="w">  </span><span class="nt">begin_year</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2019</span>
-<span class="w">  </span><span class="nt">call_for_proposals</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ</span>
-<span class="w">  </span><span class="nt">end_day</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">31</span>
-<span class="w">  </span><span class="nt">end_month</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">December</span>
-<span class="w">  </span><span class="nt">end_year</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2030</span>
+<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-06-01'</span>
+<span class="w">  </span><span class="nt">call_for_proposals</span><span class="p">:</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ</span>
+<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2030-12-31'</span>
 <span class="w">  </span><span class="nt">funder</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NumFOCUS</span>
 <span class="w">  </span><span class="nt">funds_available</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-04-01&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-04-01'</span>
 <span class="w">      </span><span class="nt">funds_available</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2800.0</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2021-01-03&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2021-01-03'</span>
 <span class="w">      </span><span class="nt">funds_available</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2100.0</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-07-21&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-07-21'</span>
 <span class="w">      </span><span class="nt">funds_available</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2600.0</span>
 <span class="w">  </span><span class="nt">highlights</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">high profile pub in Nature</span>
@@ -416,20 +457,20 @@
 <span class="w">      </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pi</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">institution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">University of South Carolina</span>
 <span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Aaron Meurer</span>
-<span class="w">      </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">researcher</span>
+<span class="w">      </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">co-pi</span>
 <span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SymPy 2.0 Release Support</span>
 <span class="nt">abc42</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">abc42</span>
 <span class="w">  </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42000.0</span>
-<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-06-01&#39;</span>
+<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-06-01'</span>
 <span class="w">  </span><span class="nt">budget</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42000.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-06-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-12-31&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-06-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-12-31'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-12-31&#39;</span>
+<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-12-31'</span>
 <span class="w">  </span><span class="nt">funder</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Life</span>
 <span class="w">  </span><span class="nt">program</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Metaphysical Grants</span>
 <span class="w">  </span><span class="nt">proposal_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">abc42</span>
@@ -449,20 +490,20 @@
 <span class="w">  </span><span class="nt">awardnr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DMR-0785462</span>
 <span class="w">  </span><span class="nt">budget</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">327595.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2018-05-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2018-09-30&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2018-05-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2018-09-30'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.0</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">327595.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2018-10-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-01-30&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2018-10-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-01-30'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.0</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">327595.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-02-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-05-01&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-02-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-05-01'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.0</span>
@@ -474,9 +515,9 @@
 <span class="w">  </span><span class="nt">person_months_summer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span>
 <span class="w">  </span><span class="nt">program</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DMREF</span>
 <span class="w">  </span><span class="nt">proposal_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dmref15</span>
-<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This grant is to develop complex modeling methods for regularizing ill-posed</span>
-<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">nanostructure inverse problems using data analytic and machine learning based</span>
-<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">approaches. This does not overlap with any other grant.</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This grant is to develop complex modeling methods for regularizing</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">ill-posed nanostructure inverse problems using data analytic and machine</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">learning based approaches. This does not overlap with any other grant.</span>
 <span class="w">  </span><span class="nt">team</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">institution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Columbia University</span>
 <span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qdu</span>
@@ -488,19 +529,19 @@
 <span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Anthony Scopatz</span>
 <span class="w">      </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pi</span>
 <span class="w">      </span><span class="nt">subaward_amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">330000.0</span>
-<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;DMREF:</span><span class="nv"> </span><span class="s">Novel,</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">validated,</span><span class="nv"> </span><span class="s">nanostructure</span><span class="nv"> </span><span class="s">determination</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">accelerating</span>
-<span class="w">    </span><span class="s">materials</span><span class="nv"> </span><span class="s">discovery&#39;</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">'DMREF:</span><span class="nv"> </span><span class="s">Novel,</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">validated,</span><span class="nv"> </span><span class="s">nanostructure</span><span class="nv"> </span><span class="s">determination</span><span class="nv"> </span><span class="s">methods</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">accelerating</span>
+<span class="w">    </span><span class="s">materials</span><span class="nv"> </span><span class="s">discovery'</span>
 <span class="nt">ta</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-06-01&#39;</span>
+<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-06-01'</span>
 <span class="w">  </span><span class="nt">budget</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-06-01&#39;</span>
-<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-08-30&#39;</span>
+<span class="w">      </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-06-01'</span>
+<span class="w">      </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-08-30'</span>
 <span class="w">      </span><span class="nt">postdoc_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">ss_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">      </span><span class="nt">student_months</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-12-31&#39;</span>
+<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-12-31'</span>
 <span class="w">  </span><span class="nt">funder</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Life</span>
 <span class="w">  </span><span class="nt">program</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Underground Grants</span>
 <span class="w">  </span><span class="nt">team</span><span class="p">:</span>
@@ -517,256 +558,258 @@
 <section id="json-mongo-example">
 <h2>JSON/Mongo Example<a class="headerlink" href="#json-mongo-example" title="Link to this heading"></a></h2>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SymPy-1.1&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;admin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;APAM&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;alias&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sym&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">3000.0</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;awardnr&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NF-1234&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;May&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2030</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;budget&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SymPy-1.1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"admin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"APAM"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sym"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">3000.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"awardnr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NF-1234"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_day"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"May"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2030</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"budget"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2030-05-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2030-06-30&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-05-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-06-30"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2030-07-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2030-09-30&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-07-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-09-30"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2030-10-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2030-12-31&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-10-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-12-31"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;call_for_proposals&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;December&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2030</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;funder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NumFOCUS&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"call_for_proposals"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"end_day"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"end_month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"December"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"end_year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2030</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"funder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NumFOCUS"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-04-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2800.0</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="mf">2800.0</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2021-01-03&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2100.0</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-01-03"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="mf">2100.0</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-07-21&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2600.0</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-07-21"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="mf">2600.0</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;narrative&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://docs.google.com/document/d/1nZxqoL-Ucni_aXLWmXtRDd3IWqW0mZBO65CEvDrsXZM/edit?usp=sharing&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;program&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Small Development Grants&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;team&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"narrative"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://docs.google.com/document/d/1nZxqoL-Ucni_aXLWmXtRDd3IWqW0mZBO65CEvDrsXZM/edit?usp=sharing"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"prior_support"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"broader_impact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"all of science became higher quality"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"intellectual_merit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Open source software got much better"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"introduction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A general overview of the project"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"products"</span><span class="p">:</span><span class="w"> </span><span class="s2">"all of science became higher quality"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"program"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Small Development Grants"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"team"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;University of South Carolina&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Anthony Scopatz&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"University of South Carolina"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Anthony Scopatz"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;admin_people&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">                </span><span class="s2">&quot;A. D. Ministrator&quot;</span>
+<span class="w">            </span><span class="nt">"admin_people"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"A. D. Ministrator"</span>
 <span class="w">            </span><span class="p">],</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;University of South Carolina&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aaron Meurer&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;researcher&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"University of South Carolina"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Aaron Meurer"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"copi"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SymPy 1.1 Release Support&quot;</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SymPy 1.1 Release Support"</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SymPy-2.0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;admin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;APAM&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;alias&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sym2.0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">3000.0</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;awardnr&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NF-1234&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_month&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2019</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;call_for_proposals&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;December&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2030</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;funder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NumFOCUS&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SymPy-2.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"admin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"APAM"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sym2.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">3000.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"awardnr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NF-1234"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-06-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"call_for_proposals"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-12-31"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"funder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NumFOCUS"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-04-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2800.0</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="mf">2800.0</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2021-01-03&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2100.0</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-01-03"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="mf">2100.0</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-07-21&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;funds_available&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2600.0</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-07-21"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"funds_available"</span><span class="p">:</span><span class="w"> </span><span class="mf">2600.0</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;highlights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"highlights"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;high profile pub in Nature&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2020</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high profile pub in Nature"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2020</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;narrative&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://docs.google.com/document/d/1nZxqoL-Ucni_aXLWmXtRDd3IWqW0mZBO65CEvDrsXZM/edit?usp=sharing&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;program&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Small Development Grants&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;proposal_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SymPy-2.0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;accepted&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;team&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"narrative"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://docs.google.com/document/d/1nZxqoL-Ucni_aXLWmXtRDd3IWqW0mZBO65CEvDrsXZM/edit?usp=sharing"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Small Development Grants"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposal_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SymPy-2.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"team"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;University of South Carolina&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Anthony Scopatz&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"University of South Carolina"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Anthony Scopatz"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;University of South Carolina&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aaron Meurer&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;researcher&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"University of South Carolina"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Aaron Meurer"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"co-pi"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SymPy 2.0 Release Support&quot;</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SymPy 2.0 Release Support"</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc42&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;alias&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc42&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">42000.0</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-06-01&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;budget&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc42"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc42"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">42000.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-06-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"budget"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">42000.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-06-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-12-31&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">42000.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-06-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-31"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-12-31&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;funder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Life&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;program&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Metaphysical Grants&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;proposal_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc42&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;team&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-31"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"funder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Life"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Metaphysical Grants"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposal_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc42"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"team"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;University of Pedagogy&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Chief Pedagogue&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"University of Pedagogy"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chief Pedagogue"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;University of Pedagogy&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Pedagogue Jr.&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;copi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"University of Pedagogy"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pedagogue Jr."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"copi"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The answer to life, the universe, and everything&quot;</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The answer to life, the universe, and everything"</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dmref15&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;account&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GG012345&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;admin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DSI&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;alias&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dmref15&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">982785.0</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;awardnr&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DMR-0785462&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;budget&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dmref15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"account"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GG012345"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"admin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DSI"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"alias"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dmref15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">982785.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"awardnr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DMR-0785462"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"budget"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">327595.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2018-05-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2018-09-30&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">6.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">327595.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-05-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-09-30"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">327595.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2018-10-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-01-30&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">8.0</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">327595.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-10-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-01-30"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">8.0</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">327595.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-02-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-05-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">6.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">327595.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-02-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-05-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;funder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NSF&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;grant_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DMREF-1534910&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia University&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Designing Materials to Revolutionize and Engineer our Future (DMREF)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;person_months_academic&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;person_months_summer&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;program&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DMREF&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;proposal_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dmref15&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;This grant is to develop complex modeling methods for regularizing ill-posed nanostructure inverse problems using data analytic and machine learning based approaches. This does not overlap with any other grant.&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;team&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"funder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NSF"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"grant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DMREF-1534910"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia University"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Designing Materials to Revolutionize and Engineer our Future (DMREF)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"person_months_academic"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"person_months_summer"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DMREF"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposal_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dmref15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"This grant is to develop complex modeling methods for regularizing ill-posed nanostructure inverse problems using data analytic and machine learning based approaches. This does not overlap with any other grant."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"team"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia University&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;qdu&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;copi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia University"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qdu"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"copi"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia University&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dhsu&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;copi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia University"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dhsu"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"copi"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia University&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Anthony Scopatz&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pi&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;subaward_amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">330000.0</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia University"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Anthony Scopatz"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"subaward_amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">330000.0</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DMREF: Novel, data validated, nanostructure determination methods for accelerating materials discovery&quot;</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DMREF: Novel, data validated, nanostructure determination methods for accelerating materials discovery"</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ta&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-06-01&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;budget&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ta"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-06-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"budget"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-06-01&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-08-30&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;postdoc_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;ss_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;student_months&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-06-01"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-08-30"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"postdoc_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ss_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"student_months"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-12-31&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;funder&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Life&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;program&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Underground Grants&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;team&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-12-31"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"funder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Life"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Underground Grants"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"team"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ministry of Magic&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Chief Witch&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ministry of Magic"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chief Witch"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;institution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ministry of Magic&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Chief Wizard&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;copi&quot;</span>
+<span class="w">            </span><span class="nt">"institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ministry of Magic"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chief Wizard"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="s2">"copi"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Support for teaching assistants&quot;</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Support for teaching assistants"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -784,7 +827,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

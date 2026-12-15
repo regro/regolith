@@ -1,0 +1,67 @@
+Mc_Tasks
+========
+Something actionable in a week, belonging to a goal.  The bottom level of mission control.  A task that belongs to no goal is a todo and lives in the todos collection instead.
+
+Schema
+------
+The following lists key names mapped to its type and meaning for each entry.
+
+:_id: string, Unique identifier for the task., required
+:due_date: ['date', 'string'], When the task is due.  Moving this is how a task rolls forward, and it decides which week the task is rendered under., required
+:end_date: ['date', 'string'], The date the task closed., optional
+:first_due_date: ['date', 'string'], The date the task was first due.  Written once and never changed, so how long a task has been carried is known., required
+:goal: string, The id of the goal this task belongs to.  Always present: a task without one is a todo., required
+:lead: string, The id of the person whose task it is, for a task on deck that is not of any goal yet. A task of a goal belongs to whoever the goal belongs to, and does not carry this., optional
+:notes: list, Free text about the task., optional
+
+	:type: string, optional
+:parent: string, The id of the task this one is a sub task of, when it is one.  A task with no parent is one of the week's tasks; the rest hang under it, as deep as they are written., optional
+:status: string, The status of the task.  The checkbox in the document is finished against anything else., required
+
+	Allowed values: 
+		* proposed
+		* active
+		* on-deck
+		* wishlist
+		* finished
+		* dropped
+:text: string, The task, in one line., required
+:todos: list, The todos made from the task, one for each person named in braces in its text, so that a sync gives each of them one todo however often it reads the task., optional
+
+	:type: dict, optional
+
+		:assigned_to: string, The id of the person the todo was made for., optional
+		:uuid: string, The uuid of the todo, in their todos., optional
+
+
+YAML Example
+------------
+
+.. code-block:: yaml
+
+	t-background-model:
+	  due_date: '2026-09-12'
+	  first_due_date: '2026-09-05'
+	  goal: g-converging-fits
+	  notes:
+	    - Rolled once.
+	  status: active
+	  text: Re-run the fits with the new background model.
+
+
+JSON/Mongo Example
+------------------
+
+.. code-block:: json
+
+	{
+	    "_id": "t-background-model",
+	    "due_date": "2026-09-12",
+	    "first_due_date": "2026-09-05",
+	    "goal": "g-converging-fits",
+	    "notes": [
+	        "Rolled once."
+	    ],
+	    "status": "active",
+	    "text": "Re-run the fits with the new background model."
+	}

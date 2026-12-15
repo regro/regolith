@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.builders.preslistbuilder &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/builders/preslistbuilder.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,95 +99,98 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.builders.preslistbuilder</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Builder for Lists of Presentations.</span>
+<span></span><span class="sd">"""Builder for Lists of Presentations.</span>
 
-<span class="sd">This builder will build a presentation list for each group-member in each group</span>
-<span class="sd">listed in groups.yml.  Group members are indicated in the employment and</span>
-<span class="sd">education sections of the individual in people.yml.</span>
+<span class="sd">This builder will build a presentation list for each group-member in</span>
+<span class="sd">each group listed in groups.yml.  Group members are indicated in the</span>
+<span class="sd">employment and education sections of the individual in people.yml.</span>
 
-<span class="sd">There are a number of filtering options, i.e., for presentation-type (invited,</span>
-<span class="sd">colloquium, seminar, poster, contributed_oral) and for whether the invitation</span>
-<span class="sd">was accepted or declined.  As of now, these filters can only be updated by</span>
-<span class="sd">editing this file but may appear as command-line options later.  It will also</span>
-<span class="sd">get institution and department information from institutions.yml if they are</span>
-<span class="sd">there.</span>
+<span class="sd">There are a number of filtering options, i.e., for presentation-type</span>
+<span class="sd">(invited, colloquium, seminar, poster, contributed_oral) and for whether</span>
+<span class="sd">the invitation was accepted or declined.  As of now, these filters can</span>
+<span class="sd">only be updated by editing this file but may appear as command-line</span>
+<span class="sd">options later.  It will also get institution and department information</span>
+<span class="sd">from institutions.yml if they are there.</span>
 
-<span class="sd">The author list is built from information in people.yml where possible and</span>
-<span class="sd">contacts.yml as a fallback.  The author list is built by first performing a</span>
-<span class="sd">fuzzy search for the person in people.yml, followed by a fuzzy search through</span>
-<span class="sd">contacts.yml (if the person was not found in people.yml), but if the person is</span>
-<span class="sd">absent both database files, it will still build but using the string name given</span>
-<span class="sd">in the presentations.yml. The presentations are output in a ./_build directory.&quot;&quot;&quot;</span>
+<span class="sd">The author list is built from information in people.yml where possible</span>
+<span class="sd">and contacts.yml as a fallback.  The author list is built by first</span>
+<span class="sd">performing a fuzzy search for the person in people.yml, followed by a</span>
+<span class="sd">fuzzy search through contacts.yml (if the person was not found in</span>
+<span class="sd">people.yml), but if the person is absent both database files, it will</span>
+<span class="sd">still build but using the string name given in the presentations.yml.</span>
+<span class="sd">The presentations are output in a ./_build directory.</span>
+<span class="sd">"""</span>
 
-<span class="kn">from</span> <span class="nn">regolith.builders.basebuilder</span> <span class="kn">import</span> <span class="n">LatexBuilderBase</span>
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.sorters</span> <span class="kn">import</span> <span class="n">position_key</span>
-<span class="kn">from</span> <span class="nn">regolith.stylers</span> <span class="kn">import</span> <span class="n">month_fullnames</span><span class="p">,</span> <span class="n">sentencecase</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">filter_presentations</span><span class="p">,</span> <span class="n">group_member_ids</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.builders.basebuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatexBuilderBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.sorters</span><span class="w"> </span><span class="kn">import</span> <span class="n">position_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.stylers</span><span class="w"> </span><span class="kn">import</span> <span class="n">month_fullnames</span><span class="p">,</span> <span class="n">sentencecase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">filter_presentations</span><span class="p">,</span> <span class="n">group_member_ids</span>
 
 
 <div class="viewcode-block" id="PresListBuilder">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.preslistbuilder.PresListBuilder">[docs]</a>
-<span class="k">class</span> <span class="nc">PresListBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build list of talks and posters (presentations) from database entries&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PresListBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build list of talks and posters (presentations) from database</span>
+<span class="sd">    entries."""</span>
 
-    <span class="n">btype</span> <span class="o">=</span> <span class="s2">&quot;preslist&quot;</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;groups&quot;</span><span class="p">,</span> <span class="s2">&quot;institutions&quot;</span><span class="p">,</span> <span class="s2">&quot;people&quot;</span><span class="p">,</span> <span class="s2">&quot;grants&quot;</span><span class="p">,</span> <span class="s2">&quot;presentations&quot;</span><span class="p">,</span> <span class="s2">&quot;contacts&quot;</span><span class="p">]</span>
+    <span class="n">btype</span> <span class="o">=</span> <span class="s2">"preslist"</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"groups"</span><span class="p">,</span> <span class="s2">"institutions"</span><span class="p">,</span> <span class="s2">"people"</span><span class="p">,</span> <span class="s2">"grants"</span><span class="p">,</span> <span class="s2">"presentations"</span><span class="p">,</span> <span class="s2">"contacts"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="PresListBuilder.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.preslistbuilder.PresListBuilder.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;people&quot;</span><span class="p">),</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"people"</span><span class="p">),</span>
             <span class="n">key</span><span class="o">=</span><span class="n">position_key</span><span class="p">,</span>
             <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;contacts&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;contacts&quot;</span><span class="p">),</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"contacts"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"contacts"</span><span class="p">),</span>
             <span class="n">key</span><span class="o">=</span><span class="n">position_key</span><span class="p">,</span>
             <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;grants&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;grants&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;groups&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;groups&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;presentations&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;presentations&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;institutions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;institutions&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"grants"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"grants"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"groups"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"groups"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"presentations"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"presentations"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"institutions"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"institutions"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="PresListBuilder.latex">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.preslistbuilder.PresListBuilder.latex">[docs]</a>
-    <span class="k">def</span> <span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Render latex template&quot;&quot;&quot;</span>
-        <span class="n">everybody</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;contacts&quot;</span><span class="p">]</span>
-        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;groups&quot;</span><span class="p">]:</span>
-            <span class="n">grp</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span>
-            <span class="n">grpmember_ids</span> <span class="o">=</span> <span class="n">group_member_ids</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">],</span> <span class="n">grp</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Render latex template."""</span>
+        <span class="n">everybody</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"contacts"</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"groups"</span><span class="p">]:</span>
+            <span class="n">grp</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span>
+            <span class="n">grpmember_ids</span> <span class="o">=</span> <span class="n">group_member_ids</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">],</span> <span class="n">grp</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">grpmember_ids</span><span class="p">:</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">people</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">member</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">people</span><span class="p">:</span>
                         <span class="k">continue</span>
                 <span class="n">presclean</span> <span class="o">=</span> <span class="n">filter_presentations</span><span class="p">(</span>
-                    <span class="n">everybody</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;presentations&quot;</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;institutions&quot;</span><span class="p">],</span> <span class="n">member</span><span class="p">,</span> <span class="n">statuses</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;accepted&quot;</span><span class="p">]</span>
+                    <span class="n">everybody</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"presentations"</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"institutions"</span><span class="p">],</span> <span class="n">member</span><span class="p">,</span> <span class="n">statuses</span><span class="o">=</span><span class="p">[</span><span class="s2">"accepted"</span><span class="p">]</span>
                 <span class="p">)</span>
 
                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">presclean</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="n">presclean</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
                         <span class="n">presclean</span><span class="p">,</span>
-                        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
                         <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                     <span class="p">)</span>
-                    <span class="n">outfile</span> <span class="o">=</span> <span class="s2">&quot;presentations-&quot;</span> <span class="o">+</span> <span class="n">grp</span> <span class="o">+</span> <span class="s2">&quot;-&quot;</span> <span class="o">+</span> <span class="n">member</span>
-                    <span class="n">pi</span> <span class="o">=</span> <span class="p">[</span><span class="n">person</span> <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">person</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="n">member</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="n">outfile</span> <span class="o">=</span> <span class="s2">"presentations-"</span> <span class="o">+</span> <span class="n">grp</span> <span class="o">+</span> <span class="s2">"-"</span> <span class="o">+</span> <span class="n">member</span>
+                    <span class="n">pi</span> <span class="o">=</span> <span class="p">[</span><span class="n">person</span> <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span> <span class="k">if</span> <span class="n">person</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">member</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
-                        <span class="s2">&quot;preslist.tex&quot;</span><span class="p">,</span>
-                        <span class="n">outfile</span> <span class="o">+</span> <span class="s2">&quot;.tex&quot;</span><span class="p">,</span>
+                        <span class="s2">"preslist.tex"</span><span class="p">,</span>
+                        <span class="n">outfile</span> <span class="o">+</span> <span class="s2">".tex"</span><span class="p">,</span>
                         <span class="n">pi</span><span class="o">=</span><span class="n">pi</span><span class="p">,</span>
                         <span class="n">presentations</span><span class="o">=</span><span class="n">presclean</span><span class="p">,</span>
                         <span class="n">sentencecase</span><span class="o">=</span><span class="n">sentencecase</span><span class="p">,</span>
@@ -185,8 +199,8 @@
                     <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">trim_blocks</span> <span class="o">=</span> <span class="kc">True</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">lstrip_blocks</span> <span class="o">=</span> <span class="kc">True</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
-                        <span class="s2">&quot;preslist.txt&quot;</span><span class="p">,</span>
-                        <span class="n">outfile</span> <span class="o">+</span> <span class="s2">&quot;.txt&quot;</span><span class="p">,</span>
+                        <span class="s2">"preslist.txt"</span><span class="p">,</span>
+                        <span class="n">outfile</span> <span class="o">+</span> <span class="s2">".txt"</span><span class="p">,</span>
                         <span class="n">pi</span><span class="o">=</span><span class="n">pi</span><span class="p">,</span>
                         <span class="n">presentations</span><span class="o">=</span><span class="n">presclean</span><span class="p">,</span>
                         <span class="n">sentencecase</span><span class="o">=</span><span class="n">sentencecase</span><span class="p">,</span>
@@ -204,7 +218,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

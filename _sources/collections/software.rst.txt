@@ -8,9 +8,31 @@ The following lists key names mapped to its type and meaning for each entry.
 
 :_id: string, package id, required
 :active: boolean, the status whether the package is actively maintained or not., required
+:author: list, The authors that contribute to the software., required
 :grants: list, grant(s) that supported package development/maintenance, required
-:groups: list, research group(s) that develop the package., required
-:url: string, url to the package on GitHub or GitLab, etc., required
+:org_name: string, The organization name of the released software., required
+:platform_name: string, The platform that the software releases., required
+:program_description: string, The short description of the software., required
+:release: list, The release information of the software., required
+
+	:type: dict, optional
+
+		:major: integer, The major release number of the software at the release., optional
+		:minor: integer, The minor release number of the software at the release., optional
+		:patch: integer, The patch number of the software at the release., optional
+		:release_type: string, The type of release: 'major', 'minor', 'patch', or 'pre-release'., optional
+
+			Allowed values: 
+				* major
+				* minor
+				* patch
+				* pre-release
+		:pre_release: integer, The number of the release candidate when the release_type is 'pre-release'. Pattern follows major.minor.patch-rc.pre_release., optional
+		:release_date: ['string', 'date'], The date of release of the software., optional
+		:summary: string, The summary of main updates in the release., optional
+		:changes: list, Brief list of changes in the release., optional
+		:release_id: string, The id of the release in the GH page of the released software, which is used to build the url pointing to the release given the 'org_name' and 'repo_name'., optional
+:repo_name: string, The repository name of the released software., required
 
 
 YAML Example
@@ -18,14 +40,90 @@ YAML Example
 
 .. code-block:: yaml
 
-	unique-package-id:
+	diffpy.distanceprinter:
+	  active: false
+	  author:
+	    - Xiaohao Yang
+	    - Dasun Abeykoon
+	    - Scopatz, A
+	  grants:
+	    - NSF Funding
+	  org_name: diffpy
+	  platform_name: Github
+	  program_description: Distance Printer, calculate the inter atomic distances. 
+	    Part of xPDFsuite
+	  release:
+	    - changes:
+	        - Python 3.14 and something else
+	      major: 0
+	      minor: 1
+	      patch: 0
+	      release_date: '2025-10-26'
+	      release_id: 1.0.0
+	      release_type: minor
+	      summary: Python 3.14 and something else
+	  repo_name: diffpy.distanceprinter
+	diffpy.srxplanar:
 	  active: true
+	  author:
+	    - Xiaohao Yang
+	    - Rundong Hua
+	    - Zhiming Xu
+	    - scopatz
+	  grants:
+	    - NSF Funding
+	  org_name: diffpy
+	  platform_name: Github
+	  program_description: 2D diffraction image integration using non splitting 
+	    pixel algorithm.
+	  release:
+	    - changes:
+	        - Fix loadimage function correctly finds files when passed a relative 
+	          path.
+	      major: 1
+	      minor: 0
+	      patch: 1
+	      release_date: '2025-10-26'
+	      release_id: 1.0.1
+	      release_type: patch
+	      summary: Python 3.14 and something else
+	    - changes:
+	        - Change package to scikit-package level-5 standard.
+	      major: 0
+	      minor: 1
+	      patch: 1
+	      pre_release: 2
+	      release_date: '2025-10-20'
+	      release_id: 0.1.1-rc.2
+	      release_type: pre-release
+	      summary: Package pre-release
+	  repo_name: diffpy.srxplanar
+	diffpy.utils:
+	  active: true
+	  author:
+	    - Sanjoon Bob Lee
+	    - Zhiming Xu
+	    - Tieqiong Zhang
+	    - scopatz
 	  grants:
 	    - dmref15
-	    - SymPy-1.1
-	  groups:
-	    - ergs
-	  url: https://github.com/diffpy/diffpy.utils
+	  org_name: diffpy
+	  platform_name: Github
+	  program_description: General utilities for analyzing diffraction data
+	  release:
+	    - changes:
+	        - Deprecated Python 2 feature
+	        - Changed to scikit-packaged standard
+	        - Add some functionality
+	        - Modify existing function to make convenient
+	      major: 3
+	      minor: 1
+	      patch: 0
+	      release_date: '2025-10-25'
+	      release_id: 3.1.0
+	      release_type: major
+	      summary: Python 3.14 and something else
+	  repo_name: diffpy.utils
 
 
 JSON/Mongo Example
@@ -34,14 +132,110 @@ JSON/Mongo Example
 .. code-block:: json
 
 	{
-	    "_id": "unique-package-id",
-	    "active": true,
+	    "_id": "diffpy.distanceprinter",
+	    "active": false,
+	    "author": [
+	        "Xiaohao Yang",
+	        "Dasun Abeykoon",
+	        "Scopatz, A"
+	    ],
 	    "grants": [
-	        "dmref15",
-	        "SymPy-1.1"
+	        "NSF Funding"
 	    ],
-	    "groups": [
-	        "ergs"
+	    "org_name": "diffpy",
+	    "platform_name": "Github",
+	    "program_description": "Distance Printer, calculate the inter atomic distances. Part of xPDFsuite",
+	    "release": [
+	        {
+	            "changes": [
+	                "Python 3.14 and something else"
+	            ],
+	            "major": 0,
+	            "minor": 1,
+	            "patch": 0,
+	            "release_date": "2025-10-26",
+	            "release_id": "1.0.0",
+	            "release_type": "minor",
+	            "summary": "Python 3.14 and something else"
+	        }
 	    ],
-	    "url": "https://github.com/diffpy/diffpy.utils"
+	    "repo_name": "diffpy.distanceprinter"
+	}
+	{
+	    "_id": "diffpy.srxplanar",
+	    "active": true,
+	    "author": [
+	        "Xiaohao Yang",
+	        "Rundong Hua",
+	        "Zhiming Xu",
+	        "scopatz"
+	    ],
+	    "grants": [
+	        "NSF Funding"
+	    ],
+	    "org_name": "diffpy",
+	    "platform_name": "Github",
+	    "program_description": "2D diffraction image integration using non splitting pixel algorithm.",
+	    "release": [
+	        {
+	            "changes": [
+	                "Fix loadimage function correctly finds files when passed a relative path."
+	            ],
+	            "major": 1,
+	            "minor": 0,
+	            "patch": 1,
+	            "release_date": "2025-10-26",
+	            "release_id": "1.0.1",
+	            "release_type": "patch",
+	            "summary": "Python 3.14 and something else"
+	        },
+	        {
+	            "changes": [
+	                "Change package to scikit-package level-5 standard."
+	            ],
+	            "major": 0,
+	            "minor": 1,
+	            "patch": 1,
+	            "pre_release": 2,
+	            "release_date": "2025-10-20",
+	            "release_id": "0.1.1-rc.2",
+	            "release_type": "pre-release",
+	            "summary": "Package pre-release"
+	        }
+	    ],
+	    "repo_name": "diffpy.srxplanar"
+	}
+	{
+	    "_id": "diffpy.utils",
+	    "active": true,
+	    "author": [
+	        "Sanjoon Bob Lee",
+	        "Zhiming Xu",
+	        "Tieqiong Zhang",
+	        "scopatz"
+	    ],
+	    "grants": [
+	        "dmref15"
+	    ],
+	    "org_name": "diffpy",
+	    "platform_name": "Github",
+	    "program_description": "General utilities for analyzing diffraction data",
+	    "release": [
+	        {
+	            "changes": [
+	                "Deprecated Python 2 feature",
+	                "Changed to scikit-packaged standard",
+	                "Add some functionality",
+	                "Modify existing function to make convenient"
+	            ],
+	            "major": 3,
+	            "minor": 1,
+	            "patch": 0,
+	            "release_date": "2025-10-25",
+	            "release_id": "3.1.0",
+	            "release_type": "major",
+	            "summary": "Python 3.14 and something else"
+	        }
+	    ],
+	    "repo_name": "diffpy.utils"
 	}

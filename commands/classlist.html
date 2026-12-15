@@ -7,17 +7,20 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>classlist &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/commands/classlist.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -57,7 +63,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Regolith Commands</a><ul class="current">
@@ -68,6 +79,7 @@
 <li class="toctree-l2"><a class="reference internal" href="deploy.html">deploy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="email.html">email</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fs-to-mongo.html">fs-to-mongo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gh-extractor.html">gh-extractor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="grade.html">grade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="helper.html">helper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ingest.html">ingest</a></li>
@@ -101,6 +113,7 @@
           <li class="breadcrumb-item"><a href="index.html">Regolith Commands</a></li>
       <li class="breadcrumb-item active">classlist</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/commands/classlist.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -114,18 +127,17 @@
 <span class="w">                          </span>op<span class="w"> </span>filename<span class="w"> </span>course_id
 
 positional<span class="w"> </span>arguments:
-<span class="w">  </span>op<span class="w">                    </span>operatation<span class="w"> </span>to<span class="w"> </span>perform,<span class="w"> </span>such<span class="w"> </span>as<span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="w"> </span>or<span class="w"> </span><span class="s2">&quot;replace&quot;</span>.
-<span class="w">  </span>filename<span class="w">              </span>file<span class="w"> </span>to<span class="w"> </span><span class="nb">read</span><span class="w"> </span>class<span class="w"> </span>information<span class="w"> </span>from.
-<span class="w">  </span>course_id<span class="w">             </span>course<span class="w"> </span>identifier<span class="w"> </span>whose<span class="w"> </span>registry<span class="w"> </span>should<span class="w"> </span>be<span class="w"> </span>updated
+<span class="w">  </span>op<span class="w">                   </span>operatation<span class="w"> </span>to<span class="w"> </span>perform,<span class="w"> </span>such<span class="w"> </span>as<span class="w"> </span><span class="s2">"add"</span><span class="w"> </span>or<span class="w"> </span><span class="s2">"replace"</span>.
+<span class="w">  </span>filename<span class="w">             </span>file<span class="w"> </span>to<span class="w"> </span><span class="nb">read</span><span class="w"> </span>class<span class="w"> </span>information<span class="w"> </span>from.
+<span class="w">  </span>course_id<span class="w">            </span>course<span class="w"> </span>identifier<span class="w"> </span>whose<span class="w"> </span>registry<span class="w"> </span>should<span class="w"> </span>be<span class="w"> </span>updated
 
 options:
-<span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
-<span class="w">  </span>-f<span class="w"> </span>FORMAT,<span class="w"> </span>--format<span class="w"> </span>FORMAT
-<span class="w">                        </span>file<span class="w"> </span>/<span class="w"> </span>school<span class="w"> </span>format<span class="w"> </span>to<span class="w"> </span><span class="nb">read</span><span class="w"> </span>information<span class="w"> </span>from.<span class="w"> </span>Current
-<span class="w">                        </span>values<span class="w"> </span>are<span class="w"> </span><span class="s2">&quot;json&quot;</span><span class="w"> </span>and<span class="w"> </span><span class="s2">&quot;usc&quot;</span>.<span class="w"> </span>Determined<span class="w"> </span>from<span class="w"> </span>extension
-<span class="w">                        </span><span class="k">if</span><span class="w"> </span>not<span class="w"> </span>available.
-<span class="w">  </span>-d,<span class="w"> </span>--dry-run<span class="w">         </span>only<span class="w"> </span>does<span class="w"> </span>a<span class="w"> </span>dry<span class="w"> </span>run<span class="w"> </span>and<span class="w"> </span>reports<span class="w"> </span>results
-<span class="w">  </span>--db<span class="w"> </span>DB<span class="w">               </span>database<span class="w"> </span>name
+<span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">           </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
+<span class="w">  </span>-f,<span class="w"> </span>--format<span class="w"> </span>FORMAT<span class="w">  </span>file<span class="w"> </span>/<span class="w"> </span>school<span class="w"> </span>format<span class="w"> </span>to<span class="w"> </span><span class="nb">read</span><span class="w"> </span>information<span class="w"> </span>from.<span class="w"> </span>Current
+<span class="w">                       </span>values<span class="w"> </span>are<span class="w"> </span><span class="s2">"json"</span><span class="w"> </span>and<span class="w"> </span><span class="s2">"usc"</span>.<span class="w"> </span>Determined<span class="w"> </span>from<span class="w"> </span>extension
+<span class="w">                       </span><span class="k">if</span><span class="w"> </span>not<span class="w"> </span>available.
+<span class="w">  </span>-d,<span class="w"> </span>--dry-run<span class="w">        </span>only<span class="w"> </span>does<span class="w"> </span>a<span class="w"> </span>dry<span class="w"> </span>run<span class="w"> </span>and<span class="w"> </span>reports<span class="w"> </span>results
+<span class="w">  </span>--db<span class="w"> </span>DB<span class="w">              </span>database<span class="w"> </span>name
 </pre></div>
 </div>
 </section>
@@ -141,7 +153,7 @@ options:
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

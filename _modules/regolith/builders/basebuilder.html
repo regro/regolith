@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.builders.basebuilder &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/builders/basebuilder.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,44 +99,36 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.builders.basebuilder</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Builder Base Classes&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Builder Base Classes."""</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">from</span> <span class="nn">glob</span> <span class="kn">import</span> <span class="n">glob</span>
-<span class="kn">from</span> <span class="nn">itertools</span> <span class="kn">import</span> <span class="n">groupby</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">groupby</span>
 
-<span class="kn">from</span> <span class="nn">jinja2</span> <span class="kn">import</span> <span class="n">Environment</span><span class="p">,</span> <span class="n">FileSystemLoader</span>
-<span class="kn">from</span> <span class="nn">xonsh.api</span> <span class="kn">import</span> <span class="n">subprocess</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jinja2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Environment</span><span class="p">,</span> <span class="n">FileSystemLoader</span>
 
-<span class="k">try</span><span class="p">:</span>
-    <span class="kn">from</span> <span class="nn">bibtexparser.bibdatabase</span> <span class="kn">import</span> <span class="n">BibDatabase</span>
-    <span class="kn">from</span> <span class="nn">bibtexparser.bwriter</span> <span class="kn">import</span> <span class="n">BibTexWriter</span>
-
-    <span class="n">HAVE_BIBTEX_PARSER</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="n">HAVE_BIBTEX_PARSER</span> <span class="o">=</span> <span class="kc">False</span>
-
-<span class="kn">from</span> <span class="nn">regolith.sorters</span> <span class="kn">import</span> <span class="n">category_val</span><span class="p">,</span> <span class="n">date_key</span><span class="p">,</span> <span class="n">doc_date_key</span><span class="p">,</span> <span class="n">level_val</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">LATEX_OPTS</span><span class="p">,</span> <span class="n">date_to_rfc822</span><span class="p">,</span> <span class="n">gets</span><span class="p">,</span> <span class="n">latex_safe</span><span class="p">,</span> <span class="n">latex_safe_url</span><span class="p">,</span> <span class="n">month_and_year</span><span class="p">,</span> <span class="n">rfc822now</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.sorters</span><span class="w"> </span><span class="kn">import</span> <span class="n">category_val</span><span class="p">,</span> <span class="n">date_key</span><span class="p">,</span> <span class="n">doc_date_key</span><span class="p">,</span> <span class="n">level_val</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">LATEX_OPTS</span><span class="p">,</span> <span class="n">date_to_rfc822</span><span class="p">,</span> <span class="n">gets</span><span class="p">,</span> <span class="n">latex_safe</span><span class="p">,</span> <span class="n">latex_safe_url</span><span class="p">,</span> <span class="n">month_and_year</span><span class="p">,</span> <span class="n">rfc822now</span>
 
 
 <div class="viewcode-block" id="BuilderBase">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.BuilderBase">[docs]</a>
-<span class="k">class</span> <span class="nc">BuilderBase</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for builders&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BuilderBase</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Base class for builders."""</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rc</span> <span class="o">=</span> <span class="n">rc</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">bldir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">builddir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">btype</span><span class="p">)</span>
         <span class="c1"># allow subclasses to override</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;env&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"env"</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="p">(</span>
                 <span class="n">loader</span><span class="o">=</span><span class="n">FileSystemLoader</span><span class="p">(</span>
                     <span class="p">[</span>
-                        <span class="s2">&quot;templates&quot;</span><span class="p">,</span>
+                        <span class="s2">"templates"</span><span class="p">,</span>
                         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
                             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)),</span>
-                            <span class="s2">&quot;templates&quot;</span><span class="p">,</span>
+                            <span class="s2">"templates"</span><span class="p">,</span>
                         <span class="p">),</span>
                     <span class="p">]</span>
                 <span class="p">)</span>
@@ -136,28 +139,29 @@
 
 <div class="viewcode-block" id="BuilderBase.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.BuilderBase.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;len&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;True&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;False&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;None&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;sorted&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;groupby&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">groupby</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;gets&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gets</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;date_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_key</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;doc_date_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">doc_date_key</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;level_val&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">level_val</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;category_val&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">category_val</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;rfc822now&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rfc822now</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;date_to_rfc822&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_to_rfc822</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"len"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"True"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"False"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"None"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"sorted"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"groupby"</span><span class="p">]</span> <span class="o">=</span> <span class="n">groupby</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"gets"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gets</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"date_key"</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_key</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"doc_date_key"</span><span class="p">]</span> <span class="o">=</span> <span class="n">doc_date_key</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"level_val"</span><span class="p">]</span> <span class="o">=</span> <span class="n">level_val</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"category_val"</span><span class="p">]</span> <span class="o">=</span> <span class="n">category_val</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"rfc822now"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rfc822now</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"date_to_rfc822"</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_to_rfc822</span></div>
 
 
 <div class="viewcode-block" id="BuilderBase.render">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.BuilderBase.render">[docs]</a>
-    <span class="k">def</span> <span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tname</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Render the template into a file using the kwargs and global context</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tname</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Render the template into a file using the kwargs and global</span>
+<span class="sd">        context.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -167,23 +171,23 @@
 <span class="sd">            Resulting file name</span>
 <span class="sd">        kwargs : dict</span>
 <span class="sd">            Additional kwargs to the renderer</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">template</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">get_template</span><span class="p">(</span><span class="n">tname</span><span class="p">)</span>
         <span class="n">ctx</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">)</span>
         <span class="n">ctx</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">ctx</span><span class="p">[</span><span class="s2">&quot;rc&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;rc&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="p">)</span>
-        <span class="n">ctx</span><span class="p">[</span><span class="s2">&quot;static&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;static&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="s2">&quot;static&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fname</span><span class="p">)))</span>
-        <span class="n">ctx</span><span class="p">[</span><span class="s2">&quot;root&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;root&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fname</span><span class="p">)))</span>
+        <span class="n">ctx</span><span class="p">[</span><span class="s2">"rc"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rc"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="p">)</span>
+        <span class="n">ctx</span><span class="p">[</span><span class="s2">"static"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"static"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="s2">"static"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fname</span><span class="p">)))</span>
+        <span class="n">ctx</span><span class="p">[</span><span class="s2">"root"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"root"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fname</span><span class="p">)))</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bldir</span><span class="p">,</span> <span class="n">fname</span><span class="p">),</span> <span class="s2">&quot;wt&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bldir</span><span class="p">,</span> <span class="n">fname</span><span class="p">),</span> <span class="s2">"wt"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BuilderBase.build">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.BuilderBase.build">[docs]</a>
-    <span class="k">def</span> <span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build the thing that is being built, note this runs all commands</span>
-<span class="sd">        listed in ``self.cmds``&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Build the thing that is being built, note this runs all</span>
+<span class="sd">        commands listed in ``self.cmds``"""</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bldir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cmds</span><span class="p">:</span>
             <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cmd</span><span class="p">)()</span></div>
@@ -193,63 +197,60 @@
 
 <div class="viewcode-block" id="LatexBuilderBase">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.LatexBuilderBase">[docs]</a>
-<span class="k">class</span> <span class="nc">LatexBuilderBase</span><span class="p">(</span><span class="n">BuilderBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for Latex builders&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LatexBuilderBase</span><span class="p">(</span><span class="n">BuilderBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Base class for Latex builders."""</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cmds</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;latex&quot;</span><span class="p">,</span> <span class="s2">&quot;clean&quot;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">HAVE_BIBTEX_PARSER</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">bibdb</span> <span class="o">=</span> <span class="n">BibDatabase</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">bibwriter</span> <span class="o">=</span> <span class="n">BibTexWriter</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cmds</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"latex"</span><span class="p">,</span> <span class="s2">"clean"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="LatexBuilderBase.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.LatexBuilderBase.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;month_and_year&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">month_and_year</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;latex_safe&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">latex_safe</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;latex_safe_url&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">latex_safe_url</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"month_and_year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">month_and_year</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"latex_safe"</span><span class="p">]</span> <span class="o">=</span> <span class="n">latex_safe</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"latex_safe_url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">latex_safe_url</span></div>
 
 
 <div class="viewcode-block" id="LatexBuilderBase.run">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.LatexBuilderBase.run">[docs]</a>
-    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cmd</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run command in build dir&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cmd</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Run command in build dir."""</span>
         <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bldir</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LatexBuilderBase.pdf">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.LatexBuilderBase.pdf">[docs]</a>
-    <span class="k">def</span> <span class="nf">pdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compiles latex files to PDF&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Compiles latex files to PDF."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">pdf</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;nt&quot;</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">&quot;pdflatex&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">LATEX_OPTS</span> <span class="o">+</span> <span class="p">[</span><span class="n">base</span> <span class="o">+</span> <span class="s2">&quot;.tex&quot;</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"nt"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"pdflatex"</span><span class="p">]</span> <span class="o">+</span> <span class="n">LATEX_OPTS</span> <span class="o">+</span> <span class="p">[</span><span class="n">base</span> <span class="o">+</span> <span class="s2">".tex"</span><span class="p">])</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">&quot;latex&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">LATEX_OPTS</span> <span class="o">+</span> <span class="p">[</span><span class="n">base</span> <span class="o">+</span> <span class="s2">&quot;.tex&quot;</span><span class="p">])</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">&quot;dvipdf&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">])</span></div>
+                <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"latex"</span><span class="p">]</span> <span class="o">+</span> <span class="n">LATEX_OPTS</span> <span class="o">+</span> <span class="p">[</span><span class="n">base</span> <span class="o">+</span> <span class="s2">".tex"</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"dvipdf"</span><span class="p">,</span> <span class="n">base</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="LatexBuilderBase.clean">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.basebuilder.LatexBuilderBase.clean">[docs]</a>
-    <span class="k">def</span> <span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove files created by latex&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Remove files created by latex."""</span>
         <span class="n">postfixes</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;*.dvi&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.toc&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.aux&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.out&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.log&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.bbl&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.blg&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.log&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.spl&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*~&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.spl&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*.run.xml&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;*-blx.bib&quot;</span><span class="p">,</span>
+            <span class="s2">"*.dvi"</span><span class="p">,</span>
+            <span class="s2">"*.toc"</span><span class="p">,</span>
+            <span class="s2">"*.aux"</span><span class="p">,</span>
+            <span class="s2">"*.out"</span><span class="p">,</span>
+            <span class="s2">"*.log"</span><span class="p">,</span>
+            <span class="s2">"*.bbl"</span><span class="p">,</span>
+            <span class="s2">"*.blg"</span><span class="p">,</span>
+            <span class="s2">"*.log"</span><span class="p">,</span>
+            <span class="s2">"*.spl"</span><span class="p">,</span>
+            <span class="s2">"*~"</span><span class="p">,</span>
+            <span class="s2">"*.spl"</span><span class="p">,</span>
+            <span class="s2">"*.run.xml"</span><span class="p">,</span>
+            <span class="s2">"*-blx.bib"</span><span class="p">,</span>
         <span class="p">]</span>
         <span class="n">to_rm</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">pst</span> <span class="ow">in</span> <span class="n">postfixes</span><span class="p">:</span>
@@ -267,7 +268,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -22,6 +22,9 @@ The following contain the regolith schemas and examples in both YAML and JSON/Mo
     groups
     institutions
     jobs
+    mc_goals
+    mc_projects
+    mc_tasks
     meetings
     news
     people
@@ -32,6 +35,8 @@ The following contain the regolith schemas and examples in both YAML and JSON/Mo
     proposals
     reading_lists
     refereeReports
+    slides
     software
     students
+    talks
     todos

@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.builders.postdocadbuilder &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/builders/postdocadbuilder.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,53 +99,53 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.builders.postdocadbuilder</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Builder for Current and Pending Reports.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Builder for Current and Pending Reports."""</span>
 
-<span class="kn">from</span> <span class="nn">regolith.builders.basebuilder</span> <span class="kn">import</span> <span class="n">LatexBuilderBase</span>
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">all_docs_from_collection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.builders.basebuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatexBuilderBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_docs_from_collection</span>
 
 
 <div class="viewcode-block" id="PostdocadBuilder">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.postdocadbuilder.PostdocadBuilder">[docs]</a>
-<span class="k">class</span> <span class="nc">PostdocadBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build current and pending report from database entries&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PostdocadBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build current and pending report from database entries."""</span>
 
-    <span class="n">btype</span> <span class="o">=</span> <span class="s2">&quot;postdocads&quot;</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;postdocads&quot;</span><span class="p">]</span>
+    <span class="n">btype</span> <span class="o">=</span> <span class="s2">"postdocads"</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"postdocads"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="PostdocadBuilder.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.postdocadbuilder.PostdocadBuilder.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;postdocads&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;postdocads&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"postdocads"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"postdocads"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="PostdocadBuilder.latex">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.postdocadbuilder.PostdocadBuilder.latex">[docs]</a>
-    <span class="k">def</span> <span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Render latex template&quot;&quot;&quot;</span>
-        <span class="k">for</span> <span class="n">ads</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;postdocads&quot;</span><span class="p">]:</span>
-            <span class="n">goals</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;projectGoals&quot;</span><span class="p">]</span>
-            <span class="n">positionOn</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;positionOn&quot;</span><span class="p">]</span>
-            <span class="n">projectTasks</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;projectTasks&quot;</span><span class="p">]</span>
-            <span class="n">requiredExperience</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;requiredExperience&quot;</span><span class="p">]</span>
-            <span class="n">additionalDesiredExperience</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;additionalDesiredExperience&quot;</span><span class="p">]</span>
-            <span class="n">startDate</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;startDate&quot;</span><span class="p">]</span>
-            <span class="n">thirdYear</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;thirdyear&quot;</span><span class="p">]</span>
-            <span class="n">k</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span>
-            <span class="n">applicationDeadline</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">&quot;applicationDeadline&quot;</span><span class="p">]</span>
-            <span class="n">outname</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Render latex template."""</span>
+        <span class="k">for</span> <span class="n">ads</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"postdocads"</span><span class="p">]:</span>
+            <span class="n">goals</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"projectGoals"</span><span class="p">]</span>
+            <span class="n">positionOn</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"positionOn"</span><span class="p">]</span>
+            <span class="n">projectTasks</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"projectTasks"</span><span class="p">]</span>
+            <span class="n">requiredExperience</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"requiredExperience"</span><span class="p">]</span>
+            <span class="n">additionalDesiredExperience</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"additionalDesiredExperience"</span><span class="p">]</span>
+            <span class="n">startDate</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"startDate"</span><span class="p">]</span>
+            <span class="n">thirdYear</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"thirdyear"</span><span class="p">]</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span>
+            <span class="n">applicationDeadline</span> <span class="o">=</span> <span class="n">ads</span><span class="p">[</span><span class="s2">"applicationDeadline"</span><span class="p">]</span>
+            <span class="n">outname</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
-                <span class="s2">&quot;postdocad.tex&quot;</span><span class="p">,</span>
-                <span class="n">outname</span> <span class="o">+</span> <span class="s2">&quot;.tex&quot;</span><span class="p">,</span>
+                <span class="s2">"postdocad.tex"</span><span class="p">,</span>
+                <span class="n">outname</span> <span class="o">+</span> <span class="s2">".tex"</span><span class="p">,</span>
                 <span class="n">projectGoals</span><span class="o">=</span><span class="n">goals</span><span class="p">,</span>
                 <span class="n">positionOn</span><span class="o">=</span><span class="n">positionOn</span><span class="p">,</span>
                 <span class="n">projectTasks</span><span class="o">=</span><span class="n">projectTasks</span><span class="p">,</span>
@@ -145,7 +156,7 @@
                 <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span>
                 <span class="n">applicationDeadline</span><span class="o">=</span><span class="n">applicationDeadline</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="s2">&quot;test&quot;</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="s2">"test"</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -157,7 +168,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

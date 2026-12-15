@@ -1,10 +1,10 @@
 Mongo Database Maintenance
 ==========================
 
-Enabling Database Maintenance Functionality
--------------------------------------------
+Enabling Database Functionality
+-----------------------------
 
-| This section is for those who would like to maintain a MongoDB backend (local or remote) to varying extents. (note:
+| This section is for those who would like to maintain a MongoDB backend (local or remote). (note:
   if you are simply doing read-writes to an **existing remote mongo server** with **existing collections** via the
   helpers or gui, please skip)
 
@@ -47,7 +47,7 @@ Setting Up a Server
 **LOCAL**
 
 | Your local server is automatically running as a service on localhost if you have downloaded the community version of
-  mongodb correctly. **Congradulations!**
+  mongodb correctly. **Congratulations!**
 
 | Accessing your local mongodb server **for administrative purposes** can be done simply by typing "mongo" into your
   terminal, which opens the mongodb shell. By default, you will have three databases present (admin, config, local).

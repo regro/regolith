@@ -1,0 +1,207 @@
+Slides
+======
+This collection contains decks of slides on a single topic, which are assembled into talks by the talks collection.
+
+Schema
+------
+The following lists key names mapped to its type and meaning for each entry.
+
+:_id: string, The unique id for the deck, which is the name the talks collection refers to it by., required
+:name: string, The human readable name of the deck., optional
+:slides: list, The slides in the deck, in the order they are shown., required
+
+	:type: dict, optional
+
+		:type: string, The kind of slide, which selects the latex template used to lay it out., optional
+
+			Allowed values: 
+				* text
+				* image
+				* imageleft-2col
+				* imageright-2col
+				* animation
+				* cork
+				* cork_2col
+		:title: string, The title placed at the top of the slide., optional
+		:image: string, The name of the image file to place on the slide, without its extension. It is resolved against the graphics path of the latex template., optional
+		:caption: string, The caption placed under the image., optional
+		:fig_width: ['float', 'integer'], The width of the image as a fraction of the column it is placed in., optional
+		:fig_rotation: ['float', 'integer'], The rotation applied to the image, in degrees., optional
+		:imagecol_width: ['float', 'integer'], The width of the image column as a fraction of the slide, for the two column slide types., optional
+		:intro: ['string', 'list'], The text placed above the bullets., optional
+		:bullets: ['string', 'list'], The bulleted points making up the body of the slide., optional
+		:outro: ['string', 'list'], The text placed below the bullets., optional
+		:shrink: boolean, Whether the slide is shrunk to fit its content onto one frame., optional
+		:n-frames: integer, The number of frames in the animation, for slides of the animation type., optional
+		:notes: ['string', 'list'], The speaker notes for the slide., optional
+		:question: string, The question posed to the audience, for slides of the cork and cork_2col types., optional
+		:answers: ['string', 'list'], The answers offered to the audience, revealed one at a time, for slides of the cork and cork_2col types., optional
+		:solution: ['string', 'list'], The answer to the question posed on the slide, for slides used in teaching., optional
+		:paper: dict, The paper the content of the slide is taken from., optional
+
+			:doi: string, The doi of the paper., optional
+			:avatars: ['string', 'list'], The ids of the people whose avatars are shown beside the citation., optional
+			:render: boolean, Whether the citation is rendered on the slide., optional
+:tags: ['string', 'list'], The tags used to find the deck., optional
+
+
+YAML Example
+------------
+
+.. code-block:: yaml
+
+	example-introduction:
+	  name: introduction
+	  slides:
+	    - bullets:
+	        - crystals are described by an average structure
+	        - real materials deviate from that average
+	        - those deviations control the properties
+	      intro: Three ideas underpin the rest of the talk.
+	      outro: We will return to each of these.
+	      shrink: false
+	      title: What is local structure?
+	      type: text
+	    - bullets:
+	        - the surface is not the same as the core
+	      caption: A nanoparticle with a disordered surface.
+	      fig_rotation: 0
+	      fig_width: 0.9
+	      image: example_nanoparticle
+	      imagecol_width: 0.5
+	      paper:
+	        avatars:
+	          - sbillinge
+	        doi: 10.1107/S002188981000988X
+	        render: true
+	      shrink: false
+	      title: The nanostructure problem
+	      type: imageleft-2col
+	  tags:
+	    - introduction
+	    - overview
+	example-methods:
+	  name: methods
+	  slides:
+	    - caption: The diffractometer used to collect the data.
+	      fig_rotation: 0
+	      fig_width: 0.8
+	      image: example_diffractometer
+	      shrink: false
+	      title: Measuring a pair distribution function
+	      type: image
+	    - bullets:
+	        - correct and normalize the measured intensity
+	        - Fourier transform to real space
+	        - fit a structure model to the result
+	      caption: The Fourier transform of the total scattering structure function.
+	      fig_rotation: 0
+	      fig_width: 0.9
+	      image: example_transform
+	      imagecol_width: 0.4
+	      intro: The transform is done in three steps.
+	      shrink: true
+	      title: From diffraction pattern to PDF
+	      type: imageright-2col
+	    - bullets:
+	        - the near neighbour distances
+	        - how ordered the structure is over longer distances
+	      outro: Both are hidden in the average structure.
+	      shrink: false
+	      title: What the PDF tells us
+	      type: text
+	  tags:
+	    - methods
+
+
+JSON/Mongo Example
+------------------
+
+.. code-block:: json
+
+	{
+	    "_id": "example-introduction",
+	    "name": "introduction",
+	    "slides": [
+	        {
+	            "bullets": [
+	                "crystals are described by an average structure",
+	                "real materials deviate from that average",
+	                "those deviations control the properties"
+	            ],
+	            "intro": "Three ideas underpin the rest of the talk.",
+	            "outro": "We will return to each of these.",
+	            "shrink": false,
+	            "title": "What is local structure?",
+	            "type": "text"
+	        },
+	        {
+	            "bullets": [
+	                "the surface is not the same as the core"
+	            ],
+	            "caption": "A nanoparticle with a disordered surface.",
+	            "fig_rotation": 0,
+	            "fig_width": 0.9,
+	            "image": "example_nanoparticle",
+	            "imagecol_width": 0.5,
+	            "paper": {
+	                "avatars": [
+	                    "sbillinge"
+	                ],
+	                "doi": "10.1107/S002188981000988X",
+	                "render": true
+	            },
+	            "shrink": false,
+	            "title": "The nanostructure problem",
+	            "type": "imageleft-2col"
+	        }
+	    ],
+	    "tags": [
+	        "introduction",
+	        "overview"
+	    ]
+	}
+	{
+	    "_id": "example-methods",
+	    "name": "methods",
+	    "slides": [
+	        {
+	            "caption": "The diffractometer used to collect the data.",
+	            "fig_rotation": 0,
+	            "fig_width": 0.8,
+	            "image": "example_diffractometer",
+	            "shrink": false,
+	            "title": "Measuring a pair distribution function",
+	            "type": "image"
+	        },
+	        {
+	            "bullets": [
+	                "correct and normalize the measured intensity",
+	                "Fourier transform to real space",
+	                "fit a structure model to the result"
+	            ],
+	            "caption": "The Fourier transform of the total scattering structure function.",
+	            "fig_rotation": 0,
+	            "fig_width": 0.9,
+	            "image": "example_transform",
+	            "imagecol_width": 0.4,
+	            "intro": "The transform is done in three steps.",
+	            "shrink": true,
+	            "title": "From diffraction pattern to PDF",
+	            "type": "imageright-2col"
+	        },
+	        {
+	            "bullets": [
+	                "the near neighbour distances",
+	                "how ordered the structure is over longer distances"
+	            ],
+	            "outro": "Both are hidden in the average structure.",
+	            "shrink": false,
+	            "title": "What the PDF tells us",
+	            "type": "text"
+	        }
+	    ],
+	    "tags": [
+	        "methods"
+	    ]
+	}

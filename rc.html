@@ -7,22 +7,25 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Top-level Configuration Keys &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/rc.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=016a97bc"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=f539c95a"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=cca77546"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Collections" href="collections/index.html" />
-    <link rel="prev" title="Broker" href="tutorials/broker.html" /> 
+    <link rel="prev" title="Mission Control" href="mission-control.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,6 +51,9 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mission-control.html">Mission Control</a></li>
+</ul>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Top-level Configuration Keys</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#builddir"><code class="docutils literal notranslate"><span class="pre">builddir</span></code></a></li>
@@ -71,6 +77,11 @@
 <li class="toctree-l2"><a class="reference internal" href="#debug"><code class="docutils literal notranslate"><span class="pre">debug</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#blacklist"><code class="docutils literal notranslate"><span class="pre">blacklist</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#schemas"><code class="docutils literal notranslate"><span class="pre">schemas</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mission-control-dir"><code class="docutils literal notranslate"><span class="pre">mission_control_dir</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mission-control-periods"><code class="docutils literal notranslate"><span class="pre">mission_control_periods</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mission-control-meeting-day"><code class="docutils literal notranslate"><span class="pre">mission_control_meeting_day</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mission-control-also-build"><code class="docutils literal notranslate"><span class="pre">mission_control_also_build</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mission-control-keep-finished-days"><code class="docutils literal notranslate"><span class="pre">mission_control_keep_finished_days</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#static-source"><code class="docutils literal notranslate"><span class="pre">static_source</span></code></a></li>
 </ul>
 </li>
@@ -80,7 +91,12 @@
 <li class="toctree-l1"><a class="reference internal" href="collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="commands/index.html">Regolith Commands</a></li>
@@ -105,6 +121,7 @@
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">Top-level Configuration Keys</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/rc.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -118,7 +135,7 @@
 <section id="builddir">
 <h2><code class="docutils literal notranslate"><span class="pre">builddir</span></code><a class="headerlink" href="#builddir" title="Link to this heading"></a></h2>
 <p>The temporary location to build whatever it is needs building.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;path/to/dir&#39;</span> <span class="ow">or</span> <span class="kc">None</span>  <span class="c1"># string, optional</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s1">'path/to/dir'</span> <span class="ow">or</span> <span class="kc">None</span>  <span class="c1"># string, optional</span>
 </pre></div>
 </div>
 </section>
@@ -132,12 +149,12 @@ if unspecified.</p>
 <p>This represents the public or private databases that are used to store unstructured data about the group
 and its activities.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>  <span class="c1"># list of dictionaries in order of precedence</span>
- <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span>  <span class="c1"># string identifier for databases name</span>
- <span class="s1">&#39;url&#39;</span><span class="p">:</span> <span class="s1">&#39;http://...&#39;</span><span class="p">,</span>  <span class="c1"># location of database</span>
- <span class="s1">&#39;path&#39;</span><span class="p">:</span> <span class="s1">&#39;path/to/database&#39;</span><span class="p">,</span>  <span class="c1"># inside of the resource location</span>
- <span class="s1">&#39;public&#39;</span><span class="p">:</span> <span class="kc">True</span> <span class="o">|</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># whether the database is fully public or may contain</span>
+ <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'x'</span><span class="p">,</span>  <span class="c1"># string identifier for databases name</span>
+ <span class="s1">'url'</span><span class="p">:</span> <span class="s1">'http://...'</span><span class="p">,</span>  <span class="c1"># location of database</span>
+ <span class="s1">'path'</span><span class="p">:</span> <span class="s1">'path/to/database'</span><span class="p">,</span>  <span class="c1"># inside of the resource location</span>
+ <span class="s1">'public'</span><span class="p">:</span> <span class="kc">True</span> <span class="o">|</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># whether the database is fully public or may contain</span>
                           <span class="c1"># sensitive information.</span>
- <span class="s1">&#39;local&#39;</span><span class="p">:</span> <span class="kc">True</span> <span class="o">|</span> <span class="kc">False</span>  <span class="c1"># Whether or not git, hg, or mongo are locally hosted/updated or full remote</span>
+ <span class="s1">'local'</span><span class="p">:</span> <span class="kc">True</span> <span class="o">|</span> <span class="kc">False</span>  <span class="c1"># Whether or not git, hg, or mongo are locally hosted/updated or full remote</span>
  <span class="p">},</span>
  <span class="o">...</span>
  <span class="p">]</span>
@@ -148,10 +165,10 @@ and its activities.</p>
 <h2><code class="docutils literal notranslate"><span class="pre">stores</span></code><a class="headerlink" href="#stores" title="Link to this heading"></a></h2>
 <p>This is used to represent connection information to document stores, think PDFs, images, etc.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>  <span class="c1"># list of dictionaries in order of precedence</span>
- <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span>  <span class="c1"># string identifier for store name</span>
- <span class="s1">&#39;url&#39;</span><span class="p">:</span> <span class="s1">&#39;http://...&#39;</span><span class="p">,</span>  <span class="c1"># location of the store</span>
- <span class="s1">&#39;path&#39;</span><span class="p">:</span> <span class="s1">&#39;path/to/store&#39;</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># inside of the resource location, optional</span>
- <span class="s1">&#39;public&#39;</span><span class="p">:</span> <span class="kc">True</span> <span class="o">|</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># whether the store is fully public or may contain</span>
+ <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'x'</span><span class="p">,</span>  <span class="c1"># string identifier for store name</span>
+ <span class="s1">'url'</span><span class="p">:</span> <span class="s1">'http://...'</span><span class="p">,</span>  <span class="c1"># location of the store</span>
+ <span class="s1">'path'</span><span class="p">:</span> <span class="s1">'path/to/store'</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># inside of the resource location, optional</span>
+ <span class="s1">'public'</span><span class="p">:</span> <span class="kc">True</span> <span class="o">|</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># whether the store is fully public or may contain</span>
                           <span class="c1"># sensitive information.</span>
  <span class="p">},</span>
  <span class="o">...</span>
@@ -172,10 +189,10 @@ HTML build dir, if it is present.</p>
 <h2><code class="docutils literal notranslate"><span class="pre">deploy</span></code><a class="headerlink" href="#deploy" title="Link to this heading"></a></h2>
 <p>This is a list of deployment targets to send information to from the build directories.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span>  <span class="c1"># list of dictionaries in order of precedence</span>
- <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span>  <span class="c1"># string identifier for store name</span>
- <span class="s1">&#39;url&#39;</span><span class="p">:</span> <span class="s1">&#39;http://...&#39;</span><span class="p">,</span>  <span class="c1"># location of the store</span>
- <span class="s1">&#39;src&#39;</span><span class="p">:</span> <span class="s1">&#39;path/to/src/in/builddir&#39;</span><span class="p">,</span> <span class="c1"># what are we copying, eg &#39;html&#39;(optional, the default)</span>
- <span class="s1">&#39;dst&#39;</span><span class="p">:</span> <span class="s1">&#39;path/to/dest/in/deploydir/x&#39;</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># inside of the resource location, optional</span>
+ <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'x'</span><span class="p">,</span>  <span class="c1"># string identifier for store name</span>
+ <span class="s1">'url'</span><span class="p">:</span> <span class="s1">'http://...'</span><span class="p">,</span>  <span class="c1"># location of the store</span>
+ <span class="s1">'src'</span><span class="p">:</span> <span class="s1">'path/to/src/in/builddir'</span><span class="p">,</span> <span class="c1"># what are we copying, eg 'html'(optional, the default)</span>
+ <span class="s1">'dst'</span><span class="p">:</span> <span class="s1">'path/to/dest/in/deploydir/x'</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># inside of the resource location, optional</span>
  <span class="p">},</span>
  <span class="o">...</span>
  <span class="p">]</span>
@@ -186,7 +203,7 @@ HTML build dir, if it is present.</p>
 <h2><code class="docutils literal notranslate"><span class="pre">deploydir</span></code><a class="headerlink" href="#deploydir" title="Link to this heading"></a></h2>
 <p>The temporary location to for all deployment directories.  If not present, this
 will default to a <code class="docutils literal notranslate"><span class="pre">deploy</span></code> dir inside of the <code class="docutils literal notranslate"><span class="pre">builddir</span></code></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;path/to/dir&#39;</span> <span class="ow">or</span> <span class="kc">None</span>  <span class="c1"># string, optional</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s1">'path/to/dir'</span> <span class="ow">or</span> <span class="kc">None</span>  <span class="c1"># string, optional</span>
 </pre></div>
 </div>
 </section>
@@ -198,7 +215,7 @@ can set them in the run control file should you choose to.</p>
 <section id="cmd">
 <h2><code class="docutils literal notranslate"><span class="pre">cmd</span></code><a class="headerlink" href="#cmd" title="Link to this heading"></a></h2>
 <p>The command to run.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;rc&#39;</span> <span class="o">|</span> <span class="s1">&#39;add&#39;</span> <span class="o">|</span> <span class="o">...</span>  <span class="c1"># str</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s1">'rc'</span> <span class="o">|</span> <span class="s1">'add'</span> <span class="o">|</span> <span class="o">...</span>  <span class="c1"># str</span>
 </pre></div>
 </div>
 </section>
@@ -208,7 +225,7 @@ can set them in the run control file should you choose to.</p>
 </section>
 <section id="db">
 <h2><code class="docutils literal notranslate"><span class="pre">db</span></code><a class="headerlink" href="#db" title="Link to this heading"></a></h2>
-<p>The database to use.  This should coorespond to the name field of one of the <code class="docutils literal notranslate"><span class="pre">databases</span></code> entries.</p>
+<p>The database to use.  This should correspond to the name field of one of the <code class="docutils literal notranslate"><span class="pre">databases</span></code> entries.</p>
 </section>
 <section id="coll">
 <h2><code class="docutils literal notranslate"><span class="pre">coll</span></code><a class="headerlink" href="#coll" title="Link to this heading"></a></h2>
@@ -224,7 +241,7 @@ can set them in the run control file should you choose to.</p>
 </section>
 <section id="filename">
 <h2><code class="docutils literal notranslate"><span class="pre">filename</span></code><a class="headerlink" href="#filename" title="Link to this heading"></a></h2>
-<p>Sting that is a path to a file to operate on.</p>
+<p>String that is a path to a file to operate on.</p>
 </section>
 <section id="debug">
 <h2><code class="docutils literal notranslate"><span class="pre">debug</span></code><a class="headerlink" href="#debug" title="Link to this heading"></a></h2>
@@ -239,12 +256,84 @@ can set them in the run control file should you choose to.</p>
 <h2><code class="docutils literal notranslate"><span class="pre">schemas</span></code><a class="headerlink" href="#schemas" title="Link to this heading"></a></h2>
 <p>Dict of dicts which overrides the schema for a key in a collection.</p>
 <p>For example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">schema</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;people&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;anyof_type&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;string&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">]}}}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">schema</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'people'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'anyof_type'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'string'</span><span class="p">,</span> <span class="s1">'number'</span><span class="p">]}}}</span>
 </pre></div>
 </div>
 <p>would allow the names of people to also be
 <a class="reference external" href="https://youtu.be/nW-bFGzNMXw?t=42s">numbers</a>.</p>
 <p>See the collections for a complete list of the schemas.</p>
+</section>
+<section id="mission-control-dir">
+<h2><code class="docutils literal notranslate"><span class="pre">mission_control_dir</span></code><a class="headerlink" href="#mission-control-dir" title="Link to this heading"></a></h2>
+<p>Where the mission control documents are written, one markdown file per person.
+This is usually a folder people can reach from anywhere, such as a shared Box
+folder, since the documents are edited in meetings and read back from there. If
+none is provided they go under <code class="docutils literal notranslate"><span class="pre">builddir/mission-control</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"mission_control_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:/Users/simon/Box/group/mission-control"</span>
+</pre></div>
+</div>
+</section>
+<section id="mission-control-periods">
+<h2><code class="docutils literal notranslate"><span class="pre">mission_control_periods</span></code><a class="headerlink" href="#mission-control-periods" title="Link to this heading"></a></h2>
+<p>What the periods of the year are called and the day each one starts, as
+<code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">&quot;MM-DD&quot;}</span></code>. Mission control writes a period as the year and the name
+together, so <code class="docutils literal notranslate"><span class="pre">{&quot;fall&quot;:</span> <span class="pre">&quot;09-01&quot;}</span></code> gives <code class="docutils literal notranslate"><span class="pre">2026fall</span></code>.</p>
+<p>If none is provided it defaults to semesters:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"spring"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"summer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"06-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"fall"</span><span class="p">:</span><span class="w"> </span><span class="s2">"09-01"</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>A group on a quarter system says so. For example, at UCSB:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"winter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"spring"</span><span class="p">:</span><span class="w"> </span><span class="s2">"04-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"summer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"07-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"fall"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10-01"</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>The names need not be terms at all: a group that works in halves could say
+<code class="docutils literal notranslate"><span class="pre">{&quot;first&quot;:</span> <span class="pre">&quot;01-01&quot;,</span> <span class="pre">&quot;second&quot;:</span> <span class="pre">&quot;07-01&quot;}</span></code>.</p>
+<p>The order the periods are given in does not matter, since they are put in the
+order they come round by the dates. That order is what mission control sorts an
+archive by, rather than the letters of the names, which do not agree with it.</p>
+</section>
+<section id="mission-control-meeting-day">
+<h2><code class="docutils literal notranslate"><span class="pre">mission_control_meeting_day</span></code><a class="headerlink" href="#mission-control-meeting-day" title="Link to this heading"></a></h2>
+<p>The day of the week a group meets and reports out on, by name. A new mission
+control task is due by the first meeting day at least a week away, and a build
+always has a section of tasks headed with that date, ready to be written into.
+If none is provided it defaults to <code class="docutils literal notranslate"><span class="pre">monday</span></code>. A group that meets on
+Wednesdays says:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"mission_control_meeting_day"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wednesday"</span>
+</pre></div>
+</div>
+<p>Changing it changes the date new tasks are due by. Tasks already given a date
+keep it. <code class="docutils literal notranslate"><span class="pre">mission_control_week_start</span></code>, its name before tasks had target
+dates, is still read when this is not set.</p>
+</section>
+<section id="mission-control-also-build">
+<h2><code class="docutils literal notranslate"><span class="pre">mission_control_also_build</span></code><a class="headerlink" href="#mission-control-also-build" title="Link to this heading"></a></h2>
+<p>The people to write a mission control document for besides the group’s own
+members, as a list of ids, names or akas.</p>
+<p><code class="docutils literal notranslate"><span class="pre">active</span></code> in the people collection says whether somebody is in the group, and
+that is all it says. Somebody who has graduated and is still collaborating is
+not in the group, so an ordinary build passes over them; naming them here
+writes their document with everybody else’s, without marking them active and
+making one field mean two things.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"mission_control_also_build"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ayang"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">build</span> <span class="pre">mission-control</span> <span class="pre">--people</span> <span class="pre">ayang</span></code> writes one person’s document
+whatever their standing, for a one-off. This setting is for the ones that keep
+coming round.</p>
+</section>
+<section id="mission-control-keep-finished-days">
+<h2><code class="docutils literal notranslate"><span class="pre">mission_control_keep_finished_days</span></code><a class="headerlink" href="#mission-control-keep-finished-days" title="Link to this heading"></a></h2>
+<p>How long a finished project stays in a mission control document, in days. If
+none is provided it defaults to 365.</p>
+<p>Seeing what has just been finished is worth the room it takes; a project
+finished years ago is not, and somebody who has been in the group a while has
+many. A project older than this leaves the document and stays in the
+collections, so <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">l-mcprojects</span> <span class="pre">--all</span></code> still lists it and
+<code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">build</span> <span class="pre">mission-control</span> <span class="pre">--all</span></code> still writes it out.</p>
+<p>The date counted from is the project’s <code class="docutils literal notranslate"><span class="pre">end_date</span></code>, or its <code class="docutils literal notranslate"><span class="pre">begin_date</span></code> when
+nothing recorded an end. A finished project with neither stays, since there is
+nothing to say it is old.</p>
 </section>
 <section id="static-source">
 <h2><code class="docutils literal notranslate"><span class="pre">static_source</span></code><a class="headerlink" href="#static-source" title="Link to this heading"></a></h2>
@@ -268,14 +357,14 @@ and other configuration.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tutorials/broker.html" class="btn btn-neutral float-left" title="Broker" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mission-control.html" class="btn btn-neutral float-left" title="Mission Control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="collections/index.html" class="btn btn-neutral float-right" title="Collections" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

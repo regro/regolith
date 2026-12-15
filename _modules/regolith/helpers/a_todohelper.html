@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helpers.a_todohelper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helpers/a_todohelper.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,104 +99,154 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helpers.a_todohelper</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Helper for adding a to_do task to todos.yml&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Helper for adding a to_do task to todos.yml."""</span>
 
-<span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 
-<span class="kn">import</span> <span class="nn">dateutil.parser</span> <span class="k">as</span> <span class="nn">date_parser</span>
-<span class="kn">from</span> <span class="nn">dateutil.relativedelta</span> <span class="kn">import</span> <span class="n">relativedelta</span>
-<span class="kn">from</span> <span class="nn">gooey</span> <span class="kn">import</span> <span class="n">GooeyParser</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dateutil.parser</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">date_parser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gooey</span><span class="w"> </span><span class="kn">import</span> <span class="n">GooeyParser</span>
 
-<span class="kn">from</span> <span class="nn">regolith.chained_db</span> <span class="kn">import</span> <span class="n">_convert_to_dict</span>
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers.basehelper</span> <span class="kn">import</span> <span class="n">DbHelperBase</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">fragment_retrieval</span><span class="p">,</span> <span class="n">get_pi_id</span><span class="p">,</span> <span class="n">get_uuid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.chained_db</span><span class="w"> </span><span class="kn">import</span> <span class="n">_convert_to_dict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helpers.basehelper</span><span class="w"> </span><span class="kn">import</span> <span class="n">DbHelperBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">fragment_retrieval</span><span class="p">,</span> <span class="n">get_pi_id</span><span class="p">,</span> <span class="n">get_uuid</span><span class="p">,</span> <span class="n">strip_str</span>
 
-<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">&quot;todos&quot;</span>
+<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">"todos"</span>
 <span class="n">ALLOWED_IMPORTANCE</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="add_todo">
+<a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_todohelper.add_todo">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_todo</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">todo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Add a todo to the end of somebody's list and store it.</span>
+
+<span class="sd">    The todo is numbered after the last of theirs, so it can be picked</span>
+<span class="sd">    out by its number as the rest are.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    client : regolith client</span>
+<span class="sd">        The client to store it with.</span>
+<span class="sd">    database : str</span>
+<span class="sd">        The name of the database their todos are stored in.</span>
+<span class="sd">    person : dict</span>
+<span class="sd">        Their document in the todos collection.  The todo is added to it,</span>
+<span class="sd">        as well as stored.</span>
+<span class="sd">    todo : dict</span>
+<span class="sd">        The todo, without a number.</span>
+<span class="sd">    """</span>
+    <span class="n">todolist</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"todos"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="c1"># Whether the stored document already has a list to append to decides</span>
+    <span class="c1"># how the new task can be written, below</span>
+    <span class="n">had_todos</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">todolist</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="n">todo</span><span class="p">[</span><span class="s2">"running_index"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"running_index"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">todolist</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">todolist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">todo</span><span class="p">)</span>
+    <span class="c1"># Append by setting the one new position, so the tasks already stored</span>
+    <span class="c1"># are not sent back with it.  A document with no todos yet has no list</span>
+    <span class="c1"># for that to append to, and setting a numbered field on it would</span>
+    <span class="c1"># store a mapping rather than a list, so that case writes the list.</span>
+    <span class="n">appended</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">had_todos</span><span class="p">:</span>
+        <span class="n">appended</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">update_field</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="n">TARGET_COLL</span><span class="p">,</span> <span class="n">person</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"todos.</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">todolist</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">todo</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">appended</span><span class="p">:</span>
+        <span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="n">TARGET_COLL</span><span class="p">,</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">person</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]},</span> <span class="p">{</span><span class="s2">"todos"</span><span class="p">:</span> <span class="n">todolist</span><span class="p">},</span> <span class="n">upsert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="subparser">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_todohelper.subparser">[docs]</a>
-<span class="k">def</span> <span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
     <span class="n">date_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">int_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subpi</span><span class="p">,</span> <span class="n">GooeyParser</span><span class="p">):</span>
-        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;DateChooser&quot;</span>
-        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;IntegerField&quot;</span>
-        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">&quot;gooey_options&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">10000</span><span class="p">}</span>
+        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"DateChooser"</span>
+        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"IntegerField"</span>
+        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">"gooey_options"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">10000</span><span class="p">}</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;description&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;the description of the to_do task. If the description has more than one &quot;</span>
-        <span class="s2">&quot;word, please enclose it in quotation marks.&quot;</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"the description of the to_do task. If the description has more than one "</span>
+        <span class="s2">"word, please enclose it in quotation marks."</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;due_date&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Due date of the task, in days from today (integer), or &quot;</span> <span class="s2">&quot;as a date in iso format (yyyy-mm-dd)&quot;</span><span class="p">,</span>
+        <span class="s2">"due_date"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Due date of the task, in days from today (integer), or "</span> <span class="s2">"as a date in iso format (yyyy-mm-dd)"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;duration&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The estimated duration the task will take in minutes (integer) &quot;</span>
-        <span class="s2">&quot;e.g., 60 would be a duration of 1 hour.&quot;</span><span class="p">,</span>
+        <span class="s2">"duration"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The estimated duration the task will take in minutes (integer) "</span>
+        <span class="s2">"e.g., 60 would be a duration of 1 hour."</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-d&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--deadline&quot;</span><span class="p">,</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;specify if the due date (above) has a hard deadline&quot;</span><span class="p">,</span>
+        <span class="s2">"-d"</span><span class="p">,</span>
+        <span class="s2">"--deadline"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"specify if the due date (above) has a hard deadline"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--importance&quot;</span><span class="p">,</span>
+        <span class="s2">"-m"</span><span class="p">,</span>
+        <span class="s2">"--importance"</span><span class="p">,</span>
         <span class="n">choices</span><span class="o">=</span><span class="n">ALLOWED_IMPORTANCE</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The importance of the task. &quot;</span>
-        <span class="s2">&quot;Corresponds roughly to (3) tt, (2) tf, (1) ft, (0) ff in the Eisenhower matrix of &quot;</span>
-        <span class="s2">&quot;importance vs. urgency.  An important and urgent task would be 3.&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The importance of the task. "</span>
+        <span class="s2">"Corresponds roughly to (3) tt, (2) tf, (1) ft, (0) ff in the Eisenhower matrix of "</span>
+        <span class="s2">"importance vs. urgency.  An important and urgent task would be 3."</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-t&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--tags&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Tags to be associated with this task.  Enter as single words separated by spaces. &quot;</span>
-        <span class="s2">&quot;The todo list can be filtered by these tags&quot;</span><span class="p">,</span>
+        <span class="s2">"-t"</span><span class="p">,</span>
+        <span class="s2">"--tags"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Tags to be associated with this task.  Enter as single words separated by spaces. "</span>
+        <span class="s2">"The todo list can be filtered by these tags"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-i&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--milestone_uuid&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Add this todo as a task to the projectum milestone with this uuid&quot;</span>
-        <span class="s2">&quot;Takes a full or partial milestone uuid.&quot;</span><span class="p">,</span>
+        <span class="s2">"-i"</span><span class="p">,</span>
+        <span class="s2">"--milestone_uuid"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Add this todo as a task to the projectum milestone with this uuid"</span>
+        <span class="s2">"Takes a full or partial milestone uuid."</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-n&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--notes&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Additional notes for this task. Each note should be enclosed &quot;</span>
-        <span class="s2">&quot;in quotation marks and different notes separated by spaces&quot;</span><span class="p">,</span>
+        <span class="s2">"-n"</span><span class="p">,</span>
+        <span class="s2">"--notes"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Additional notes for this task. Each note should be enclosed "</span>
+        <span class="s2">"in quotation marks and different notes separated by spaces"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-a&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--assigned-to&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;ID of the group member to whom the task is assigned. Default is the id saved in user.json. &quot;</span><span class="p">,</span>
+        <span class="s2">"-a"</span><span class="p">,</span>
+        <span class="s2">"--assigned-to"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"ID of the group member to whom the task is assigned. Default is the id saved in user.json. "</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-b&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--assigned-by&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;ID of the member that is assigning the task. Default is the id saved in user.json. &quot;</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--begin-date&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Begin date of the task. Default is today.&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--database&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The database in which the collection will be updated. &quot;</span>
-        <span class="s2">&quot;Defaults to the first database in regolithrc.json if not &quot;</span>
-        <span class="s2">&quot;specified.&quot;</span><span class="p">,</span>
+        <span class="s2">"-b"</span><span class="p">,</span>
+        <span class="s2">"--assigned-by"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"ID of the member that is assigning the task. Default is the id saved in user.json. "</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--date&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Enter a date such that the helper can calculate how many days are left &quot;</span>
-        <span class="s2">&quot;from that date to the deadline. Default is today.&quot;</span><span class="p">,</span>
+        <span class="s2">"--begin-date"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Begin date of the task. Default is today."</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--database"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The database in which the collection will be updated. "</span>
+        <span class="s2">"Defaults to the first database in regolithrc.json if not "</span>
+        <span class="s2">"specified."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--date"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Enter a date such that the helper can calculate how many days are left "</span>
+        <span class="s2">"from that date to the deadline. Default is today."</span><span class="p">,</span>
         <span class="o">**</span><span class="n">date_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
 
@@ -195,56 +256,57 @@
 
 <div class="viewcode-block" id="TodoAdderHelper">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_todohelper.TodoAdderHelper">[docs]</a>
-<span class="k">class</span> <span class="nc">TodoAdderHelper</span><span class="p">(</span><span class="n">DbHelperBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for adding a todo task to todos.yml&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TodoAdderHelper</span><span class="p">(</span><span class="n">DbHelperBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper for adding a todo task to todos.yml."""</span>
 
     <span class="c1"># btype must be the same as helper target in helper.py</span>
-    <span class="n">btype</span> <span class="o">=</span> <span class="s2">&quot;a_todo&quot;</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;projecta&quot;</span><span class="p">]</span>
+    <span class="n">btype</span> <span class="o">=</span> <span class="s2">"a-todo"</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"projecta"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="TodoAdderHelper.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_todohelper.TodoAdderHelper.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
-        <span class="k">if</span> <span class="s2">&quot;groups&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"groups"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">pi_id</span> <span class="o">=</span> <span class="n">get_pi_id</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span>
 
-        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">rc</span><span class="o">.</span><span class="n">col2</span> <span class="o">=</span> <span class="s2">&quot;projecta&quot;</span>
+        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">rc</span><span class="o">.</span><span class="n">col2</span> <span class="o">=</span> <span class="s2">"projecta"</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">:</span>
-            <span class="n">rc</span><span class="o">.</span><span class="n">database</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">databases</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;projecta&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">col2</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+            <span class="n">rc</span><span class="o">.</span><span class="n">database</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">databases</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span>
+        <span class="c1"># db_updater looks its two people up by id and only goes through</span>
+        <span class="c1"># projecta when a milestone uuid is given, so neither collection is</span>
+        <span class="c1"># gathered here</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="TodoAdderHelper.db_updater">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_todohelper.TodoAdderHelper.db_updater">[docs]</a>
-    <span class="k">def</span> <span class="nf">db_updater</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">db_updater</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">default_user_id</span>
             <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span>
-                    <span class="s2">&quot;Please set default_user_id in &#39;~/.config/regolith/user.json&#39;, &quot;</span>
-                    <span class="s2">&quot;or you need to enter your group id in the command line&quot;</span>
+                    <span class="s2">"Please set default_user_id in '~/.config/regolith/user.json', "</span>
+                    <span class="s2">"or you need to enter your group id in the command line"</span>
                 <span class="p">)</span>
                 <span class="k">return</span>
-        <span class="n">person</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">find_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">})</span>
+        <span class="n">person</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">find_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">,</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">})</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The id </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="si">}</span><span class="s2"> can&#39;t be found in the todos collection&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The id </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="si">}</span><span class="s2"> can't be found in the todos collection"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">default_user_id</span>
-        <span class="n">find_person</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">find_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">})</span>
+        <span class="n">find_person</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">find_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">,</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">})</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">find_person</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The id </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="si">}</span><span class="s2"> can&#39;t be found in the todos collection&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The id </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="si">}</span><span class="s2"> can't be found in the todos collection"</span><span class="p">)</span>
         <span class="n">now</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">begin_date</span><span class="p">:</span>
             <span class="n">begin_date</span> <span class="o">=</span> <span class="n">now</span>
@@ -260,71 +322,67 @@
         <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
             <span class="n">due_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">due_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">begin_date</span> <span class="o">&gt;</span> <span class="n">due_date</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;begin_date can not be after due_date&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"begin_date can not be after due_date"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">importance</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ALLOWED_IMPORTANCE</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;importance should be chosen from </span><span class="si">{</span><span class="n">ALLOWED_IMPORTANCE</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"importance should be chosen from </span><span class="si">{</span><span class="n">ALLOWED_IMPORTANCE</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">importance</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">importance</span><span class="p">)</span>
 
-        <span class="n">todolist</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;todos&quot;</span><span class="p">,</span> <span class="p">[])</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">deadline</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">deadline</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="n">todo_uuid</span> <span class="o">=</span> <span class="n">get_uuid</span><span class="p">()</span>
-        <span class="n">todolist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="p">{</span>
-                <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
-                <span class="s2">&quot;uuid&quot;</span><span class="p">:</span> <span class="n">todo_uuid</span><span class="p">,</span>
-                <span class="s2">&quot;due_date&quot;</span><span class="p">:</span> <span class="n">due_date</span><span class="p">,</span>
-                <span class="s2">&quot;begin_date&quot;</span><span class="p">:</span> <span class="n">begin_date</span><span class="p">,</span>
-                <span class="s2">&quot;deadline&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">deadline</span><span class="p">,</span>
-                <span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">duration</span><span class="p">),</span>
-                <span class="s2">&quot;importance&quot;</span><span class="p">:</span> <span class="n">importance</span><span class="p">,</span>
-                <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;started&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;assigned_by&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">,</span>
-            <span class="p">}</span>
-        <span class="p">)</span>
+        <span class="n">todo</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"description"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+            <span class="s2">"uuid"</span><span class="p">:</span> <span class="n">todo_uuid</span><span class="p">,</span>
+            <span class="s2">"due_date"</span><span class="p">:</span> <span class="n">due_date</span><span class="p">,</span>
+            <span class="s2">"begin_date"</span><span class="p">:</span> <span class="n">begin_date</span><span class="p">,</span>
+            <span class="s2">"deadline"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">deadline</span><span class="p">,</span>
+            <span class="s2">"duration"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">duration</span><span class="p">),</span>
+            <span class="s2">"importance"</span><span class="p">:</span> <span class="n">importance</span><span class="p">,</span>
+            <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"started"</span><span class="p">,</span>
+            <span class="s2">"assigned_by"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">,</span>
+        <span class="p">}</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">notes</span><span class="p">:</span>
-            <span class="n">todolist</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">&quot;notes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">notes</span>
+            <span class="n">todo</span><span class="p">[</span><span class="s2">"notes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">notes</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">tags</span><span class="p">:</span>
-            <span class="n">todolist</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">&quot;tags&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">tags</span>
+            <span class="n">todo</span><span class="p">[</span><span class="s2">"tags"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">tags</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="p">:</span>
             <span class="c1"># get the prum that contains the milestone that has the uuid rc.milestone_uuid</span>
-            <span class="n">target_prum</span> <span class="o">=</span> <span class="n">fragment_retrieval</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;projecta&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;milestones&quot;</span><span class="p">],</span> <span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="p">)</span>
+            <span class="n">projecta</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">col2</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+            <span class="n">target_prum</span> <span class="o">=</span> <span class="n">fragment_retrieval</span><span class="p">(</span><span class="n">projecta</span><span class="p">,</span> <span class="p">[</span><span class="s2">"milestones"</span><span class="p">],</span> <span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">target_prum</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;No milestone ids were found that match your entry (</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">&quot;</span>
-                    <span class="s2">&quot;Make sure you have entered the correct milestone uuid or uuid fragment and rerun the helper.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"No milestone ids were found that match your entry (</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">"</span>
+                    <span class="s2">"Make sure you have entered the correct milestone uuid or uuid fragment and rerun the helper."</span>
                 <span class="p">)</span>
             <span class="c1"># checks if the same id is found in different prums</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_prum</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Multiple milestone ids match your entry (</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">&quot;</span>
-                    <span class="s2">&quot;Try entering more characters of the uuid and rerunning the helper.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Multiple milestone ids match your entry (</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">"</span>
+                    <span class="s2">"Try entering more characters of the uuid and rerunning the helper."</span>
                 <span class="p">)</span>
             <span class="n">target_prum</span> <span class="o">=</span> <span class="n">_convert_to_dict</span><span class="p">(</span><span class="n">target_prum</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
             <span class="c1"># now look for milestones that match</span>
-            <span class="n">target_mil</span> <span class="o">=</span> <span class="p">[</span><span class="n">mil</span> <span class="k">for</span> <span class="n">mil</span> <span class="ow">in</span> <span class="n">target_prum</span><span class="p">[</span><span class="s2">&quot;milestones&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span> <span class="ow">in</span> <span class="n">mil</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;uuid&quot;</span><span class="p">)]</span>
+            <span class="n">target_mil</span> <span class="o">=</span> <span class="p">[</span><span class="n">mil</span> <span class="k">for</span> <span class="n">mil</span> <span class="ow">in</span> <span class="n">target_prum</span><span class="p">[</span><span class="s2">"milestones"</span><span class="p">]</span> <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span> <span class="ow">in</span> <span class="n">mil</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"uuid"</span><span class="p">)]</span>
             <span class="c1"># Checks if the same id fragment is found in multiple milestones</span>
             <span class="c1"># within the same prm</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_mil</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Multiple milestone ids match your entry (</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">&quot;</span>
-                    <span class="s2">&quot;Try entering more characters of the uuid and rerunning the helper.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Multiple milestone ids match your entry (</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">"</span>
+                    <span class="s2">"Try entering more characters of the uuid and rerunning the helper."</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">mil</span> <span class="o">=</span> <span class="n">target_mil</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="k">if</span> <span class="ow">not</span> <span class="n">mil</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tasks&quot;</span><span class="p">):</span>
-                    <span class="n">mil</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;tasks&quot;</span><span class="p">:</span> <span class="p">[]})</span>
-                <span class="n">mil</span><span class="p">[</span><span class="s2">&quot;tasks&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">todo_uuid</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">mil</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tasks"</span><span class="p">):</span>
+                    <span class="n">mil</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"tasks"</span><span class="p">:</span> <span class="p">[]})</span>
+                <span class="n">mil</span><span class="p">[</span><span class="s2">"tasks"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">todo_uuid</span><span class="p">)</span>
                 <span class="nb">print</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;The milestone uuid </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2"> in projectum </span><span class="si">{</span><span class="n">target_prum</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;_id&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> has been &quot;</span>
-                    <span class="s2">&quot;updated in projecta.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"The milestone uuid </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">milestone_uuid</span><span class="si">}</span><span class="s2"> in projectum </span><span class="si">{</span><span class="n">target_prum</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_id'</span><span class="p">)</span><span class="si">}</span><span class="s2"> has been "</span>
+                    <span class="s2">"updated in projecta."</span>
                 <span class="p">)</span>
-            <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;projecta&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">target_prum</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">)},</span> <span class="n">target_prum</span><span class="p">)</span>
-        <span class="n">indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;running_index&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">todolist</span><span class="p">]</span>
-        <span class="n">todolist</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">&quot;running_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">},</span> <span class="p">{</span><span class="s2">&quot;todos&quot;</span><span class="p">:</span> <span class="n">todolist</span><span class="p">},</span> <span class="n">upsert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;The task &quot;</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s1">&quot; for </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="si">}</span><span class="s1"> has been added in </span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s1"> collection.&#39;</span><span class="p">)</span>
+            <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="s2">"projecta"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">target_prum</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">)},</span> <span class="n">target_prum</span><span class="p">)</span>
+        <span class="n">add_todo</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">todo</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The task "</span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s1">" for </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="si">}</span><span class="s1"> has been added in </span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s1"> collection.'</span><span class="p">)</span>
 
         <span class="k">return</span></div>
 </div>
@@ -338,7 +396,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

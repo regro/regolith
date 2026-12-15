@@ -6,18 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>helper_gui &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=7ab3649f" />
+  <title>helper-gui &mdash; Regolith - Academic group content management system</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="_static/regolith-logo.ico"/>
-    <link rel="canonical" href="https://regro.github.io/regolith/helper_gui.html" />
+    <link rel="canonical" href="https://regro.github.io/regolith/helper-gui.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=016a97bc"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=f539c95a"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=cca77546"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" /> 
@@ -47,6 +50,9 @@
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rc.html#user-configuration">User Configuration</a></li>
@@ -55,7 +61,12 @@
 <li class="toctree-l1"><a class="reference internal" href="collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="commands/index.html">Regolith Commands</a></li>
@@ -78,8 +89,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">helper_gui</li>
+      <li class="breadcrumb-item active">helper-gui</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/helper-gui.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -88,17 +100,17 @@
            <div itemprop="articleBody">
              
   <section id="helper-gui">
-<h1>helper_gui<a class="headerlink" href="#helper-gui" title="Link to this heading"></a></h1>
+<h1>helper-gui<a class="headerlink" href="#helper-gui" title="Link to this heading"></a></h1>
 <p>Regolith helpers can add to, list from, or update existing collections in your databases. While helpers can be accessed through command line/terminal, the Helper gui is a more comfortable and accessible way to use them.</p>
-<p>As with regular regolith, <cite>helper_gui</cite>  must be run from a directory containing a regolithrc.json file and it will use the config parameters it finds in there.  To use the gui, navigate to such a directory and type <cite>regolith_helper</cite>, e.g.,</p>
+<p>As with regular regolith, <cite>helper-gui</cite> must be run from a directory containing a regolithrc.json file and it will use the config parameters it finds in there.  To use the gui, navigate to such a directory and type <cite>helper-gui</cite>, e.g.,</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>path/to/database/local
-$<span class="w"> </span>helper_gui
+$<span class="w"> </span>helper-gui
 </pre></div>
 </div>
 </section>
 <section id="layout">
 <h1>Layout<a class="headerlink" href="#layout" title="Link to this heading"></a></h1>
-<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/layout.png"><img alt="Layout image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/layout.png" style="width: 600px;" />
+<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/layout.png"><img alt="Layout image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/layout.png" width="600" />
 </a>
 <p>The sidebar on the left hand side contains the available helpers, and the right hand side contains the required and optional arguments for each of the helpers.</p>
 </section>
@@ -132,7 +144,7 @@ $<span class="w"> </span>helper_gui
 <section id="l-members">
 <h2>l_members<a class="headerlink" href="#l-members" title="Link to this heading"></a></h2>
 <p>l_members will list group members from the people collection.   l_members doesn’t have any required fields, and if no optional arguments are selected, it will list all the group members in the database regardless of status.</p>
-<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/l_members.png"><img alt="l_members image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/l_members.png" style="width: 600px;" />
+<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/l_members.png"><img alt="l_members image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/l_members.png" width="600" />
 </a>
 <p>A short description is given for each entry.    The other optional arguments are quite self explanatory.</p>
 <p>The <em>Verbose</em>  radio button in all the helpers will give more information in the output.</p>
@@ -143,7 +155,7 @@ $<span class="w"> </span>helper_gui
 <section id="a-projectum">
 <h2>a_projectum<a class="headerlink" href="#a-projectum" title="Link to this heading"></a></h2>
 <p>This helper will add a new projectum (i.e., mini-project) to the projecta collection.</p>
-<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/a_projectum.png"><img alt="a_projectum image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/a_projectum.png" style="width: 600px;" />
+<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/a_projectum.png"><img alt="a_projectum image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/a_projectum.png" width="600" />
 </a>
 <p>The required fields are name and lead.</p>
 <p>The <cite>description</cite> is a string and does not need to be enclosed in quotes in the gui (it does need to be in quotes on the command line).</p>
@@ -154,7 +166,7 @@ $<span class="w"> </span>helper_gui
 <section id="u-logurl">
 <h2>u_logurl<a class="headerlink" href="#u-logurl" title="Link to this heading"></a></h2>
 <p>u_logurl can be used to update the log url for any projectum in the projecta collection.</p>
-<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/u_logurl.png"><img alt="u_logurl image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/u_logurl.png" style="width: 600px;" />
+<a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/u_logurl.png"><img alt="u_logurl image" class="align-center" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/u_logurl.png" width="600" />
 </a>
 </section>
 </section>
@@ -169,14 +181,14 @@ $<span class="w"> </span>helper_gui
 <ol class="arabic">
 <li><p>Type a fragment of the projectum id that you remember</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow1.png"><img alt="workflow1 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow1.png" style="width: 400px;" />
+<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow1.png"><img alt="workflow1 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow1.png" width="400" />
 </a>
 </div></blockquote>
 </li>
 <li><p>Hit start</p></li>
 <li><p>The helper will return a list of all projecta that contain that fragment</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow3.png"><img alt="workflow3 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow3.png" style="width: 400px;" />
+<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow3.png"><img alt="workflow3 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow3.png" width="400" />
 </a>
 </div></blockquote>
 </li>
@@ -184,28 +196,28 @@ $<span class="w"> </span>helper_gui
 <li><p>Click edit to get back to the front page</p></li>
 <li><p>Now knowing the full id of your target projectum, type it in the projectum_id field</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow6.png"><img alt="workflow6 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow6.png" style="width: 400px;" />
+<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow6.png"><img alt="workflow6 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow6.png" width="400" />
 </a>
 </div></blockquote>
 </li>
 <li><p>Click start again</p></li>
 <li><p>The helper will return a numbered list of all milestones in for that projectum</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow8.png"><img alt="workflow8 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow8.png" style="width: 400px;" />
+<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow8.png"><img alt="workflow8 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow8.png" width="400" />
 </a>
 </div></blockquote>
 </li>
 <li><p>Without changing the entry in the id field, add the number in the list of your target milestone</p></li>
 <li><p>Add any edits you would like to make to the milestone via the other fields</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow10.png"><img alt="workflow10 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow10.png" style="width: 400px;" />
+<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow10.png"><img alt="workflow10 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow10.png" width="400" />
 </a>
 </div></blockquote>
 </li>
 <li><p>Click start again</p></li>
 <li><p>The correct entry will get updated and a message returned that verifies success</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow12.png"><img alt="workflow12 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow12.png" style="width: 400px;" />
+<div><a class="reference internal image-reference" href="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow12.png"><img alt="workflow12 image" src="https://github.com/regro/regolith/blob/master/docs/helper_gui_images/workflow12.png" width="400" />
 </a>
 </div></blockquote>
 </li>
@@ -221,7 +233,7 @@ $<span class="w"> </span>helper_gui
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

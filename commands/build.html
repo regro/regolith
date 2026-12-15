@@ -7,17 +7,20 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>build &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/commands/build.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -57,7 +63,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Regolith Commands</a><ul class="current">
@@ -68,6 +79,7 @@
 <li class="toctree-l2"><a class="reference internal" href="deploy.html">deploy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="email.html">email</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fs-to-mongo.html">fs-to-mongo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gh-extractor.html">gh-extractor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="grade.html">grade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="helper.html">helper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ingest.html">ingest</a></li>
@@ -101,6 +113,7 @@
           <li class="breadcrumb-item"><a href="index.html">Regolith Commands</a></li>
       <li class="breadcrumb-item active">build</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/commands/build.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -112,25 +125,26 @@
 <h1>build<a class="headerlink" href="#build" title="Link to this heading"></a></h1>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>usage:<span class="w"> </span>regolith<span class="w"> </span>build<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span><span class="o">[</span>--no-pdf<span class="o">]</span><span class="w"> </span><span class="o">[</span>--from<span class="w"> </span>FROM_DATE<span class="o">]</span><span class="w"> </span><span class="o">[</span>--to<span class="w"> </span>TO_DATE<span class="o">]</span>
 <span class="w">                      </span><span class="o">[</span>--grants<span class="w"> </span>GRANTS<span class="w"> </span><span class="o">[</span>GRANTS<span class="w"> </span>...<span class="o">]]</span>
-<span class="w">                      </span><span class="o">[</span>--people<span class="w"> </span>PEOPLE<span class="w"> </span><span class="o">[</span>PEOPLE<span class="w"> </span>...<span class="o">]]</span>
+<span class="w">                      </span><span class="o">[</span>--people<span class="w"> </span>PEOPLE<span class="w"> </span><span class="o">[</span>PEOPLE<span class="w"> </span>...<span class="o">]]</span><span class="w"> </span><span class="o">[</span>--all<span class="o">]</span>
 <span class="w">                      </span><span class="o">[</span>--kwargs<span class="w"> </span>KWARGS<span class="w"> </span><span class="o">[</span>KWARGS<span class="w"> </span>...<span class="o">]]</span>
 <span class="w">                      </span>build_targets<span class="w"> </span><span class="o">[</span>build_targets<span class="w"> </span>...<span class="o">]</span>
 
 positional<span class="w"> </span>arguments:
 <span class="w">  </span>build_targets<span class="w">         </span>targets<span class="w"> </span>to<span class="w"> </span>build.<span class="w"> </span>Currently<span class="w"> </span>valid<span class="w"> </span>targets<span class="w"> </span>are:
-<span class="w">                        </span><span class="o">[</span><span class="s1">&#39;annual-activity&#39;</span>,<span class="w"> </span><span class="s1">&#39;beamplan&#39;</span>,<span class="w"> </span><span class="s1">&#39;current-pending&#39;</span>,<span class="w"> </span><span class="s1">&#39;cv&#39;</span>,<span class="w"> </span><span class="s1">&#39;figure&#39;</span>,<span class="w"> </span><span class="s1">&#39;formalletter&#39;</span>,<span class="w"> </span><span class="s1">&#39;grade&#39;</span>,<span class="w"> </span><span class="s1">&#39;grades&#39;</span>,<span class="w"> </span><span class="s1">&#39;grant-report&#39;</span>,<span class="w"> </span><span class="s1">&#39;html&#39;</span>,<span class="w"> </span><span class="s1">&#39;internalhtml&#39;</span>,<span class="w"> </span><span class="s1">&#39;postdocad&#39;</span>,<span class="w"> </span><span class="s1">&#39;preslist&#39;</span>,<span class="w"> </span><span class="s1">&#39;publist&#39;</span>,<span class="w"> </span><span class="s1">&#39;reading-lists&#39;</span>,<span class="w"> </span><span class="s1">&#39;reimb&#39;</span>,<span class="w"> </span><span class="s1">&#39;recent-collabs&#39;</span>,<span class="w"> </span><span class="s1">&#39;resume&#39;</span>,<span class="w"> </span><span class="s1">&#39;review-man&#39;</span>,<span class="w"> </span><span class="s1">&#39;review-prop&#39;</span><span class="o">]</span>
+<span class="w">                        </span><span class="o">[</span><span class="s1">'annual-activity'</span>,<span class="w"> </span><span class="s1">'beamplan'</span>,<span class="w"> </span><span class="s1">'current-pending'</span>,<span class="w"> </span><span class="s1">'cv'</span>,<span class="w"> </span><span class="s1">'figure'</span>,<span class="w"> </span><span class="s1">'formalletter'</span>,<span class="w"> </span><span class="s1">'grade'</span>,<span class="w"> </span><span class="s1">'grades'</span>,<span class="w"> </span><span class="s1">'grant-report'</span>,<span class="w"> </span><span class="s1">'html'</span>,<span class="w"> </span><span class="s1">'internalhtml'</span>,<span class="w"> </span><span class="s1">'mission-control'</span>,<span class="w"> </span><span class="s1">'meals-log'</span>,<span class="w"> </span><span class="s1">'postdocad'</span>,<span class="w"> </span><span class="s1">'presentation'</span>,<span class="w"> </span><span class="s1">'preslist'</span>,<span class="w"> </span><span class="s1">'publist'</span>,<span class="w"> </span><span class="s1">'releaselist'</span>,<span class="w"> </span><span class="s1">'reading-lists'</span>,<span class="w"> </span><span class="s1">'reimb'</span>,<span class="w"> </span><span class="s1">'recent-collabs'</span>,<span class="w"> </span><span class="s1">'resume'</span>,<span class="w"> </span><span class="s1">'review-man'</span>,<span class="w"> </span><span class="s1">'review-prop'</span>,<span class="w"> </span><span class="s1">'synergistic-activities'</span><span class="o">]</span>
 
 options:
 <span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
-<span class="w">  </span>--no-pdf<span class="w">              </span>don<span class="err">&#39;</span>t<span class="w"> </span>produce<span class="w"> </span>PDFs<span class="w"> </span>during<span class="w"> </span>the<span class="w"> </span>build<span class="w"> </span><span class="o">(</span><span class="k">for</span><span class="w"> </span>builds<span class="w"> </span>which<span class="w"> </span>produce<span class="w"> </span>PDFs<span class="o">)</span>
+<span class="w">  </span>--no-pdf<span class="w">              </span>don<span class="err">'</span>t<span class="w"> </span>produce<span class="w"> </span>PDFs<span class="w"> </span>during<span class="w"> </span>the<span class="w"> </span>build<span class="w"> </span><span class="o">(</span><span class="k">for</span><span class="w"> </span>builds<span class="w"> </span>which<span class="w"> </span>produce<span class="w"> </span>PDFs<span class="o">)</span>
 <span class="w">  </span>--from<span class="w"> </span>FROM_DATE<span class="w">      </span>date<span class="w"> </span><span class="k">in</span><span class="w"> </span>form<span class="w"> </span>YYYY-MM-DD.<span class="w">  </span>Items<span class="w"> </span>will<span class="w"> </span>only<span class="w"> </span>be<span class="w"> </span>built<span class="w"> </span><span class="k">if</span><span class="w"> </span>their<span class="w"> </span>date<span class="w"> </span>or<span class="w"> </span>end_date<span class="w"> </span>is<span class="w"> </span>equal<span class="w"> </span>or<span class="w"> </span>after<span class="w"> </span>this<span class="w"> </span>date
 <span class="w">  </span>--to<span class="w"> </span>TO_DATE<span class="w">          </span>date<span class="w"> </span><span class="k">in</span><span class="w"> </span>form<span class="w"> </span>YYYY-MM-DD.<span class="w">  </span>Items<span class="w"> </span>will<span class="w"> </span>only<span class="w"> </span>be<span class="w"> </span>built<span class="w"> </span><span class="k">if</span><span class="w"> </span>their<span class="w"> </span>date<span class="w"> </span>or<span class="w"> </span>begin_date<span class="w"> </span>is<span class="w"> </span>equal<span class="w"> </span>or<span class="w"> </span>before<span class="w"> </span>this<span class="w"> </span>date
 <span class="w">  </span>--grants<span class="w"> </span>GRANTS<span class="w"> </span><span class="o">[</span>GRANTS<span class="w"> </span>...<span class="o">]</span>
 <span class="w">                        </span>specify<span class="w"> </span>a<span class="w"> </span>grant<span class="w"> </span>or<span class="w"> </span>a<span class="w"> </span>space-separated<span class="w"> </span>list<span class="w"> </span>of<span class="w"> </span>grants<span class="w"> </span>so<span class="w"> </span>items<span class="w"> </span>are<span class="w"> </span>built<span class="w"> </span>only<span class="w"> </span><span class="k">if</span><span class="w"> </span>associated<span class="w"> </span>with<span class="w"> </span>this<span class="o">(</span>these<span class="o">)</span><span class="w"> </span>grant<span class="o">(</span>s<span class="o">)</span>
 <span class="w">  </span>--people<span class="w"> </span>PEOPLE<span class="w"> </span><span class="o">[</span>PEOPLE<span class="w"> </span>...<span class="o">]</span>
 <span class="w">                        </span>specify<span class="w"> </span>a<span class="w"> </span>person<span class="w"> </span>or<span class="w"> </span>a<span class="w"> </span>space-separated<span class="w"> </span>list<span class="w"> </span>of<span class="w"> </span>people<span class="w"> </span>such<span class="w"> </span>that<span class="w"> </span>the<span class="w"> </span>build<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span><span class="k">for</span><span class="w"> </span>only<span class="w"> </span>those<span class="w"> </span>people
+<span class="w">  </span>--all<span class="w">                 </span>build<span class="w"> </span>everything<span class="w"> </span>the<span class="w"> </span>target<span class="w"> </span>has,<span class="w"> </span>rather<span class="w"> </span>than<span class="w"> </span>the<span class="w"> </span>part<span class="w"> </span>of<span class="w"> </span>it<span class="w"> </span>that<span class="w"> </span>is<span class="w"> </span>current.<span class="w">  </span>Several<span class="w"> </span>builders<span class="w"> </span>leave<span class="w"> </span>out<span class="w"> </span>what<span class="w"> </span>has<span class="w"> </span>finished<span class="w"> </span>or<span class="w"> </span>whoever<span class="w"> </span>has<span class="w"> </span>left<span class="w"> </span>the<span class="w"> </span>group<span class="p">;</span><span class="w"> </span>this<span class="w"> </span>is<span class="w"> </span>how<span class="w"> </span>to<span class="w"> </span>ask<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>rest.<span class="w">  </span>It<span class="w"> </span>reads<span class="w"> </span>the<span class="w"> </span>same<span class="w"> </span>way<span class="w"> </span>as<span class="w"> </span>--all<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>listers
 <span class="w">  </span>--kwargs<span class="w"> </span>KWARGS<span class="w"> </span><span class="o">[</span>KWARGS<span class="w"> </span>...<span class="o">]</span>
-<span class="w">                        </span>pass<span class="w"> </span>a<span class="w"> </span>specific<span class="w"> </span><span class="nb">command</span><span class="w"> </span>to<span class="w"> </span>build<span class="w"> </span>a<span class="w"> </span>specific<span class="w"> </span>task<span class="w"> </span><span class="k">if</span><span class="w"> </span>it<span class="w"> </span>exists
+<span class="w">                        </span>pass<span class="w"> </span>an<span class="w"> </span>option<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>builder<span class="w"> </span>as<span class="w"> </span>key:value,<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>builders<span class="w"> </span>that<span class="w"> </span>take<span class="w"> </span>one.<span class="w"> </span>The<span class="w"> </span>presentation<span class="w"> </span>builder<span class="w"> </span>takes<span class="w"> </span>presentation:&lt;id&gt;,<span class="w"> </span>to<span class="w"> </span>build<span class="w"> </span>that<span class="w"> </span>one<span class="w"> </span>presentation,<span class="w"> </span>or<span class="w"> </span>talk:&lt;id&gt;,<span class="w"> </span>to<span class="w"> </span>build<span class="w"> </span>every<span class="w"> </span>presentation<span class="w"> </span>of<span class="w"> </span>that<span class="w"> </span>talk.<span class="w"> </span>The<span class="w"> </span>publist<span class="w"> </span>builder<span class="w"> </span>takes<span class="w"> </span>facility:&lt;name&gt;,<span class="w"> </span>to<span class="w"> </span>build<span class="w"> </span>the<span class="w"> </span>publications<span class="w"> </span>from<span class="w"> </span>that<span class="w"> </span>facility.<span class="w"> </span>The<span class="w"> </span>synergistic-activities<span class="w"> </span>builder<span class="w"> </span>takes<span class="w"> </span>uuid:&lt;uuid&gt;<span class="w"> </span>once<span class="w"> </span><span class="k">for</span><span class="w"> </span>each<span class="w"> </span>activity,<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>order<span class="w"> </span>they<span class="w"> </span>appear
 </pre></div>
 </div>
 </section>
@@ -146,7 +160,7 @@ options:
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

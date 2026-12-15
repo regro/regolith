@@ -7,22 +7,25 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Regolith Commands &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/commands/index.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="add" href="add.html" />
-    <link rel="prev" title="regolith.templates package" href="../api/regolith.templates.html" /> 
+    <link rel="prev" title="Release notes" href="../release.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -57,7 +63,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Regolith Commands</a><ul>
@@ -68,6 +79,7 @@
 <li class="toctree-l2"><a class="reference internal" href="deploy.html">deploy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="email.html">email</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fs-to-mongo.html">fs-to-mongo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gh-extractor.html">gh-extractor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="grade.html">grade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="helper.html">helper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ingest.html">ingest</a></li>
@@ -100,6 +112,7 @@
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">Regolith Commands</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/commands/index.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -111,15 +124,14 @@
 <span id="commands"></span><h1>Regolith Commands<a class="headerlink" href="#regolith-commands" title="Link to this heading"></a></h1>
 <p>Shell commands for regolith</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>usage:<span class="w"> </span>regolith<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span><span class="o">[</span>--version<span class="o">]</span>
-<span class="w">                </span><span class="o">{</span>helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,validate<span class="o">}</span>
-<span class="w">                </span>...
+<span class="w">                </span><span class="o">{</span>helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,gh-extractor,validate<span class="o">}</span><span class="w"> </span>...
 
 options:
 <span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
 <span class="w">  </span>--version
 
 cmd:
-<span class="w">  </span><span class="o">{</span>helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,validate<span class="o">}</span>
+<span class="w">  </span><span class="o">{</span>helper,rc,add,ingest,store,app,grade,build,deploy,email,classlist,json-to-yaml,yaml-to-json,mongo-to-fs,fs-to-mongo,gh-extractor,validate<span class="o">}</span>
 <span class="w">    </span>helper<span class="w">              </span>runs<span class="w"> </span>an<span class="w"> </span>available<span class="w"> </span>helper<span class="w"> </span>target
 <span class="w">    </span>rc<span class="w">                  </span>prints<span class="w"> </span>run<span class="w"> </span>control
 <span class="w">    </span>add<span class="w">                 </span>adds<span class="w"> </span>a<span class="w"> </span>record<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>database<span class="w"> </span>and<span class="w"> </span>collection
@@ -138,15 +150,17 @@ cmd:
 <span class="w">    </span>yaml-to-json<span class="w">        </span>Converts<span class="w"> </span>files<span class="w"> </span>from<span class="w"> </span>YAML<span class="w"> </span>to<span class="w"> </span>JSON
 <span class="w">    </span>mongo-to-fs<span class="w">         </span>Backup<span class="w"> </span>database<span class="w"> </span>from<span class="w"> </span>mongodb<span class="w"> </span>to<span class="w"> </span>filesystem<span class="w"> </span>as<span class="w"> </span>json.
 <span class="w">                        </span>The<span class="w"> </span>database<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>imported<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>destination
-<span class="w">                        </span>specified<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span><span class="s1">&#39;database&#39;</span>:<span class="s1">&#39;dst_url&#39;</span><span class="w"> </span>key.<span class="w"> </span>For<span class="w"> </span>this<span class="w"> </span>to
+<span class="w">                        </span>specified<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span><span class="s1">'database'</span>:<span class="s1">'dst_url'</span><span class="w"> </span>key.<span class="w"> </span>For<span class="w"> </span>this<span class="w"> </span>to
 <span class="w">                        </span>work,<span class="w"> </span>ensure<span class="w"> </span>that<span class="w"> </span>the<span class="w"> </span>database<span class="w"> </span>is<span class="w"> </span>included<span class="w"> </span><span class="k">in</span><span class="w"> </span>the
 <span class="w">                        </span>dst_url,<span class="w"> </span>and<span class="w"> </span>that<span class="w"> </span><span class="nb">local</span><span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>true.
 <span class="w">    </span>fs-to-mongo<span class="w">         </span>Import<span class="w"> </span>database<span class="w"> </span>from<span class="w"> </span>filesystem<span class="w"> </span>to<span class="w"> </span>mongodb.<span class="w"> </span>By
 <span class="w">                        </span>default,<span class="w"> </span>the<span class="w"> </span>database<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>import<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span><span class="nb">local</span>
 <span class="w">                        </span>mongodb.<span class="w"> </span>The<span class="w"> </span>database<span class="w"> </span>can<span class="w"> </span>also<span class="w"> </span>be<span class="w"> </span>imported<span class="w"> </span>to<span class="w"> </span>the
-<span class="w">                        </span>destination<span class="w"> </span>specified<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span><span class="s1">&#39;database&#39;</span>:<span class="s1">&#39;dst_url&#39;</span><span class="w"> </span>key.
+<span class="w">                        </span>destination<span class="w"> </span>specified<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span><span class="s1">'database'</span>:<span class="s1">'dst_url'</span><span class="w"> </span>key.
 <span class="w">                        </span>For<span class="w"> </span>this<span class="w"> </span>to<span class="w"> </span>work,<span class="w"> </span>ensure<span class="w"> </span>that<span class="w"> </span>the<span class="w"> </span>database<span class="w"> </span>is<span class="w"> </span>included
 <span class="w">                        </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>dst_url,<span class="w"> </span>and<span class="w"> </span>that<span class="w"> </span><span class="nb">local</span><span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span>true.
+<span class="w">    </span>gh-extractor<span class="w">        </span>Extract<span class="w"> </span>GitHub<span class="w"> </span>repository<span class="w"> </span>metadata<span class="w"> </span>and<span class="w"> </span>write<span class="w"> </span>software
+<span class="w">                        </span>YAML
 <span class="w">    </span>validate<span class="w">            </span>Validates<span class="w"> </span>db
 </pre></div>
 </div>
@@ -159,6 +173,7 @@ cmd:
 <li class="toctree-l1"><a class="reference internal" href="deploy.html">deploy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="email.html">email</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fs-to-mongo.html">fs-to-mongo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gh-extractor.html">gh-extractor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grade.html">grade</a></li>
 <li class="toctree-l1"><a class="reference internal" href="helper.html">helper</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ingest.html">ingest</a></li>
@@ -176,14 +191,14 @@ cmd:
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../api/regolith.templates.html" class="btn btn-neutral float-left" title="regolith.templates package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../release.html" class="btn btn-neutral float-left" title="Release notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="add.html" class="btn btn-neutral float-right" title="add" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

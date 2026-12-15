@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helpers.a_proposalhelper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helpers/a_proposalhelper.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,224 +99,286 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helpers.a_proposalhelper</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Helper for adding a proposal to the proposals.yml collection.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Helper for adding a proposal to the proposals.yml collection."""</span>
 
-<span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
-<span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">floor</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">floor</span>
 
-<span class="kn">import</span> <span class="nn">dateutil.parser</span> <span class="k">as</span> <span class="nn">date_parser</span>
-<span class="kn">from</span> <span class="nn">dateutil.relativedelta</span> <span class="kn">import</span> <span class="n">relativedelta</span>
-<span class="kn">from</span> <span class="nn">gooey</span> <span class="kn">import</span> <span class="n">GooeyParser</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dateutil.parser</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">date_parser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gooey</span><span class="w"> </span><span class="kn">import</span> <span class="n">GooeyParser</span>
 
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers.basehelper</span> <span class="kn">import</span> <span class="n">DbHelperBase</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">get_pi_id</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helpers.basehelper</span><span class="w"> </span><span class="kn">import</span> <span class="n">DbHelperBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">alloweds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">fuzzy_retrieval</span><span class="p">,</span> <span class="n">get_pi_id</span><span class="p">,</span> <span class="n">strip_str</span>
 
-<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">&quot;proposals&quot;</span>
+<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">"proposals"</span>
+<span class="n">AVERAGE_DAYS_PER_MONTH</span> <span class="o">=</span> <span class="mf">30.5</span>
 
 
 <div class="viewcode-block" id="subparser">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_proposalhelper.subparser">[docs]</a>
-<span class="k">def</span> <span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
     <span class="n">amount_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">notes_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">date_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">dropdown_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">int_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">status_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"choices"</span><span class="p">:</span> <span class="n">alloweds</span><span class="p">[</span><span class="s2">"PROPOSAL_STATI"</span><span class="p">]}</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subpi</span><span class="p">,</span> <span class="n">GooeyParser</span><span class="p">):</span>
-        <span class="n">amount_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;DecimalField&quot;</span>
-        <span class="n">amount_kwargs</span><span class="p">[</span><span class="s2">&quot;gooey_options&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mf">0.00</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mf">1000000.00</span><span class="p">,</span> <span class="s2">&quot;increment&quot;</span><span class="p">:</span> <span class="mf">10.00</span><span class="p">,</span> <span class="s2">&quot;precision&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
-        <span class="n">notes_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Textarea&quot;</span>
-        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;DateChooser&quot;</span>
-        <span class="n">dropdown_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Dropdown&quot;</span>
-        <span class="n">dropdown_kwargs</span><span class="p">[</span><span class="s2">&quot;choices&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">]</span>
-        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;IntegerField&quot;</span>
+        <span class="n">amount_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"DecimalField"</span>
+        <span class="n">amount_kwargs</span><span class="p">[</span><span class="s2">"gooey_options"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mf">0.00</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mf">1000000.00</span><span class="p">,</span> <span class="s2">"increment"</span><span class="p">:</span> <span class="mf">10.00</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+        <span class="n">notes_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Textarea"</span>
+        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"DateChooser"</span>
+        <span class="n">dropdown_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Dropdown"</span>
+        <span class="n">dropdown_kwargs</span><span class="p">[</span><span class="s2">"choices"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">]</span>
+        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"IntegerField"</span>
+        <span class="n">status_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Dropdown"</span>
 
     <span class="c1"># Do not delete --database arg</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"A short but unique name for the proposal"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"value of award"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"title"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Actual title of the proposal"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;name&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;A short but unique name for the proposal&quot;</span><span class="p">,</span>
+        <span class="s2">"--begin-date"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The begin date for the proposed grant "</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;amount&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;value of award&quot;</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;title&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Actual title of the proposal&quot;</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--begin-date&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The begin date for the proposed grant &quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--duration&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The duration for the proposed grant in months. &quot;</span> <span class="s2">&quot;Please enter either an end date or a duration. &quot;</span><span class="p">,</span>
+        <span class="s2">"--duration"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The duration for the proposed grant in months. "</span> <span class="s2">"Please enter either an end date or a duration. "</span><span class="p">,</span>
         <span class="o">**</span><span class="n">int_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--end-date&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The end date for the proposed grant.&quot;</span> <span class="s2">&quot; Please enter either an &quot;</span> <span class="s2">&quot;end date or a duration&quot;</span><span class="p">,</span>
+        <span class="s2">"--end-date"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The end date for the proposed grant."</span> <span class="s2">" Please enter either an "</span> <span class="s2">"end date or a duration"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
         <span class="o">**</span><span class="n">date_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--due-date&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The due date for the proposal&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-a&quot;</span><span class="p">,</span> <span class="s2">&quot;--authors&quot;</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Other investigator names&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[])</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--due-date"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The due date for the proposal"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span><span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--not-cpp&quot;</span><span class="p">,</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Check if the proposal should not appear in the &quot;</span> <span class="s2">&quot;current and pending support form&quot;</span><span class="p">,</span>
+        <span class="s2">"--submitted-date"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The date the proposal was submitted"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--other-agencies&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Other agencies to which the proposal has been &quot;</span> <span class="s2">&quot;submitted. Defaults to None&quot;</span><span class="p">,</span>
-        <span class="n">default</span><span class="o">=</span><span class="s2">&quot;None&quot;</span><span class="p">,</span>
+        <span class="s2">"--status"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The status of the proposal. Defaults to inprep. Use pending once it is submitted "</span>
+        <span class="s2">"and awaiting a decision, so that it appears in the current and pending form."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"inprep"</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">status_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-i&quot;</span><span class="p">,</span> <span class="s2">&quot;--institution&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The institution where the work will primarily &quot;</span> <span class="s2">&quot;be carried out&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+        <span class="s2">"--call-for-proposals"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The URL of the solicitation or call for proposals"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-p&quot;</span><span class="p">,</span> <span class="s2">&quot;--pi&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;ID of principal investigator. Defaults to &quot;</span> <span class="s2">&quot;group pi id in regolithrc.json&quot;</span>
+        <span class="s2">"-a"</span><span class="p">,</span>
+        <span class="s2">"--authors"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Other investigator names or ids. They are added to the team as co-PIs."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">[],</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--months-academic&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Number of working months in the academic year &quot;</span>
-        <span class="s2">&quot;to be stated on the current and pending form. &quot;</span>
-        <span class="s2">&quot;Defaults to 0&quot;</span><span class="p">,</span>
+        <span class="s2">"--not-cpp"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Check if the proposal should not appear in the "</span> <span class="s2">"current and pending support form"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--other-agencies"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Other agencies to which the proposal has been "</span> <span class="s2">"submitted. Defaults to None"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"None"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-i"</span><span class="p">,</span>
+        <span class="s2">"--institution"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The institution where the work will primarily "</span> <span class="s2">"be carried out"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-p"</span><span class="p">,</span>
+        <span class="s2">"--pi"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"ID of principal investigator. Defaults to "</span> <span class="s2">"group pi id in regolithrc.json"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--months-academic"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Number of working months in the academic year "</span>
+        <span class="s2">"to be stated on the current and pending form. "</span>
+        <span class="s2">"Defaults to 0"</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="o">**</span><span class="n">int_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--months-summer&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Number of working months in the summer to be &quot;</span>
-        <span class="s2">&quot;stated on the current and pending form. &quot;</span>
-        <span class="s2">&quot;Defaults to 0&quot;</span><span class="p">,</span>
+        <span class="s2">"--months-summer"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Number of working months in the summer to be "</span>
+        <span class="s2">"stated on the current and pending form. "</span>
+        <span class="s2">"Defaults to 0"</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="o">**</span><span class="n">int_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-s&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--scope&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Scope of project and statement of any overlaps &quot;</span> <span class="s2">&quot;with other current and pending grants&quot;</span><span class="p">,</span>
-        <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-f&quot;</span><span class="p">,</span> <span class="s2">&quot;--funder&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Agency where the proposal is being submitted&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-n&quot;</span><span class="p">,</span> <span class="s2">&quot;--notes&quot;</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Anything to note&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[],</span> <span class="o">**</span><span class="n">notes_kwargs</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-c&quot;</span><span class="p">,</span> <span class="s2">&quot;--currency&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Currency in which amount is specified. Defaults to USD&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;USD&quot;</span>
+        <span class="s2">"-s"</span><span class="p">,</span>
+        <span class="s2">"--scope"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Scope of project and statement of any overlaps "</span> <span class="s2">"with other current and pending grants"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--database&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The database that will be updated.  Defaults to &quot;</span> <span class="s2">&quot;first database in the regolithrc.json file.&quot;</span><span class="p">,</span>
+        <span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"--funder"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Agency where the proposal is being submitted"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span>
     <span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--date&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The date that will be used for testing.&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"--notes"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Anything to note"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[],</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span> <span class="o">**</span><span class="n">notes_kwargs</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-c"</span><span class="p">,</span>
+        <span class="s2">"--currency"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Currency in which amount is specified. Defaults to USD"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"USD"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--database"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"The database that will be updated.  Defaults to "</span> <span class="s2">"first database in the regolithrc.json file."</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--date"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The date that will be used for testing."</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span> <span class="o">**</span><span class="n">date_kwargs</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">subpi</span></div>
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_date</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_end_date_from_duration</span><span class="p">(</span><span class="n">begin_date</span><span class="p">,</span> <span class="n">duration_months</span><span class="p">):</span>
+    <span class="n">whole_months</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">duration_months</span><span class="p">)</span>
+    <span class="n">extra_days</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="n">duration_months</span> <span class="o">-</span> <span class="n">whole_months</span><span class="p">)</span> <span class="o">*</span> <span class="n">AVERAGE_DAYS_PER_MONTH</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">begin_date</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">months</span><span class="o">=</span><span class="n">whole_months</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="n">extra_days</span><span class="p">)</span> <span class="o">-</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_duration_matches</span><span class="p">(</span><span class="n">begin_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">,</span> <span class="n">duration_months</span><span class="p">):</span>
+    <span class="n">expected_duration</span> <span class="o">=</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">end_date</span><span class="p">,</span> <span class="n">begin_date</span><span class="p">)</span>
+    <span class="n">input_years</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">duration_months</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
+    <span class="n">input_months</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">duration_months</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span>
+    <span class="n">input_days</span> <span class="o">=</span> <span class="p">(</span><span class="n">duration_months</span> <span class="o">%</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">AVERAGE_DAYS_PER_MONTH</span>
+    <span class="c1"># Allow a tenth of a month, since durations are entered to one decimal place</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">expected_duration</span><span class="o">.</span><span class="n">years</span> <span class="o">!=</span> <span class="n">input_years</span>
+        <span class="ow">or</span> <span class="n">expected_duration</span><span class="o">.</span><span class="n">months</span> <span class="o">!=</span> <span class="n">input_months</span>
+        <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">expected_duration</span><span class="o">.</span><span class="n">days</span> <span class="o">-</span> <span class="n">input_days</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">AVERAGE_DAYS_PER_MONTH</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The duration of </span><span class="si">{</span><span class="n">duration_months</span><span class="si">}</span><span class="s2"> months does not match the begin date </span><span class="si">{</span><span class="n">begin_date</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"and end date </span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="s2">. Please re-run giving either --duration or --end-date, not both."</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_team_member</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">people</span><span class="p">,</span> <span class="n">institution</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="p">[</span><span class="s2">"_id"</span><span class="p">,</span> <span class="s2">"aka"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">],</span> <span class="n">person</span><span class="p">,</span> <span class="n">case_sensitive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">member</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">found</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">if</span> <span class="n">found</span> <span class="k">else</span> <span class="n">person</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">:</span> <span class="n">position</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">institution</span><span class="p">:</span>
+        <span class="n">member</span><span class="p">[</span><span class="s2">"institution"</span><span class="p">]</span> <span class="o">=</span> <span class="n">institution</span>
+    <span class="k">return</span> <span class="n">member</span>
+
+
 <div class="viewcode-block" id="ProposalAdderHelper">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_proposalhelper.ProposalAdderHelper">[docs]</a>
-<span class="k">class</span> <span class="nc">ProposalAdderHelper</span><span class="p">(</span><span class="n">DbHelperBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for adding a proposal to the proposals collection.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProposalAdderHelper</span><span class="p">(</span><span class="n">DbHelperBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper for adding a proposal to the proposals collection.</span>
 
-<span class="sd">    A proposal is a dictionary object describing a research or</span>
-<span class="sd">     project proposal submitted by the group.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    A proposal is a dictionary object describing a research or  project</span>
+<span class="sd">    proposal submitted by the group.</span>
+<span class="sd">    """</span>
 
     <span class="c1"># btype must be the same as helper target in helper.py</span>
-    <span class="n">btype</span> <span class="o">=</span> <span class="s2">&quot;a_proposal&quot;</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;people&quot;</span><span class="p">,</span> <span class="s2">&quot;groups&quot;</span><span class="p">]</span>
+    <span class="n">btype</span> <span class="o">=</span> <span class="s2">"a-proposal"</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"people"</span><span class="p">,</span> <span class="s2">"groups"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="ProposalAdderHelper.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_proposalhelper.ProposalAdderHelper.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="n">rc</span><span class="o">.</span><span class="n">pi_id</span> <span class="o">=</span> <span class="n">get_pi_id</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span>
-        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">:</span>
-            <span class="n">rc</span><span class="o">.</span><span class="n">database</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">databases</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
+            <span class="n">rc</span><span class="o">.</span><span class="n">database</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">databases</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span>
         <span class="n">gtx</span><span class="p">[</span><span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"people"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="ProposalAdderHelper.db_updater">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.a_proposalhelper.ProposalAdderHelper.db_updater">[docs]</a>
-    <span class="k">def</span> <span class="nf">db_updater</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">db_updater</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="p">:</span>
-            <span class="n">now</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
+            <span class="n">now</span> <span class="o">=</span> <span class="n">_parse_date</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">now</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
-        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="n">year</span><span class="p">)[</span><span class="mi">2</span><span class="p">:]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="n">year</span><span class="p">)[</span><span class="mi">2</span><span class="p">:]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="n">coll</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">]</span>
-        <span class="n">pdocl</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">doc</span><span class="p">:</span> <span class="n">doc</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span><span class="p">,</span> <span class="n">coll</span><span class="p">))</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pdocl</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;This entry appears to already exist in the collection&quot;</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">pdoc</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">key</span><span class="p">,</span> <span class="s2">&quot;amount&quot;</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">amount</span><span class="p">)})</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;authors&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">authors</span><span class="p">})</span>
-        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">begin_date</span><span class="p">:</span>
-            <span class="n">begin_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">begin_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">end_date</span><span class="p">:</span>
-                <span class="n">end_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">end_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">begin_date</span> <span class="o">&gt;</span> <span class="n">end_date</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;begin_date can not be after end_date&quot;</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">duration</span><span class="p">:</span>
-                    <span class="n">expected_duration</span> <span class="o">=</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">end_date</span><span class="p">,</span> <span class="n">begin_date</span><span class="p">)</span>
-                    <span class="n">input_duration</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span>
-                    <span class="n">input_years</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">input_duration</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
-                    <span class="n">input_months</span> <span class="o">=</span> <span class="n">floor</span><span class="p">(</span><span class="n">input_duration</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span>
-                    <span class="n">input_days</span> <span class="o">=</span> <span class="p">(</span><span class="n">input_duration</span> <span class="o">%</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">30.5</span>
-                    <span class="c1"># we take 30.5 as an average of 30 and 31 day months</span>
-                    <span class="k">if</span> <span class="p">(</span>
-                        <span class="n">expected_duration</span><span class="o">.</span><span class="n">years</span> <span class="o">!=</span> <span class="n">input_years</span>
-                        <span class="ow">or</span> <span class="n">expected_duration</span><span class="o">.</span><span class="n">months</span> <span class="o">!=</span> <span class="n">input_months</span>
-                        <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">expected_duration</span><span class="o">.</span><span class="n">days</span> <span class="o">-</span> <span class="n">input_days</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">3.05</span>
-                    <span class="p">):</span>
-                        <span class="c1"># assuming that the user inputs the correct duration up to 1 decimal place</span>
-                        <span class="c1"># so the maximum allowed difference is 0.1*30.5</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;ERROR: please rerun specifying a duration OR an end-date but not both&quot;</span><span class="p">)</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;begin_date&quot;</span><span class="p">:</span> <span class="n">begin_date</span><span class="p">})</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;begin_date&quot;</span><span class="p">:</span> <span class="s2">&quot;tbd&quot;</span><span class="p">})</span>
-        <span class="n">cpp_info</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">not_cpp</span><span class="p">:</span>
-            <span class="n">cpp_info</span><span class="p">[</span><span class="s2">&quot;cppflag&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">cpp_info</span><span class="p">[</span><span class="s2">&quot;cppflag&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">cpp_info</span><span class="p">[</span><span class="s2">&quot;other_agencies_submitted&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">other_agencies</span>
-        <span class="n">cpp_info</span><span class="p">[</span><span class="s2">&quot;institution&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">institution</span>
-        <span class="n">cpp_info</span><span class="p">[</span><span class="s2">&quot;person_months_academic&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">months_academic</span><span class="p">)</span>
-        <span class="n">cpp_info</span><span class="p">[</span><span class="s2">&quot;person_months_summer&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">months_summer</span><span class="p">)</span>
-        <span class="n">cpp_info</span><span class="p">[</span><span class="s2">&quot;project_scope&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">scope</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;cpp_info&quot;</span><span class="p">:</span> <span class="n">cpp_info</span><span class="p">})</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">currency</span><span class="p">})</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">coll</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"A proposal with the id </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> is already in the </span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2"> collection. "</span>
+                <span class="s2">"Please re-run with a different name, or edit the existing proposal."</span>
+            <span class="p">)</span>
+
+        <span class="n">begin_date</span> <span class="o">=</span> <span class="n">_parse_date</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">begin_date</span><span class="p">)</span> <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">begin_date</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">end_date</span> <span class="o">=</span> <span class="n">_parse_date</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">end_date</span><span class="p">)</span> <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">end_date</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">duration_months</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span> <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">duration</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">begin_date</span> <span class="ow">and</span> <span class="n">end_date</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">begin_date</span> <span class="o">&gt;</span> <span class="n">end_date</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"The begin date </span><span class="si">{</span><span class="n">begin_date</span><span class="si">}</span><span class="s2"> is after the end date </span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="s2">. "</span>
+                    <span class="s2">"Please re-run with a begin date that is before the end date."</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">duration_months</span><span class="p">:</span>
+                <span class="n">_check_duration_matches</span><span class="p">(</span><span class="n">begin_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">,</span> <span class="n">duration_months</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">begin_date</span> <span class="ow">and</span> <span class="n">duration_months</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">end_date</span><span class="p">:</span>
+            <span class="n">end_date</span> <span class="o">=</span> <span class="n">_end_date_from_duration</span><span class="p">(</span><span class="n">begin_date</span><span class="p">,</span> <span class="n">duration_months</span><span class="p">)</span>
+
+        <span class="n">pi</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">pi</span> <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">pi</span> <span class="k">else</span> <span class="n">rc</span><span class="o">.</span><span class="n">pi_id</span>
+        <span class="n">people</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span>
+        <span class="n">team</span> <span class="o">=</span> <span class="p">[</span><span class="n">_team_member</span><span class="p">(</span><span class="n">pi</span><span class="p">,</span> <span class="s2">"pi"</span><span class="p">,</span> <span class="n">people</span><span class="p">,</span> <span class="n">institution</span><span class="o">=</span><span class="n">rc</span><span class="o">.</span><span class="n">institution</span><span class="p">)]</span>
+        <span class="n">team</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_team_member</span><span class="p">(</span><span class="n">author</span><span class="p">,</span> <span class="s2">"copi"</span><span class="p">,</span> <span class="n">people</span><span class="p">)</span> <span class="k">for</span> <span class="n">author</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">authors</span><span class="p">)</span>
+
+        <span class="n">pdoc</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">key</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">amount</span><span class="p">),</span> <span class="s2">"authors"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">authors</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">begin_date</span><span class="p">:</span>
+            <span class="n">pdoc</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">begin_date</span>
+        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">call_for_proposals</span><span class="p">:</span>
+            <span class="n">pdoc</span><span class="p">[</span><span class="s2">"call_for_proposals"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">call_for_proposals</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"cpp_info"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"cppflag"</span><span class="p">:</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">not_cpp</span><span class="p">,</span>
+            <span class="s2">"other_agencies_submitted"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">other_agencies</span><span class="p">,</span>
+            <span class="s2">"institution"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">institution</span><span class="p">,</span>
+            <span class="s2">"person_months_academic"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">months_academic</span><span class="p">),</span>
+            <span class="s2">"person_months_summer"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">months_summer</span><span class="p">),</span>
+            <span class="s2">"project_scope"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">scope</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"currency"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">currency</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">due_date</span><span class="p">:</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;due_date&quot;</span><span class="p">:</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">due_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()})</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;due_date&quot;</span><span class="p">:</span> <span class="s2">&quot;tbd&quot;</span><span class="p">})</span>
-        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">end_date</span><span class="p">:</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;end_date&quot;</span><span class="p">:</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">end_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()})</span>
-        <span class="k">elif</span> <span class="n">rc</span><span class="o">.</span><span class="n">begin_date</span> <span class="ow">and</span> <span class="n">rc</span><span class="o">.</span><span class="n">duration</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">end_date</span><span class="p">:</span>
-            <span class="n">begin_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">begin_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;end_date&quot;</span><span class="p">:</span> <span class="n">begin_date</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mf">30.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">duration</span><span class="p">))})</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;end_date&quot;</span><span class="p">:</span> <span class="s2">&quot;tbd&quot;</span><span class="p">})</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;funder&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">funder</span><span class="p">})</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;notes&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">notes</span><span class="p">})</span>
-        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">pi</span><span class="p">:</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;pi&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">pi</span><span class="p">})</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;pi&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">pi_id</span><span class="p">})</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;inprep&quot;</span><span class="p">})</span>
-        <span class="n">sample_team</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;subaward_amount&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;team&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">sample_team</span><span class="p">]})</span>
-        <span class="n">pdoc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">title</span><span class="p">})</span>
+            <span class="n">pdoc</span><span class="p">[</span><span class="s2">"due_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_parse_date</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">due_date</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">end_date</span><span class="p">:</span>
+            <span class="n">pdoc</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">end_date</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"funder"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">funder</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"notes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">notes</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"pi"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pi</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">status</span>
+        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">submitted_date</span><span class="p">:</span>
+            <span class="n">pdoc</span><span class="p">[</span><span class="s2">"submitted_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_parse_date</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">submitted_date</span><span class="p">)</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"team"</span><span class="p">]</span> <span class="o">=</span> <span class="n">team</span>
+        <span class="n">pdoc</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">title</span>
 
         <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">insert_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">coll</span><span class="p">,</span> <span class="n">pdoc</span><span class="p">)</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> has been added in </span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> has been added in </span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">return</span></div>
 </div>
@@ -319,7 +392,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

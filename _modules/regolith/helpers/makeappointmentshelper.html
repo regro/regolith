@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helpers.makeappointmentshelper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helpers/makeappointmentshelper.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,71 +99,71 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helpers.makeappointmentshelper</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Helper for managing appointments.</span>
+<span></span><span class="sd">"""Helper for managing appointments.</span>
 
 <span class="sd">- Returns members with gap in appointments</span>
 <span class="sd">- Returns members supported on an outdated grant</span>
 <span class="sd">- Returns members supported on a depleted grant</span>
 <span class="sd">- Suggests appointments to make for these members</span>
 <span class="sd">- Suggests new appointments</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
-<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
 
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">import</span> <span class="nn">numpy</span>
-<span class="kn">from</span> <span class="nn">dateutil</span> <span class="kn">import</span> <span class="n">parser</span> <span class="k">as</span> <span class="n">date_parser</span>
-<span class="kn">from</span> <span class="nn">dateutil.relativedelta</span> <span class="kn">import</span> <span class="n">relativedelta</span>
-<span class="kn">from</span> <span class="nn">gooey</span> <span class="kn">import</span> <span class="n">GooeyParser</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dateutil</span><span class="w"> </span><span class="kn">import</span> <span class="n">parser</span> <span class="k">as</span> <span class="n">date_parser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gooey</span><span class="w"> </span><span class="kn">import</span> <span class="n">GooeyParser</span>
 
-<span class="kn">from</span> <span class="nn">regolith.dates</span> <span class="kn">import</span> <span class="n">get_dates</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.appointments</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_outside</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_dates</span>
 
 <span class="c1"># from regolith.schemas import APPOINTMENTS_TYPES</span>
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers.basehelper</span> <span class="kn">import</span> <span class="n">SoutHelperBase</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helpers.basehelper</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoutHelperBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">all_docs_from_collection</span><span class="p">,</span>
     <span class="n">collect_appts</span><span class="p">,</span>
     <span class="n">fuzzy_retrieval</span><span class="p">,</span>
     <span class="n">get_pi_id</span><span class="p">,</span>
     <span class="n">grant_burn</span><span class="p">,</span>
-    <span class="n">group_member_employment_start_end</span><span class="p">,</span>
     <span class="n">is_fully_appointed</span><span class="p">,</span>
     <span class="n">merge_collections_superior</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">&quot;people&quot;</span>
-<span class="n">HELPER_TARGET</span> <span class="o">=</span> <span class="s2">&quot;makeappointments&quot;</span>
+<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">"people"</span>
+<span class="n">HELPER_TARGET</span> <span class="o">=</span> <span class="s2">"makeappointments"</span>
 <span class="n">BLACKLIST</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;ta&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;physmatch&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;chemmatch&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;bridge16&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;collgf&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;afgrf14&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;summer@seas&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;frap&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;startup&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;they_pay&quot;</span><span class="p">,</span>
+    <span class="s2">"ta"</span><span class="p">,</span>
+    <span class="s2">"physmatch"</span><span class="p">,</span>
+    <span class="s2">"chemmatch"</span><span class="p">,</span>
+    <span class="s2">"bridge16"</span><span class="p">,</span>
+    <span class="s2">"collgf"</span><span class="p">,</span>
+    <span class="s2">"afgrf14"</span><span class="p">,</span>
+    <span class="s2">"summer@seas"</span><span class="p">,</span>
+    <span class="s2">"frap"</span><span class="p">,</span>
+    <span class="s2">"startup"</span><span class="p">,</span>
+    <span class="s2">"they_pay"</span><span class="p">,</span>
 <span class="p">]</span>
 <span class="n">MONTHLY_COST_QUANTUM</span> <span class="o">=</span> <span class="mi">3262</span>
 
 <span class="n">_future_grant</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="s2">&quot;_future_grant&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;account&quot;</span><span class="p">:</span> <span class="s2">&quot;n/a&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;activity&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="s2">&quot;admin&quot;</span><span class="p">:</span> <span class="s2">&quot;tbd&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;alias&quot;</span><span class="p">:</span> <span class="s2">&quot;future_grant&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;amount&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="s2">&quot;awardnr&quot;</span><span class="p">:</span> <span class="s2">&quot;tbd&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;budget&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"_future_grant"</span><span class="p">,</span>
+    <span class="s2">"account"</span><span class="p">:</span> <span class="s2">"n/a"</span><span class="p">,</span>
+    <span class="s2">"activity"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"admin"</span><span class="p">:</span> <span class="s2">"tbd"</span><span class="p">,</span>
+    <span class="s2">"alias"</span><span class="p">:</span> <span class="s2">"future_grant"</span><span class="p">,</span>
+    <span class="s2">"amount"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"awardnr"</span><span class="p">:</span> <span class="s2">"tbd"</span><span class="p">,</span>
+    <span class="s2">"budget"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;begin_date&quot;</span><span class="p">:</span> <span class="s2">&quot;2020-05-01&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;end_date&quot;</span><span class="p">:</span> <span class="s2">&quot;2099-12-31&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;amount&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">&quot;student_months&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">&quot;postdoc_months&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">&quot;ss_months&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"begin_date"</span><span class="p">:</span> <span class="s2">"2020-05-01"</span><span class="p">,</span>
+            <span class="s2">"end_date"</span><span class="p">:</span> <span class="s2">"2099-12-31"</span><span class="p">,</span>
+            <span class="s2">"amount"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"student_months"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"postdoc_months"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"ss_months"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">],</span>
 <span class="p">}</span>
@@ -160,39 +171,39 @@
 
 <div class="viewcode-block" id="subparser">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.makeappointmentshelper.subparser">[docs]</a>
-<span class="k">def</span> <span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
     <span class="n">date_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subpi</span><span class="p">,</span> <span class="n">GooeyParser</span><span class="p">):</span>
-        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;DateChooser&quot;</span>
+        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"DateChooser"</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;run&quot;</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Run the helper&quot;</span>
-            <span class="s1">&#39;The grant &quot;future_grant&quot; is available internally &#39;</span>
-            <span class="s2">&quot;to assign people to for making projections.  It &quot;</span>
-            <span class="s2">&quot;will be plotted to show when you need new funding &quot;</span>
-            <span class="s2">&quot;by and how much.&quot;</span><span class="p">,</span>
+            <span class="s2">"run"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Run the helper"</span>
+            <span class="s1">'The grant "future_grant" is available internally '</span>
+            <span class="s2">"to assign people to for making projections.  It "</span>
+            <span class="s2">"will be plotted to show when you need new funding "</span>
+            <span class="s2">"by and how much."</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-d&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--projection-from-date&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;the date from which projections into the future &quot;</span> <span class="s2">&quot;will be calculated&quot;</span><span class="p">,</span>
+        <span class="s2">"-d"</span><span class="p">,</span>
+        <span class="s2">"--projection-from-date"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"the date from which projections into the future "</span> <span class="s2">"will be calculated"</span><span class="p">,</span>
         <span class="o">**</span><span class="n">date_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--no-plot&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;suppress plotting feature&quot;</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--no-plot"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"suppress plotting feature"</span><span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--no-gui&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;suppress interactive matplotlib GUI (used for &quot;</span> <span class="s2">&quot;running tests)&quot;</span>
+        <span class="s2">"--no-gui"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"suppress interactive matplotlib GUI (used for "</span> <span class="s2">"running tests)"</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-v&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--verbose&quot;</span><span class="p">,</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Plot all non-blacklisted grants.  If not set, grants &quot;</span>
-        <span class="s2">&quot;that ended more than 2 years ago won&#39;t be plotted&quot;</span><span class="p">,</span>
+        <span class="s2">"-v"</span><span class="p">,</span>
+        <span class="s2">"--verbose"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Plot all grants with appointments.  If not set, only grants "</span>
+        <span class="s2">"that end on or after the projection date are plotted"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="c1"># Do not delete --database arg</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--database&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The database that will be updated. Defaults to first database in regolithrc.json&quot;</span>
+        <span class="s2">"--database"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The database that will be updated. Defaults to first database in regolithrc.json"</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">subpi</span></div>
@@ -201,50 +212,51 @@
 
 <div class="viewcode-block" id="plotter">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.makeappointmentshelper.plotter">[docs]</a>
-<span class="k">def</span> <span class="nf">plotter</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plotter</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
     <span class="n">sta</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">student</span><span class="p">)</span> <span class="o">/</span> <span class="mf">30.5</span>
     <span class="n">pda</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">pd</span><span class="p">)</span> <span class="o">/</span> <span class="mf">30.5</span>
     <span class="n">ssa</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ss</span><span class="p">)</span> <span class="o">/</span> <span class="mf">30.5</span>
     <span class="k">if</span> <span class="n">student</span><span class="p">:</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot_date</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">sta</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;,-&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;student months&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">sta</span><span class="p">,</span> <span class="s2">",-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"student months"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">pd</span><span class="p">:</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot_date</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">pda</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;,-&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;postdoc months&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">pda</span><span class="p">,</span> <span class="s2">",-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"postdoc months"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">ss</span><span class="p">:</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot_date</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">ssa</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;,-&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;ss months&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">ssa</span><span class="p">,</span> <span class="s2">",-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"ss months"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">student</span> <span class="ow">and</span> <span class="n">pd</span><span class="p">:</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot_date</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">sta</span> <span class="o">+</span> <span class="n">pda</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;,-&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;student+postdoc days&quot;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;budget months remaining&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">datearray</span><span class="p">,</span> <span class="n">sta</span> <span class="o">+</span> <span class="n">pda</span><span class="p">,</span> <span class="s2">",-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"student+postdoc days"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"budget months remaining"</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;best&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"best"</span><span class="p">)</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">autofmt_xdate</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="s2">&quot;plotting mode is on&quot;</span></div>
+    <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="s2">"plotting mode is on"</span></div>
 
 
 
 <div class="viewcode-block" id="MakeAppointmentsHelper">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.makeappointmentshelper.MakeAppointmentsHelper">[docs]</a>
-<span class="k">class</span> <span class="nc">MakeAppointmentsHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for managing appointments on grants and studying the burn of grants over time.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MakeAppointmentsHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper for managing appointments on grants and studying the burn</span>
+<span class="sd">    of grants over time."""</span>
 
     <span class="c1"># btype must be the same as helper target in helper.py</span>
     <span class="n">btype</span> <span class="o">=</span> <span class="n">HELPER_TARGET</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;grants&quot;</span><span class="p">,</span> <span class="s2">&quot;proposals&quot;</span><span class="p">]</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"grants"</span><span class="p">,</span> <span class="s2">"proposals"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="MakeAppointmentsHelper.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.makeappointmentshelper.MakeAppointmentsHelper.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
-        <span class="k">if</span> <span class="s2">&quot;groups&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"groups"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">pi_id</span> <span class="o">=</span> <span class="n">get_pi_id</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span>
-        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">database</span><span class="p">:</span>
-                <span class="n">rc</span><span class="o">.</span><span class="n">database</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">databases</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
+                <span class="n">rc</span><span class="o">.</span><span class="n">database</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">databases</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">pass</span>
         <span class="n">colls</span> <span class="o">=</span> <span class="p">[</span>
@@ -252,56 +264,81 @@
         <span class="p">]</span>
         <span class="k">for</span> <span class="n">db</span><span class="p">,</span> <span class="n">coll</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">,</span> <span class="n">colls</span><span class="p">):</span>
             <span class="n">gtx</span><span class="p">[</span><span class="n">db</span><span class="p">]</span> <span class="o">=</span> <span class="n">coll</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="MakeAppointmentsHelper.sout">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.makeappointmentshelper.MakeAppointmentsHelper.sout">[docs]</a>
-    <span class="k">def</span> <span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="n">outdated</span><span class="p">,</span> <span class="n">depleted</span><span class="p">,</span> <span class="n">underspent</span><span class="p">,</span> <span class="n">overspent</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
-        <span class="n">people</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">])</span>
-        <span class="n">all_appts</span> <span class="o">=</span> <span class="n">collect_appts</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">&quot;gra&quot;</span><span class="p">)</span>
-        <span class="n">all_appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">&quot;ss&quot;</span><span class="p">))</span>
-        <span class="n">all_appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">&quot;pd&quot;</span><span class="p">))</span>
+        <span class="n">people</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">])</span>
+        <span class="n">all_appts</span> <span class="o">=</span> <span class="n">collect_appts</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">"gra"</span><span class="p">)</span>
+        <span class="n">all_appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">"ss"</span><span class="p">))</span>
+        <span class="n">all_appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">"pd"</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">projection_from_date</span><span class="p">:</span>
             <span class="n">projection_from_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">projection_from_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">projection_from_date</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
 
         <span class="c1"># collecting amounts and time interval for all grants</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;budget&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;budget&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
-        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">&quot;burn&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">grant_burn</span><span class="p">(</span><span class="n">_future_grant</span><span class="p">,</span> <span class="n">all_appts</span><span class="p">)</span>
-        <span class="n">all_grants</span> <span class="o">=</span> <span class="n">merge_collections_superior</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;proposals&quot;</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;grants&quot;</span><span class="p">],</span> <span class="s2">&quot;proposal_id&quot;</span><span class="p">)</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"budget"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"budget"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">projection_from_date</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2190</span><span class="p">)</span>
+        <span class="n">all_grants</span> <span class="o">=</span> <span class="n">merge_collections_superior</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"proposals"</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"grants"</span><span class="p">],</span> <span class="s2">"proposal_id"</span><span class="p">)</span>
         <span class="n">all_grants</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_future_grant</span><span class="p">)</span>
-        <span class="n">most_grants_id</span> <span class="o">=</span> <span class="p">[</span><span class="n">grant</span> <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">all_grants</span> <span class="k">if</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">BLACKLIST</span><span class="p">]</span>
-        <span class="n">most_grants</span> <span class="o">=</span> <span class="p">[</span><span class="n">grant</span> <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">most_grants_id</span> <span class="k">if</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alias&quot;</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">BLACKLIST</span><span class="p">]</span>
+        <span class="n">most_grants_id</span> <span class="o">=</span> <span class="p">[</span><span class="n">grant</span> <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">all_grants</span> <span class="k">if</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">BLACKLIST</span><span class="p">]</span>
+        <span class="n">most_grants</span> <span class="o">=</span> <span class="p">[</span><span class="n">grant</span> <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">most_grants_id</span> <span class="k">if</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alias"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">BLACKLIST</span><span class="p">]</span>
+        <span class="c1"># Appointments may name a grant by its id or its alias in any case, so one naming it in another case</span>
+        <span class="c1"># is renamed to the grant's id before the money spent on each grant is added up</span>
+        <span class="n">exact_names</span><span class="p">,</span> <span class="n">grant_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">most_grants</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">),</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alias"</span><span class="p">)):</span>
+                <span class="k">if</span> <span class="n">name</span><span class="p">:</span>
+                    <span class="n">exact_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+                    <span class="n">grant_ids</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">casefold</span><span class="p">(),</span> <span class="n">grant</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">all_appts</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">appt</span><span class="p">[</span><span class="s2">"grant"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exact_names</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_outside</span><span class="p">(</span><span class="n">appt</span><span class="p">):</span>
+                <span class="n">appt</span><span class="p">[</span><span class="s2">"grant"</span><span class="p">]</span> <span class="o">=</span> <span class="n">grant_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">appt</span><span class="p">[</span><span class="s2">"grant"</span><span class="p">])</span><span class="o">.</span><span class="n">casefold</span><span class="p">(),</span> <span class="n">appt</span><span class="p">[</span><span class="s2">"grant"</span><span class="p">])</span>
+        <span class="n">_future_grant</span><span class="p">[</span><span class="s2">"burn"</span><span class="p">]</span> <span class="o">=</span> <span class="n">grant_burn</span><span class="p">(</span><span class="n">_future_grant</span><span class="p">,</span> <span class="n">all_appts</span><span class="p">)</span>
+        <span class="n">no_budget</span><span class="p">,</span> <span class="n">no_dates</span><span class="p">,</span> <span class="n">budget_mismatch</span><span class="p">,</span> <span class="n">not_found</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
         <span class="n">collecting_grants_with_appts</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]:</span>
-            <span class="n">appts</span> <span class="o">=</span> <span class="n">collect_appts</span><span class="p">([</span><span class="n">person</span><span class="p">],</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">&quot;gra&quot;</span><span class="p">)</span>
-            <span class="n">appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">([</span><span class="n">person</span><span class="p">],</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">&quot;ss&quot;</span><span class="p">))</span>
-            <span class="n">appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">([</span><span class="n">person</span><span class="p">],</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">&quot;pd&quot;</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]:</span>
+            <span class="n">appts</span> <span class="o">=</span> <span class="n">collect_appts</span><span class="p">([</span><span class="n">person</span><span class="p">],</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">"gra"</span><span class="p">)</span>
+            <span class="n">appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">([</span><span class="n">person</span><span class="p">],</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">"ss"</span><span class="p">))</span>
+            <span class="n">appts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">collect_appts</span><span class="p">([</span><span class="n">person</span><span class="p">],</span> <span class="n">filter_key</span><span class="o">=</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">filter_value</span><span class="o">=</span><span class="s2">"pd"</span><span class="p">))</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">appts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">person</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;appts&quot;</span><span class="p">:</span> <span class="n">appts</span><span class="p">})</span>
-                <span class="n">collecting_grants_with_appts</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;grant&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">appts</span><span class="p">])</span>
+                <span class="n">person</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"appts"</span><span class="p">:</span> <span class="n">appts</span><span class="p">})</span>
+                <span class="n">collecting_grants_with_appts</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">)</span> <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">appts</span><span class="p">])</span>
         <span class="n">grants_with_appts</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">collecting_grants_with_appts</span><span class="p">))</span>
+        <span class="c1"># The grants to plan with: those with appointments, and every grant still running on or after the</span>
+        <span class="c1"># projection date, since a current grant no one is appointed on yet is money waiting to be spent</span>
         <span class="n">appointed_grants</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">grant</span>
             <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">most_grants</span>
-            <span class="k">if</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="n">grants_with_appts</span> <span class="ow">or</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alias&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="n">grants_with_appts</span>
+            <span class="k">if</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">grants_with_appts</span>
+            <span class="ow">or</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alias"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">grants_with_appts</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">grant</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"end_date"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">min</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">projection_from_date</span>
         <span class="p">]</span>
         <span class="n">grants_end</span><span class="p">,</span> <span class="n">grants_begin</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
-        <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">appointed_grants</span><span class="p">:</span>
-            <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;burn&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">grant_burn</span><span class="p">(</span><span class="n">grant</span><span class="p">,</span> <span class="n">all_appts</span><span class="p">)</span>
-            <span class="n">grant_begin</span> <span class="o">=</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">grant</span><span class="p">)[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span>
-            <span class="n">grant_end</span> <span class="o">=</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">grant</span><span class="p">)[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span>
-            <span class="n">grant</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;begin_date&quot;</span><span class="p">:</span> <span class="n">grant_begin</span><span class="p">,</span> <span class="s2">&quot;end_date&quot;</span><span class="p">:</span> <span class="n">grant_end</span><span class="p">})</span>
+        <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">appointed_grants</span><span class="p">):</span>
+            <span class="n">grant_dates</span> <span class="o">=</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">grant</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">grant_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin_date"</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">grant_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"end_date"</span><span class="p">):</span>
+                <span class="n">no_dates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">])</span>
+                <span class="n">appointed_grants</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">grant</span><span class="p">)</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"budget"</span><span class="p">):</span>
+                <span class="n">no_budget</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">])</span>
+                <span class="n">appointed_grants</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">grant</span><span class="p">)</span>
+                <span class="k">continue</span>
+            <span class="n">grant</span><span class="p">[</span><span class="s2">"burn"</span><span class="p">]</span> <span class="o">=</span> <span class="n">grant_burn</span><span class="p">(</span><span class="n">grant</span><span class="p">,</span> <span class="n">all_appts</span><span class="p">)</span>
+            <span class="n">grant_begin</span> <span class="o">=</span> <span class="n">grant_dates</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]</span>
+            <span class="n">grant_end</span> <span class="o">=</span> <span class="n">grant_dates</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span>
+            <span class="n">grant</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"begin_date"</span><span class="p">:</span> <span class="n">grant_begin</span><span class="p">,</span> <span class="s2">"end_date"</span><span class="p">:</span> <span class="n">grant_end</span><span class="p">})</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">grants_begin</span> <span class="ow">or</span> <span class="n">grant_begin</span> <span class="o">&lt;</span> <span class="n">grants_begin</span><span class="p">:</span>
                 <span class="n">grants_begin</span> <span class="o">=</span> <span class="n">grant_begin</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">grants_end</span> <span class="ow">or</span> <span class="n">grant_end</span> <span class="o">&gt;</span> <span class="n">grants_end</span><span class="p">:</span>
@@ -309,72 +346,73 @@
 
         <span class="c1"># checking appointments</span>
         <span class="n">cum_months_to_cover</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;appts&quot;</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"appts"</span><span class="p">):</span>
                 <span class="k">continue</span>
-            <span class="n">appts</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;appts&quot;</span><span class="p">)</span>
-            <span class="n">person_dates</span> <span class="o">=</span> <span class="n">group_member_employment_start_end</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s2">&quot;bg&quot;</span><span class="p">)</span>
-            <span class="n">emps</span> <span class="o">=</span> <span class="p">[</span><span class="n">person_date</span> <span class="k">for</span> <span class="n">person_date</span> <span class="ow">in</span> <span class="n">person_dates</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">person_date</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;permanent&quot;</span><span class="p">)]</span>
-            <span class="n">emps</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;end_date&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-            <span class="n">is_fully_appointed</span><span class="p">(</span>
-                <span class="n">person</span><span class="p">,</span>
-                <span class="nb">min</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">appts</span><span class="p">),</span>
-                <span class="nb">max</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">appts</span><span class="p">),</span>
-            <span class="p">)</span>
+            <span class="n">appts</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"appts"</span><span class="p">)</span>
+            <span class="c1"># Everything is checked from the projection date on, since what is past cannot be changed</span>
+            <span class="n">check_begin</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">projection_from_date</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">appts</span><span class="p">))</span>
+            <span class="n">check_end</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">appts</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">check_begin</span> <span class="o">&lt;=</span> <span class="n">check_end</span><span class="p">:</span>
+                <span class="n">is_fully_appointed</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="n">check_begin</span><span class="p">,</span> <span class="n">check_end</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">appts</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;grant&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="n">BLACKLIST</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">BLACKLIST</span> <span class="ow">or</span> <span class="n">is_outside</span><span class="p">(</span><span class="n">appt</span><span class="p">):</span>
                     <span class="k">continue</span>
-                <span class="n">this_grant</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span><span class="n">appointed_grants</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">,</span> <span class="s2">&quot;alias&quot;</span><span class="p">],</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;grant&quot;</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">projection_from_date</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">this_grant</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span><span class="n">appointed_grants</span><span class="p">,</span> <span class="p">[</span><span class="s2">"_id"</span><span class="p">,</span> <span class="s2">"alias"</span><span class="p">],</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">))</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">this_grant</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                        <span class="s2">&quot;    grant: </span><span class="si">{}</span><span class="s2">, person: </span><span class="si">{}</span><span class="s2">, appointment: </span><span class="si">{}</span><span class="s2">, grant not found in grants database&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                            <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;grant&quot;</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">),</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">no_budget</span> <span class="o">+</span> <span class="n">no_dates</span><span class="p">:</span>
+                        <span class="n">not_found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">"    person: </span><span class="si">{</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_id'</span><span class="p">)</span><span class="si">}</span><span class="s2">, appointment: </span><span class="si">{</span><span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_id'</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+                            <span class="sa">f</span><span class="s2">"grant: </span><span class="si">{</span><span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'grant'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
                         <span class="p">)</span>
-                    <span class="p">)</span>
-                <span class="n">appt_begin</span><span class="p">,</span> <span class="n">appt_end</span> <span class="o">=</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">],</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span>
+                    <span class="k">continue</span>
+                <span class="n">appt_begin</span><span class="p">,</span> <span class="n">appt_end</span> <span class="o">=</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">"begin_date"</span><span class="p">],</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">appt</span><span class="p">)[</span><span class="s2">"end_date"</span><span class="p">]</span>
+                <span class="n">appt_begin</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">appt_begin</span><span class="p">,</span> <span class="n">projection_from_date</span><span class="p">)</span>
                 <span class="n">outdated_period</span><span class="p">,</span> <span class="n">depleted_period</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
                 <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">((</span><span class="n">appt_end</span> <span class="o">-</span> <span class="n">appt_begin</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
                     <span class="n">day</span> <span class="o">=</span> <span class="n">appt_begin</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">x</span><span class="p">)</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="n">outdated_period</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="ow">not</span> <span class="n">this_grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;burn&quot;</span><span class="p">):</span>
-                            <span class="nb">print</span><span class="p">(</span><span class="n">this_grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">))</span>
-                        <span class="k">if</span> <span class="ow">not</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">&quot;burn&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">day</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">this_grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"burn"</span><span class="p">):</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="n">this_grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">))</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">"burn"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">day</span><span class="p">):</span>
                             <span class="n">outdated_period</span> <span class="o">=</span> <span class="kc">True</span>
                             <span class="n">outdated</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                                <span class="s2">&quot;    person: </span><span class="si">{}</span><span class="s2">, appointment: </span><span class="si">{}</span><span class="s2">, grant: </span><span class="si">{}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">&quot;</span>
-                                <span class="s2">&quot;            from </span><span class="si">{}</span><span class="s2"> until </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                                    <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">),</span>
-                                    <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">),</span>
-                                    <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;grant&quot;</span><span class="p">),</span>
+                                <span class="s2">"    person: </span><span class="si">{}</span><span class="s2">, appointment: </span><span class="si">{}</span><span class="s2">, grant: </span><span class="si">{}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">"</span>
+                                <span class="s2">"            from </span><span class="si">{}</span><span class="s2"> until </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                                    <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">),</span>
+                                    <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">),</span>
+                                    <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">),</span>
                                     <span class="p">(</span>
                                         <span class="nb">str</span><span class="p">(</span><span class="n">day</span><span class="p">)</span>
-                                        <span class="k">if</span> <span class="n">day</span> <span class="o">&lt;</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span>
-                                        <span class="k">else</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+                                        <span class="k">if</span> <span class="n">day</span> <span class="o">&lt;</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]</span>
+                                        <span class="k">else</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
                                     <span class="p">),</span>
                                     <span class="p">(</span>
-                                        <span class="nb">str</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">appt_end</span><span class="p">,</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]))</span>
-                                        <span class="k">if</span> <span class="n">day</span> <span class="o">&lt;</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span>
+                                        <span class="nb">str</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">appt_end</span><span class="p">,</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]))</span>
+                                        <span class="k">if</span> <span class="n">day</span> <span class="o">&lt;</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]</span>
                                         <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">day</span><span class="p">)</span>
                                     <span class="p">),</span>
                                 <span class="p">)</span>
                             <span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">&quot;burn&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">day</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">"burn"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">day</span><span class="p">):</span>
                             <span class="n">outdated_period</span> <span class="o">=</span> <span class="kc">False</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">depleted_period</span> <span class="ow">or</span> <span class="n">outdated_period</span><span class="p">):</span>
-                        <span class="n">day_burn</span><span class="p">,</span> <span class="n">this_burn</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">&quot;burn&quot;</span><span class="p">]</span>
-                        <span class="k">if</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;gra&quot;</span><span class="p">:</span>
-                            <span class="n">day_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="p">[</span><span class="n">day</span><span class="p">][</span><span class="s2">&quot;student_days&quot;</span><span class="p">]</span>
-                        <span class="k">elif</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;pd&quot;</span><span class="p">:</span>
-                            <span class="n">day_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="p">[</span><span class="n">day</span><span class="p">][</span><span class="s2">&quot;postdoc_days&quot;</span><span class="p">]</span>
-                        <span class="k">elif</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;ss&quot;</span><span class="p">:</span>
-                            <span class="n">day_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="p">[</span><span class="n">day</span><span class="p">][</span><span class="s2">&quot;ss_days&quot;</span><span class="p">]</span>
+                        <span class="n">day_burn</span><span class="p">,</span> <span class="n">this_burn</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">this_grant</span><span class="p">[</span><span class="s2">"burn"</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"gra"</span><span class="p">:</span>
+                            <span class="n">day_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="p">[</span><span class="n">day</span><span class="p">][</span><span class="s2">"student_days"</span><span class="p">]</span>
+                        <span class="k">elif</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"pd"</span><span class="p">:</span>
+                            <span class="n">day_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="p">[</span><span class="n">day</span><span class="p">][</span><span class="s2">"postdoc_days"</span><span class="p">]</span>
+                        <span class="k">elif</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ss"</span><span class="p">:</span>
+                            <span class="n">day_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="p">[</span><span class="n">day</span><span class="p">][</span><span class="s2">"ss_days"</span><span class="p">]</span>
                         <span class="k">if</span> <span class="n">day_burn</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">5</span><span class="p">:</span>
                             <span class="c1"># FIXME change to display depleted until next &gt;-5 amt instead of appt_end</span>
                             <span class="n">depleted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                                <span class="s2">&quot;    person: </span><span class="si">{}</span><span class="s2">, appointment: </span><span class="si">{}</span><span class="s2">, grant: </span><span class="si">{}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">&quot;</span>
-                                <span class="s2">&quot;            from </span><span class="si">{}</span><span class="s2"> until </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                                    <span class="n">person</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">],</span> <span class="n">appt</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">],</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;grant&quot;</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">day</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">appt_end</span><span class="p">)</span>
+                                <span class="s2">"    person: </span><span class="si">{}</span><span class="s2">, appointment: </span><span class="si">{}</span><span class="s2">, grant: </span><span class="si">{}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">"</span>
+                                <span class="s2">"            from </span><span class="si">{}</span><span class="s2"> until </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                                    <span class="n">person</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">],</span> <span class="n">appt</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">],</span> <span class="n">appt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant"</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">day</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">appt_end</span><span class="p">)</span>
                                 <span class="p">)</span>
                             <span class="p">)</span>
                             <span class="n">depleted_period</span> <span class="o">=</span> <span class="kc">True</span>
@@ -390,9 +428,9 @@
         <span class="c1"># calculating grant surplus and deficit</span>
         <span class="n">cum_underspend</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">appointed_grants</span><span class="p">:</span>
-            <span class="n">tracking</span> <span class="o">=</span> <span class="p">[</span><span class="n">balance</span> <span class="k">for</span> <span class="n">balance</span> <span class="ow">in</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tracking&quot;</span><span class="p">,</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">balance</span><span class="p">]</span>
+            <span class="n">tracking</span> <span class="o">=</span> <span class="p">[</span><span class="n">balance</span> <span class="k">for</span> <span class="n">balance</span> <span class="ow">in</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tracking"</span><span class="p">,</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">balance</span><span class="p">]</span>
             <span class="c1"># if all_grants[grant]:</span>
-            <span class="c1">#     tracking = [balance for balance in all_grants[grant].get(&#39;tracking&#39;,[]) if balance]</span>
+            <span class="c1">#     tracking = [balance for balance in all_grants[grant].get('tracking',[]) if balance]</span>
             <span class="c1"># else:</span>
             <span class="c1">#     tracking = []</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tracking</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -401,30 +439,27 @@
                 <span class="n">recent_balance</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">recent_balance</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">MONTHLY_COST_QUANTUM</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">recent_balance</span> <span class="o">=</span> <span class="p">[</span><span class="n">projection_from_date</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-            <span class="n">budget_begin</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">period</span><span class="p">)[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">period</span> <span class="ow">in</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;budget&quot;</span><span class="p">))</span>
-            <span class="n">budget_end</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">period</span><span class="p">)[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">period</span> <span class="ow">in</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;budget&quot;</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">budget_begin</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;grant </span><span class="si">{</span><span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;alias&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> does not have a correct budget begin date. &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;grant begin: </span><span class="si">{</span><span class="n">grant</span><span class="p">[</span><span class="s1">&#39;begin_date&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> budget begin: </span><span class="si">{</span><span class="n">budget_begin</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">budget_begin</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">period</span><span class="p">)[</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="k">for</span> <span class="n">period</span> <span class="ow">in</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"budget"</span><span class="p">))</span>
+            <span class="n">budget_end</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">get_dates</span><span class="p">(</span><span class="n">period</span><span class="p">)[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="k">for</span> <span class="n">period</span> <span class="ow">in</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"budget"</span><span class="p">))</span>
+            <span class="n">budget_matches</span> <span class="o">=</span> <span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">],</span> <span class="n">grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">])</span> <span class="o">==</span> <span class="p">(</span><span class="n">budget_begin</span><span class="p">,</span> <span class="n">budget_end</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">budget_matches</span><span class="p">:</span>
+                <span class="n">budget_mismatch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">grant</span><span class="p">[</span><span class="s1">'_id'</span><span class="p">]</span><span class="si">}</span><span class="s2">: grant </span><span class="si">{</span><span class="n">grant</span><span class="p">[</span><span class="s1">'begin_date'</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">grant</span><span class="p">[</span><span class="s1">'end_date'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+                    <span class="sa">f</span><span class="s2">"budget </span><span class="si">{</span><span class="n">budget_begin</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">budget_end</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
-            <span class="k">elif</span> <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">budget_end</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;grant </span><span class="si">{</span><span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;alias&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> does not have a correct budget end date.&quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot; grant end: </span><span class="si">{</span><span class="n">grant</span><span class="p">[</span><span class="s1">&#39;end_date&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> budget end: </span><span class="si">{</span><span class="n">budget_end</span><span class="si">}</span><span class="s2">&quot;</span>
-                <span class="p">)</span>
-            <span class="n">days_to_go</span> <span class="o">=</span> <span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">projection_from_date</span><span class="p">)</span><span class="o">.</span><span class="n">days</span>
-            <span class="n">this_burn</span> <span class="o">=</span> <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;burn&quot;</span><span class="p">]</span>
-            <span class="n">end_amount</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="n">this_burn</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">])[</span><span class="s2">&quot;student_days&quot;</span><span class="p">]</span>
-                <span class="o">+</span> <span class="n">this_burn</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">])[</span><span class="s2">&quot;ss_days&quot;</span><span class="p">]</span>
-                <span class="o">+</span> <span class="n">this_burn</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">])[</span><span class="s2">&quot;postdoc_days&quot;</span><span class="p">]</span>
-            <span class="p">)</span>
-            <span class="k">if</span> <span class="n">end_amount</span> <span class="o">&gt;</span> <span class="mf">15.25</span><span class="p">:</span>
+            <span class="n">days_to_go</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">-</span> <span class="n">projection_from_date</span><span class="p">)</span><span class="o">.</span><span class="n">days</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">this_burn</span> <span class="o">=</span> <span class="n">grant</span><span class="p">[</span><span class="s2">"burn"</span><span class="p">]</span>
+            <span class="c1"># The balance on the last day of the budget, which is the grant's end date when they match</span>
+            <span class="n">final_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">this_burn</span><span class="p">)]</span>
+            <span class="n">end_amount</span> <span class="o">=</span> <span class="n">final_burn</span><span class="p">[</span><span class="s2">"student_days"</span><span class="p">]</span> <span class="o">+</span> <span class="n">final_burn</span><span class="p">[</span><span class="s2">"ss_days"</span><span class="p">]</span> <span class="o">+</span> <span class="n">final_burn</span><span class="p">[</span><span class="s2">"postdoc_days"</span><span class="p">]</span>
+            <span class="c1"># A grant that ended before the projection date cannot be underspent or overspent from here on</span>
+            <span class="k">if</span> <span class="n">grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">projection_from_date</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">end_amount</span> <span class="o">&gt;</span> <span class="mf">15.25</span><span class="p">:</span>
                 <span class="n">underspent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                     <span class="p">(</span>
-                        <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">],</span>
-                        <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alias&quot;</span><span class="p">),</span>
+                        <span class="n">grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">],</span>
+                        <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alias"</span><span class="p">),</span>
                         <span class="nb">round</span><span class="p">(</span><span class="n">end_amount</span> <span class="o">/</span> <span class="mf">30.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
                         <span class="nb">round</span><span class="p">(</span><span class="n">end_amount</span> <span class="o">/</span> <span class="n">days_to_go</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
                     <span class="p">)</span>
@@ -432,15 +467,15 @@
                 <span class="n">cum_underspend</span> <span class="o">+=</span> <span class="n">end_amount</span>
             <span class="k">elif</span> <span class="n">end_amount</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">30.5</span><span class="p">:</span>
                 <span class="n">overspent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                    <span class="s2">&quot;    end: </span><span class="si">{}</span><span class="s2">, grant: </span><span class="si">{}</span><span class="s2">, overspend amount: </span><span class="si">{}</span><span class="s2"> months&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                        <span class="nb">str</span><span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]),</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alias&quot;</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">end_amount</span> <span class="o">/</span> <span class="mf">30.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+                    <span class="s2">"    end: </span><span class="si">{}</span><span class="s2">, grant: </span><span class="si">{}</span><span class="s2">, overspend amount: </span><span class="si">{}</span><span class="s2"> months"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]),</span> <span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alias"</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">end_amount</span> <span class="o">/</span> <span class="mf">30.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
             <span class="c1"># values for individual and cumulative grant burn plots</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">no_plot</span><span class="p">:</span>
                 <span class="n">grant_dates</span> <span class="o">=</span> <span class="p">[</span>
-                    <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">x</span><span class="p">)</span>
-                    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">((</span><span class="n">grant</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">grant</span><span class="p">[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="n">grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">]</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">x</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">((</span><span class="n">grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">-</span> <span class="n">grant</span><span class="p">[</span><span class="s2">"begin_date"</span><span class="p">])</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
                 <span class="p">]</span>
                 <span class="n">this_student</span><span class="p">,</span> <span class="n">this_pd</span><span class="p">,</span> <span class="n">this_ss</span> <span class="o">=</span> <span class="p">(</span>
                     <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">grant_dates</span><span class="p">),</span>
@@ -451,53 +486,66 @@
                 <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">datearray</span><span class="p">)):</span>
                     <span class="n">day_burn</span> <span class="o">=</span> <span class="n">this_burn</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">datearray</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
                     <span class="k">if</span> <span class="n">day_burn</span><span class="p">:</span>
-                        <span class="n">this_student</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">&quot;student_days&quot;</span><span class="p">]</span>
-                        <span class="n">this_pd</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">&quot;postdoc_days&quot;</span><span class="p">]</span>
-                        <span class="n">this_ss</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">&quot;ss_days&quot;</span><span class="p">]</span>
-                        <span class="n">cum_student</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">&quot;student_days&quot;</span><span class="p">]</span>
-                        <span class="n">cum_pd</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">&quot;postdoc_days&quot;</span><span class="p">]</span>
-                        <span class="n">cum_ss</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">&quot;ss_days&quot;</span><span class="p">]</span>
+                        <span class="n">this_student</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">"student_days"</span><span class="p">]</span>
+                        <span class="n">this_pd</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">"postdoc_days"</span><span class="p">]</span>
+                        <span class="n">this_ss</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span> <span class="o">=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">"ss_days"</span><span class="p">]</span>
+                        <span class="n">cum_student</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">"student_days"</span><span class="p">]</span>
+                        <span class="n">cum_pd</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">"postdoc_days"</span><span class="p">]</span>
+                        <span class="n">cum_ss</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+=</span> <span class="n">day_burn</span><span class="p">[</span><span class="s2">"ss_days"</span><span class="p">]</span>
                         <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="n">grant_dates</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">projection_from_date</span> <span class="o">-</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">730</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">grant</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">projection_from_date</span><span class="p">:</span>
                         <span class="n">plots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                             <span class="n">plotter</span><span class="p">(</span>
-                                <span class="n">grant_dates</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="n">this_student</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="n">this_pd</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="n">this_ss</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alias&quot;</span><span class="p">)</span>
+                                <span class="n">grant_dates</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="n">this_student</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="n">this_pd</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="n">this_ss</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alias"</span><span class="p">)</span>
                             <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
                         <span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">plots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                         <span class="n">plotter</span><span class="p">(</span>
-                            <span class="n">grant_dates</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="n">this_student</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="n">this_pd</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="n">this_ss</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alias&quot;</span><span class="p">)</span>
+                            <span class="n">grant_dates</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="n">this_student</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="n">this_pd</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="n">this_ss</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">grant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alias"</span><span class="p">)</span>
                         <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
                     <span class="p">)</span>
 
+        <span class="k">if</span> <span class="n">not_found</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"appointments on grants not in the grants collection (check the grant id or alias):"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">not_found</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">appt</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">no_budget</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"grants with no budget, so their spending is not known: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">no_budget</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"    add a budget with: regolith helper u_grant &lt;grant&gt; --edit-budget"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">no_dates</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"grants with no begin or end date: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">no_dates</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">budget_mismatch</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"grants whose budget periods do not run from the grant's begin date to its end date:"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">grant_info</span> <span class="ow">in</span> <span class="n">budget_mismatch</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">grant_info</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">outdated</span><span class="p">:</span>
             <span class="n">outdated</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">mess</span><span class="p">:</span> <span class="n">mess</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">:])</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;appointments on outdated grants:&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"appointments on outdated grants:"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">outdated</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">appt</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">depleted</span><span class="p">:</span>
             <span class="n">depleted</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">mess</span><span class="p">:</span> <span class="n">mess</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">:])</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;appointments on depleted grants:&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"appointments on depleted grants:"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">appt</span> <span class="ow">in</span> <span class="n">depleted</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">appt</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">underspent</span><span class="p">:</span>
             <span class="n">underspent</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;underspent grants:&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"underspent grants:"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">grant_info</span> <span class="ow">in</span> <span class="n">underspent</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">: end: </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;      projected underspend: </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> months, &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;balance as of </span><span class="si">{</span><span class="n">recent_balance</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">recent_balance</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;      required ss+gra burn: </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">: end: </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+                    <span class="sa">f</span><span class="s2">"      projected underspend: </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> months, "</span>
+                    <span class="sa">f</span><span class="s2">"balance as of </span><span class="si">{</span><span class="n">recent_balance</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">recent_balance</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+                    <span class="sa">f</span><span class="s2">"      required ss+gra burn: </span><span class="si">{</span><span class="n">grant_info</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;cumulative underspend = </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">cum_underspend</span><span class="o">/</span><span class="mf">30.5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> months, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;cumulative months to support = </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">cum_months_to_cover</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"cumulative underspend = </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">cum_underspend</span><span class="o">/</span><span class="mf">30.5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> months, "</span>
+                <span class="sa">f</span><span class="s2">"cumulative months to support = </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">cum_months_to_cover</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">overspent</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;overspent grants:&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"overspent grants:"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">grant</span> <span class="ow">in</span> <span class="n">overspent</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">grant</span><span class="p">)</span>
 
@@ -506,7 +554,7 @@
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">no_gui</span><span class="p">:</span>
                     <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
             <span class="n">cum_plot</span><span class="p">,</span> <span class="n">cum_ax</span><span class="p">,</span> <span class="n">outp</span> <span class="o">=</span> <span class="n">plotter</span><span class="p">(</span>
-                <span class="n">datearray</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="n">cum_student</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="n">cum_pd</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="n">cum_ss</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Cumulative burn&quot;</span>
+                <span class="n">datearray</span><span class="p">,</span> <span class="n">student</span><span class="o">=</span><span class="n">cum_student</span><span class="p">,</span> <span class="n">pd</span><span class="o">=</span><span class="n">cum_pd</span><span class="p">,</span> <span class="n">ss</span><span class="o">=</span><span class="n">cum_ss</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Cumulative burn"</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">no_gui</span><span class="p">:</span>
                 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -525,7 +573,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

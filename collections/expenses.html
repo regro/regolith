@@ -7,17 +7,20 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Expenses &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/collections/expenses.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -74,6 +80,9 @@
 <li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="institutions.html">Institutions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="jobs.html">Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_goals.html">Mc_Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_projects.html">Mc_Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_tasks.html">Mc_Tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meetings.html">Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="news.html">News</a></li>
 <li class="toctree-l2"><a class="reference internal" href="people.html">People</a></li>
@@ -84,14 +93,21 @@
 <li class="toctree-l2"><a class="reference internal" href="proposals.html">Proposals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reading_lists.html">Reading_Lists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="refereeReports.html">Refereereports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slides.html">Slides</a></li>
 <li class="toctree-l2"><a class="reference internal" href="software.html">Software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="students.html">Students</a></li>
+<li class="toctree-l2"><a class="reference internal" href="talks.html">Talks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="todos.html">Todos</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../commands/index.html">Regolith Commands</a></li>
@@ -117,6 +133,7 @@
           <li class="breadcrumb-item"><a href="index.html">Collections</a></li>
       <li class="breadcrumb-item active">Expenses</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/collections/expenses.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -280,12 +297,12 @@
 <section id="yaml-example">
 <h2>YAML Example<a class="headerlink" href="#yaml-example" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2018-01-01&#39;</span>
-<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2018-01-10&#39;</span>
+<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2018-01-01'</span>
+<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2018-01-10'</span>
 <span class="w">  </span><span class="nt">expense_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">business</span>
 <span class="w">  </span><span class="nt">grant_percentages</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;50&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;50&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'50'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'50'</span>
 <span class="w">  </span><span class="nt">grants</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dmref15</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SymPy-1.1</span>
@@ -370,16 +387,16 @@
 <span class="w">      </span><span class="nt">submission_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tbd</span>
 <span class="w">      </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Columbia</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">      </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-02-15&#39;</span>
-<span class="w">      </span><span class="nt">submission_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-09-05&#39;</span>
+<span class="w">      </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-02-15'</span>
+<span class="w">      </span><span class="nt">submission_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-09-05'</span>
 <span class="w">      </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Columbia</span>
 <span class="w">  </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">submitted</span>
 <span class="nt">test2</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-01-01&#39;</span>
-<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-01-10&#39;</span>
+<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-01-01'</span>
+<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-01-10'</span>
 <span class="w">  </span><span class="nt">expense_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">business</span>
 <span class="w">  </span><span class="nt">grant_percentages</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;100&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'100'</span>
 <span class="w">  </span><span class="nt">grants</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SymPy-1.1</span>
 <span class="w">  </span><span class="nt">itemized_expenses</span><span class="p">:</span>
@@ -399,16 +416,16 @@
 <span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reimbursed expense</span>
 <span class="w">  </span><span class="nt">reimbursements</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
-<span class="w">      </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2019-09-15&#39;</span>
+<span class="w">      </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2019-09-15'</span>
 <span class="w">      </span><span class="nt">submission_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tbd</span>
 <span class="w">      </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Columbia</span>
 <span class="w">  </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reimbursed</span>
 <span class="nt">test3</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-01-01&#39;</span>
-<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-01-10&#39;</span>
+<span class="w">  </span><span class="nt">begin_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-01-01'</span>
+<span class="w">  </span><span class="nt">end_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-01-10'</span>
 <span class="w">  </span><span class="nt">expense_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">business</span>
 <span class="w">  </span><span class="nt">grant_percentages</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;100&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'100'</span>
 <span class="w">  </span><span class="nt">grants</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SymPy-1.1</span>
 <span class="w">  </span><span class="nt">itemized_expenses</span><span class="p">:</span>
@@ -425,7 +442,7 @@
 <span class="w">  </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reimbursed expense</span>
 <span class="w">  </span><span class="nt">reimbursements</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">amount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
-<span class="w">      </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-09-15&#39;</span>
+<span class="w">      </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-09-15'</span>
 <span class="w">      </span><span class="nt">submission_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tbd</span>
 <span class="w">      </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Columbia</span>
 <span class="w">  </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bad_status</span>
@@ -435,205 +452,205 @@
 <section id="json-mongo-example">
 <h2>JSON/Mongo Example<a class="headerlink" href="#json-mongo-example" title="Link to this heading"></a></h2>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2018-01-01&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2018-01-10&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;expense_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;business&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;grant_percentages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;50&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;50&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-01-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-01-10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"expense_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"business"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"grant_percentages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"50"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"50"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;grants&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;dmref15&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;SymPy-1.1&quot;</span>
+<span class="w">    </span><span class="nt">"grants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"dmref15"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"SymPy-1.1"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;itemized_expenses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"itemized_expenses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2018</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;this expense was used to get the work done&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;overall_purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;testing the databallectionsse&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;payee&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;scopatz&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Cyclus&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;reimbursements&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"this expense was used to get the work done"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"overall_purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"testing the databallectionsse"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"payee"</span><span class="p">:</span><span class="w"> </span><span class="s2">"scopatz"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cyclus"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reimbursements"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tbd&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;submission_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tbd&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;where&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia&quot;</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tbd"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"submission_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tbd"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"where"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-02-15&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;submission_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-09-05&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;where&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia&quot;</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-02-15"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"submission_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-09-05"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"where"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;submitted&quot;</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"submitted"</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test2&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-01-01&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-01-10&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;expense_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;business&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;grant_percentages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;100&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-01-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-01-10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"expense_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"business"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"grant_percentages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"100"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;grants&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;SymPy-1.1&quot;</span>
+<span class="w">    </span><span class="nt">"grants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"SymPy-1.1"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;itemized_expenses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"itemized_expenses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;USD&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">                </span><span class="s2">&quot;this is just a test&quot;</span>
+<span class="w">            </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USD"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"notes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"this is just a test"</span>
 <span class="w">            </span><span class="p">],</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2019</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2019</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;some note&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;overall_purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;testing&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;payee&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;reimbursed expense&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;reimbursements&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"some note"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"overall_purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"testing"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"payee"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reimbursed expense"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reimbursements"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2019-09-15&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;submission_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tbd&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;where&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia&quot;</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-09-15"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"submission_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tbd"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"where"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;reimbursed&quot;</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reimbursed"</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test3&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;begin_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-01-10&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;expense_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;business&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;grant_percentages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;100&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"begin_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-01-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"end_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-01-10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"expense_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"business"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"grant_percentages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"100"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;grants&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;SymPy-1.1&quot;</span>
+<span class="w">    </span><span class="nt">"grants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"SymPy-1.1"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;itemized_expenses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"itemized_expenses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jan&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;prepaid_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;segregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;unsegregated_expense&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2020</span>
+<span class="w">            </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"prepaid_expense"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"segregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"unsegregated_expense"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2020</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;some other note&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;overall_purpose&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;more testing&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;payee&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;reimbursed expense&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;reimbursements&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"some other note"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"overall_purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"more testing"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"payee"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reimbursed expense"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reimbursements"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-09-15&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;submission_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tbd&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;where&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Columbia&quot;</span>
+<span class="w">            </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-09-15"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"submission_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tbd"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"where"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Columbia"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;bad_status&quot;</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bad_status"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -651,7 +668,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

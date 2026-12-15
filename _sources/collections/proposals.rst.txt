@@ -9,10 +9,10 @@ The following lists key names mapped to its type and meaning for each entry.
 :_id: ['string', 'integer', 'float'], short representation, such as this-is-my-name, required
 :amount: ['integer', 'float'], value of award, required
 :authors: ['list', 'string'], other investigator names, optional
-:begin_date: ['string', 'date'], start date of the proposed grant in format YYYY-MM-DD, optional
-:begin_day: integer, start day of the proposed grant, optional
-:begin_month: ['string', 'integer'], start month of the proposed grant, optional
-:begin_year: integer, start year of the proposed grant, optional
+:begin_date: ['string', 'date'], start date of the proposed grant, in format YYYY-MM-DD, optional
+:begin_day: integer, start day of the proposed grant. Legacy, kept so older entries still validate: please use begin_date instead., optional
+:begin_month: ['string', 'integer'], start month of the proposed grant. Legacy, kept so older entries still validate: please use begin_date instead., optional
+:begin_year: integer, start year of the proposed grant. Legacy, kept so older entries still validate: please use begin_date instead., optional
 :call_for_proposals: string, optional
 :cpp_info: dict, extra information needed for building current and pending form , optional
 
@@ -24,12 +24,12 @@ The following lists key names mapped to its type and meaning for each entry.
 	:project_scope: string, optional
 	:single_pi: boolean, set to true if there are no co-pi's, optional
 :currency: string, typically '$' or 'USD', required
-:due_date: ['string', 'date'], day that the proposal is due, optional
+:due_date: ['string', 'date'], date that the proposal is due, in format YYYY-MM-DD, optional
 :duration: ['integer', 'float'], number of years, optional
-:end_date: ['string', 'date'], end date of the proposed grant in format YYYY-MM-DD, optional
-:end_day: ['string', 'integer'], end day of the proposed grant, optional
-:end_month: ['string', 'integer'], end month of the proposed grant, optional
-:end_year: integer, end year of the proposed grant, optional
+:end_date: ['string', 'date'], end date of the proposed grant, in format YYYY-MM-DD, optional
+:end_day: ['string', 'integer'], end day of the proposed grant. Legacy, kept so older entries still validate: please use end_date instead., optional
+:end_month: ['string', 'integer'], end month of the proposed grant. Legacy, kept so older entries still validate: please use end_date instead., optional
+:end_year: integer, end year of the proposed grant. Legacy, kept so older entries still validate: please use end_date instead., optional
 :full: dict, full body of the proposal, optional
 :funder: string, who will fund the proposalas funder in grants, optional
 :notes: ['string', 'list'], anything you want to note, optional
@@ -43,10 +43,10 @@ The following lists key names mapped to its type and meaning for each entry.
 		* accepted
 		* inprep
 		* submitted
-:submitted_date: ['string', 'date'], date that the proposal was submitted, optional
-:submitted_day: integer, day that the proposal was submitted, optional
-:submitted_month: ['string', 'integer'], month that the proposal was submitted, optional
-:submitted_year: integer, Year that the proposal was submitted, optional
+:submitted_date: ['string', 'date'], date that the proposal was submitted, in format YYYY-MM-DD, optional
+:submitted_day: integer, day that the proposal was submitted. Legacy, kept so older entries still validate: please use submitted_date instead., optional
+:submitted_month: ['string', 'integer'], month that the proposal was submitted. Legacy, kept so older entries still validate: please use submitted_date instead., optional
+:submitted_year: integer, year that the proposal was submitted. Legacy, kept so older entries still validate: please use submitted_date instead., optional
 :team: list, information about the team members participating in the grant., optional
 
 	:type: dict, optional
@@ -125,9 +125,7 @@ YAML Example
 	    - qdu
 	    - dhsu
 	    - sbillinge
-	  begin_day: 1
-	  begin_month: May
-	  begin_year: 2018
+	  begin_date: '2018-05-01'
 	  call_for_proposals: http://www.nsf.gov/pubs/2014/nsf14591/nsf14591.htm
 	  cpp_info:
 	    cppflag: true
@@ -139,9 +137,7 @@ YAML Example
 	    single_pi: true
 	  currency: USD
 	  duration: 3
-	  end_day: 1
-	  end_month: May
-	  end_year: 2019
+	  end_date: '2019-05-01'
 	  funder: NSF
 	  notes: Quite an idea
 	  pi: Simon Billinge
@@ -279,9 +275,7 @@ JSON/Mongo Example
 	        "dhsu",
 	        "sbillinge"
 	    ],
-	    "begin_day": 1,
-	    "begin_month": "May",
-	    "begin_year": 2018,
+	    "begin_date": "2018-05-01",
 	    "call_for_proposals": "http://www.nsf.gov/pubs/2014/nsf14591/nsf14591.htm",
 	    "cpp_info": {
 	        "cppflag": true,
@@ -294,9 +288,7 @@ JSON/Mongo Example
 	    },
 	    "currency": "USD",
 	    "duration": 3,
-	    "end_day": 1,
-	    "end_month": "May",
-	    "end_year": 2019,
+	    "end_date": "2019-05-01",
 	    "funder": "NSF",
 	    "notes": "Quite an idea",
 	    "pi": "Simon Billinge",

@@ -1,0 +1,388 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Control &mdash; Regolith - Academic group content management system</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+    <link rel="shortcut icon" href="_static/regolith-logo.ico"/>
+    <link rel="canonical" href="https://regro.github.io/regolith/mission-control.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f539c95a"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=cca77546"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Top-level Configuration Keys" href="rc.html" />
+    <link rel="prev" title="Broker" href="tutorials/broker.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            regolith
+              <img src="_static/regolith-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Mission Control</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-three-collections">The three collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-document">The document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-type-and-what-regolith-types">What you type, and what regolith types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-round-trip">The round trip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-command-line">The command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-something-goes-wrong">When something goes wrong</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rc.html">Top-level Configuration Keys</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rc.html#user-configuration">User Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="collections/index.html">Collections</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Package API</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="commands/index.html">Regolith Commands</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="database_maintenance/index.html">Database Maintenance</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">regolith</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Mission Control</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/mission-control.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mission-control">
+<h1>Mission Control<a class="headerlink" href="#mission-control" title="Link to this heading"></a></h1>
+<p>Mission control is a way of running a research group from a document rather
+than from a form. Each person has one markdown file, laid out to follow a
+meeting: what are your projects, what did we agree for this period, what did
+you plan for this week. People type into it; regolith reads it back into the
+database and writes it out again. Nobody has to learn the command line to use
+it, and nothing anybody types is lost to a build.</p>
+<p>The database is the source of truth. The document is a view of it that can be
+read back, so the same projects and goals feed the listers and the reports.</p>
+<section id="the-three-collections">
+<h2>The three collections<a class="headerlink" href="#the-three-collections" title="Link to this heading"></a></h2>
+<p>Three collections hold it, one per level:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">mc_projects</span></code></dt><dd><p>Something somebody is responsible for, with a lead, a deliverable and the
+grants that pay for it. The top level.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mc_goals</span></code></dt><dd><p>Something to accomplish in a period, belonging to a project. What the
+milestones of a projectum used to be.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mc_tasks</span></code></dt><dd><p>Something actionable in a week, belonging to a goal. A task that belongs to
+no goal is a todo, which is a separate thing and stays separate.</p>
+</dd>
+</dl>
+<p>The numbering people already use says which is which: project <code class="docutils literal notranslate"><span class="pre">1</span></code>, its goal
+<code class="docutils literal notranslate"><span class="pre">1.2</span></code>, that goal’s task <code class="docutils literal notranslate"><span class="pre">1.2.1</span></code>.</p>
+</section>
+<section id="the-document">
+<h2>The document<a class="headerlink" href="#the-document" title="Link to this heading"></a></h2>
+<p>One file per person, named for their first name, plus <code class="docutils literal notranslate"><span class="pre">unassigned.md</span></code> for the
+projects nobody leads yet. They are written to <code class="docutils literal notranslate"><span class="pre">mission_control_dir</span></code> from the
+run control, which is usually a shared folder such as Box so that the files can
+be opened from anywhere.</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># Mission control — Pei Liu</span>
+
+<span class="gu">## Projects</span>
+
+<span class="k">1.</span> <span class="gs">**Nanoparticle structure from the PDF**</span>  ^pl-nanoparticle-pdf
+
+   deliverable: submit the paper to Acta Cryst A
+
+   with: sbillinge, ascopatz
+
+   Recovering nanoparticle structure from the atomic pair distribution
+   function.
+
+<span class="k">2.</span> <span class="gs">**Automated Rietveld refinement**</span>  ^pl-automated-rietveld
+
+<span class="gu">## Goals — 2026fall</span>
+
+<span class="k">-</span><span class="w"> </span>1.1  Draft the methods section  ^a8s8ec
+<span class="k">-</span><span class="w"> </span>1.2  Get the fits converging on the test set  ^dab3ap  (carried since 2026summer)
+<span class="k">-</span><span class="w"> </span>2.1  <span class="gd">~~Benchmark against GSAS-II~~</span>  ^i57pvc  (finished 2026-09-11)
+
+<span class="gu">## By Wed 2026-09-16</span>
+
+<span class="k">- [ ]</span> 1.2.1  Re-run the fits with the new background model  ^66e5ty
+<span class="w">  </span><span class="k">- [x]</span> <span class="gd">~~Check the Qmax cutoff~~</span>  ^4mynvu
+<span class="w">  </span><span class="k">- [ ]</span> Re-integrate the images  ^bfvvj6
+<span class="k">- [x]</span> 1.1.1  <span class="gd">~~Send Simon the convergence plot~~</span>  ^uxah3a
+
+<span class="gu">## On-deck tasks</span>
+
+<span class="k">- [ ]</span> 1.2.2  Try the other background model  ^t5d3ck
+
+<span class="gu">## Wishlist goals</span>
+
+<span class="k">-</span><span class="w"> </span>2.2  Port the solver to the GPU  ^gpu111
+<span class="k">-</span><span class="w"> </span>A tutorial notebook  ^tut222
+<span class="w">  </span><span class="k">- [ ]</span> Pick a dataset  ^pk3n2d
+
+<span class="gu">## Archive</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gd">~~The 2019 result, reproduced~~</span>  (finished 2026-06-30)  ^pl-reproduce-2019
+
+<span class="gu">### Goals — 2026summer</span>
+
+<span class="k">-</span><span class="w"> </span>1.2  <span class="gd">~~Get the fits converging on the test set~~</span>  ^dab3ap  (→ rolled to 2026fall)
+</pre></div>
+</div>
+<p>Reading it top to bottom:</p>
+<p><strong>Projects</strong> are numbered, bold, one per line. The indented lines under a
+project are optional: <code class="docutils literal notranslate"><span class="pre">deliverable:</span></code> says what it produces, <code class="docutils literal notranslate"><span class="pre">with:</span></code> lists
+who is on it, and any other prose is what the project is about, for the
+project report.</p>
+<p><strong>Goals</strong> are a bulleted list under <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Goals</span> <span class="pre">—</span> <span class="pre">&lt;period&gt;</span></code>. The number in
+front says which project a goal is of: <code class="docutils literal notranslate"><span class="pre">2.1</span></code> is the first goal of project
+<code class="docutils literal notranslate"><span class="pre">2</span></code>. A period is a year and a name, <code class="docutils literal notranslate"><span class="pre">2026fall</span></code>; the names and dates are the
+group’s own, set by <code class="docutils literal notranslate"><span class="pre">mission_control_periods</span></code>. A goal that was set in an
+earlier period says so in the note at the end.</p>
+<p><strong>By sections</strong> hold the tasks, one section per date they are due by, latest
+first, with a box in front of each. A build always has a section for the
+default target: the first meeting day at least a week away, so a task given
+out at Wednesday’s meeting is due at the next one, and one given out on the
+Monday before it is due at the one after. The meeting day is a Monday unless
+the group sets <code class="docutils literal notranslate"><span class="pre">mission_control_meeting_day</span></code>. To give tasks a different
+date, change the date in the heading, <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">By</span> <span class="pre">2026-12-11</span></code>; the day of the
+week can be left out, and the next build writes it in. A day that does not
+agree with the date is refused rather than guessed at. The number says which
+goal a task is of: <code class="docutils literal notranslate"><span class="pre">1.2.1</span></code> is the first task of goal <code class="docutils literal notranslate"><span class="pre">1.2</span></code>. A task
+indented under another is a piece of it and carries no number.</p>
+<p><strong>On-deck tasks</strong> holds tasks that are not due by any date yet, and <strong>Wishlist
+goals</strong> holds goals that are not this period’s. Paste a line down as it is,
+number, id and all: the id keeps it the same record, and the number is kept as
+a reminder of where it came from but not read, since the numbers of a period
+move. Paste it back up and fix the number by hand. A line typed here need not
+have a number: it is of no goal or project until it is moved up and given one.
+A breakdown can be written under a wishlist goal, indented, with boxes. Move a
+line by cutting it: one whose id is in two places is refused.</p>
+<p><strong>Archive</strong> is written from the database and not read back. Finished projects
+are one struck line each, and under them the goals of each past period, struck
+through if they finished or rolled on.</p>
+</section>
+<section id="what-you-type-and-what-regolith-types">
+<h2>What you type, and what regolith types<a class="headerlink" href="#what-you-type-and-what-regolith-types" title="Link to this heading"></a></h2>
+<p>The rule that makes the round trip safe is that no field is written by both
+sides. The document owns the words, the boxes, the strikes, the dates and
+which section a thing is in. The database owns the ids, who leads a project,
+who is on it, and which grants pay for it.</p>
+<p>You type:</p>
+<ul class="simple">
+<li><p><strong>Words.</strong> Change the text of anything, add a line anywhere a list is, write
+a paragraph under a project.</p></li>
+<li><p><strong>A tick</strong> <code class="docutils literal notranslate"><span class="pre">[x]</span></code> or <strong>a strike</strong> <code class="docutils literal notranslate"><span class="pre">~~like</span> <span class="pre">this~~</span></code> to finish something.
+Either does it; the strike is believed when they disagree, since the box is
+the one that gets forgotten. A struck project is finished, and goes to the
+archive on the next build with everything under it.</p></li>
+<li><p><strong>A move.</strong> Cut a task from its section to On-deck tasks to hold it, or a goal
+from Goals to Wishlist goals, and back to take it up again. Move a task to
+a later date to roll it. Copying works for a task too: copy its line under
+a later date, or onto On-deck tasks (a date not chosen yet), and leave the
+old one; the sync says it rolled and the next build takes the old line out.
+A goal has to be cut. Reorder lines to say what matters most: a build keeps
+the order you chose.</p></li>
+<li><p><strong>A new line.</strong> A goal needs a number saying which project it is of, and a
+task at the top level needs one saying which goal. A sub task is just
+indented under its task. A project needs its number and its name in bold.
+Nothing else: the id is minted when the document is read.</p></li>
+<li><p><strong>A deletion.</strong> Take a line out and its record is marked <code class="docutils literal notranslate"><span class="pre">dropped</span></code>. Nothing
+is ever deleted from the database, so an accident costs nothing that the
+next build cannot put back.</p></li>
+<li><p><strong>A todo for somebody.</strong> Write a person’s id in braces after a sentence in a
+task, <code class="docutils literal notranslate"><span class="pre">Send</span> <span class="pre">Pei</span> <span class="pre">the</span> <span class="pre">fits</span> <span class="pre">{sbillinge}.</span></code>, and the next sync gives them that
+sentence as a todo: assigned by whoever’s document it is, due by the date
+the task is, importance 2 and 30 minutes long. It goes to the
+first database in the run control, or to <code class="docutils literal notranslate"><span class="pre">--database</span></code>. Each time a task
+names somebody is one todo, however often it is read, so rewording the task
+does not make another. A task in <code class="docutils literal notranslate"><span class="pre">unassigned.md</span></code> makes none, since there is
+nobody to assign it.</p></li>
+</ul>
+<p>Regolith types:</p>
+<ul class="simple">
+<li><p><strong>The ids</strong>, the <code class="docutils literal notranslate"><span class="pre">^a8s8ec</span></code> after each line. Leave them alone; they are what
+tells a line from every other line, and they are rewritten by every build. A
+line that has lost its id is matched by its text, so a paste that dropped one
+is usually recovered, but do not count on it.</p></li>
+<li><p><strong>The numbers</strong>, which are positional and rewritten by every build. Moving a
+project renumbers everything under it.</p></li>
+<li><p><strong>The notes</strong> at the end of a line, <code class="docutils literal notranslate"><span class="pre">(carried</span> <span class="pre">since</span> <span class="pre">…)</span></code>, <code class="docutils literal notranslate"><span class="pre">(finished</span> <span class="pre">…)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">(→</span> <span class="pre">rolled</span> <span class="pre">to</span> <span class="pre">…)</span></code>.</p></li>
+</ul>
+<p>A long line is broken to fit an editor when it is written, with the rest
+indented two further, and joined back up when it is read. You can write a
+paragraph the same way.</p>
+</section>
+<section id="the-round-trip">
+<h2>The round trip<a class="headerlink" href="#the-round-trip" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regolith<span class="w"> </span>build<span class="w"> </span>mission-control<span class="w">      </span><span class="c1"># write everybody's document</span>
+<span class="c1">#   ... the meeting: people type into their files ...</span>
+regolith<span class="w"> </span>helper<span class="w"> </span>u-mcsync<span class="w">            </span><span class="c1"># read the documents back</span>
+regolith<span class="w"> </span>build<span class="w"> </span>mission-control<span class="w">      </span><span class="c1"># write them out again, numbered and stamped</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">build</span> <span class="pre">mission-control</span></code> writes a document for each person in the group, and
+<code class="docutils literal notranslate"><span class="pre">unassigned.md</span></code>. It <strong>will not write over a document that says anything the
+database does not have yet</strong>: it leaves the file alone and names the lines,
+because writing would lose them. Run the sync, then build again. A line still
+named after a sync is one the database cannot hold as it is — a goal under no
+project, a task under no goal — so put it under one or take it out. The copy
+a build did write over is kept in <code class="docutils literal notranslate"><span class="pre">&lt;builddir&gt;/mission-control/mission-control-previous/</span></code>.
+Nor will it write over a document that has changed since the sync last read it,
+however small the change – a box ticked, a line deleted – since a sync that
+refused the document would otherwise be followed by a build that undid the
+edits. Run the sync, read what it says, then build.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--all</span></code> writes for everybody who ever led a project, and <code class="docutils literal notranslate"><span class="pre">--people</span></code> names
+whoever should be written whatever their standing. <code class="docutils literal notranslate"><span class="pre">mission_control_also_build</span></code>
+in the run control does the same for the people who keep coming round, such as
+a graduate still collaborating.</p>
+<p><code class="docutils literal notranslate"><span class="pre">helper</span> <span class="pre">u-mcsync</span></code> reads every document in the folder and writes what changed,
+then says so: <code class="docutils literal notranslate"><span class="pre">pei.md:</span> <span class="pre">wrote</span> <span class="pre">12,</span> <span class="pre">2</span> <span class="pre">of</span> <span class="pre">them</span> <span class="pre">new,</span> <span class="pre">dropped</span> <span class="pre">1</span></code>. It refuses, and
+says why, when a document</p>
+<ul class="simple">
+<li><p>cannot be read at all, naming the line it gave up on;</p></li>
+<li><p>has lost more than a third of what it held, which is more like damage than
+editing (<code class="docutils literal notranslate"><span class="pre">--force</span></code> applies it anyway);</p></li>
+<li><p>has stopped looking like a mission control document, its headings and
+bullets gone, which is what an editor does when it saves markdown as plain
+text. <code class="docutils literal notranslate"><span class="pre">--force</span></code> does not apply here; put the file back from its history.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> says what would be written without writing it.</p>
+</section>
+<section id="the-command-line">
+<h2>The command line<a class="headerlink" href="#the-command-line" title="Link to this heading"></a></h2>
+<p>Everything a document shows is typed into the document. The helpers are for
+what it does not show, and for the moment in a conversation when writing
+something down should cost nothing.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">a-mcproject</span> <span class="pre">&quot;&lt;name&gt;&quot;</span> <span class="pre">[--lead</span> <span class="pre">&lt;id&gt;]</span></code></dt><dd><p>Add a project. A name is all that is required; <code class="docutils literal notranslate"><span class="pre">--lead</span></code> says whose it is,
+and without it the project goes to <code class="docutils literal notranslate"><span class="pre">unassigned.md</span></code> until somebody moves
+it into their document. A goal and a task are seeded under it, saying
+<code class="docutils literal notranslate"><span class="pre">tbd</span></code>, so the document comes out with headings to type over.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">u-mcproject</span> <span class="pre">&lt;id&gt;</span> <span class="pre">--status</span> <span class="pre">active</span> <span class="pre">--grants</span> <span class="pre">dmref15</span> <span class="pre">--pi</span> <span class="pre">&lt;id&gt;</span></code></dt><dd><p>Set the fields a document never shows: the status, the grants, the
+principal investigator, the lead, the links and the notes.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">f-mcproject</span> <span class="pre">&lt;id&gt;</span></code></dt><dd><p>Finish a project and every open goal and task under it, as of today or
+<code class="docutils literal notranslate"><span class="pre">--end-date</span></code>. Finishing a goal or a task on its own is done in the
+document, by striking it through.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">l-mcprojects</span> <span class="pre">[--orphans]</span> <span class="pre">[--lead</span> <span class="pre">&lt;id&gt;]</span> <span class="pre">[--grant</span> <span class="pre">&lt;id&gt;]</span></code></dt><dd><p>List the projects. <code class="docutils literal notranslate"><span class="pre">--orphans</span></code> lists the work nobody is doing: projects
+with no lead, and projects led by somebody who has left the group.
+<code class="docutils literal notranslate"><span class="pre">--grp-by-lead</span></code> groups them, <code class="docutils literal notranslate"><span class="pre">-k</span></code> picks the fields to print.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">l-mcgoals</span> <span class="pre">[--period</span> <span class="pre">2026fall]</span> <span class="pre">[--carried]</span> <span class="pre">[--held]</span></code></dt><dd><p>List the goals, grouped under their projects, for this period by default.
+<code class="docutils literal notranslate"><span class="pre">--carried</span></code> shows only the ones that have rolled from an earlier period
+and since when.</p>
+</dd>
+</dl>
+</section>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Five run control settings, all optional, described under <a class="reference internal" href="rc.html"><span class="doc">Top-level Configuration Keys</span></a>:
+<code class="docutils literal notranslate"><span class="pre">mission_control_dir</span></code>, <code class="docutils literal notranslate"><span class="pre">mission_control_periods</span></code>, <code class="docutils literal notranslate"><span class="pre">mission_control_meeting_day</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mission_control_also_build</span></code> and <code class="docutils literal notranslate"><span class="pre">mission_control_keep_finished_days</span></code>.</p>
+</section>
+<section id="when-something-goes-wrong">
+<h2>When something goes wrong<a class="headerlink" href="#when-something-goes-wrong" title="Link to this heading"></a></h2>
+<p>Records are never deleted, only marked <code class="docutils literal notranslate"><span class="pre">dropped</span></code>, so recovery is a matter of
+setting a status back. A document that was damaged can be put back from the
+shared folder’s version history or from <code class="docutils literal notranslate"><span class="pre">&lt;builddir&gt;/mission-control/mission-control-previous/</span></code>,
+and then read again. And the database is always right: if in doubt, build.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorials/broker.html" class="btn btn-neutral float-left" title="Broker" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rc.html" class="btn btn-neutral float-right" title="Top-level Configuration Keys" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

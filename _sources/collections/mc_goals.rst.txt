@@ -1,0 +1,61 @@
+Mc_Goals
+========
+Something to accomplish in a period, belonging to a project.  The middle level of mission control.
+
+Schema
+------
+The following lists key names mapped to its type and meaning for each entry.
+
+:_id: string, Unique identifier for the goal., required
+:end_date: ['date', 'string'], The date the goal closed., optional
+:first_period: string, The period the goal was first set in.  Written once and never changed, so how long a goal has been carried is known without recording each roll., required
+:lead: string, The id of the person whose goal it is, for a goal that is not of any project yet. A goal of a project belongs to whoever leads the project, and does not carry this., optional
+:notes: list, Free text about the goal, including how it is going., optional
+
+	:type: string, optional
+:parent: string, The id of the goal this one is a piece of, for a breakdown written under a goal held on deck or on the wishlist. A goal of its own does not carry this., optional
+:period: string, The period the goal is currently in, as the year and the name of one of the group's periods, e.g. 2026fall.  The names and their dates come from mission_control_periods in the runcontrol, so semesters, quarters or anything else will do., required
+:project: string, The id of the project this goal belongs to., required
+:status: string, The status of the goal., required
+
+	Allowed values: 
+		* proposed
+		* active
+		* on-deck
+		* wishlist
+		* finished
+		* dropped
+:text: string, The goal, in one line., required
+
+
+YAML Example
+------------
+
+.. code-block:: yaml
+
+	g-converging-fits:
+	  first_period: 2026summer
+	  notes:
+	    - Carried from the previous quarter.
+	  period: 2026fall
+	  project: sb-nanoparticle-pdf
+	  status: active
+	  text: Get the fits converging on the test set.
+
+
+JSON/Mongo Example
+------------------
+
+.. code-block:: json
+
+	{
+	    "_id": "g-converging-fits",
+	    "first_period": "2026summer",
+	    "notes": [
+	        "Carried from the previous quarter."
+	    ],
+	    "period": "2026fall",
+	    "project": "sb-nanoparticle-pdf",
+	    "status": "active",
+	    "text": "Get the fits converging on the test set."
+	}

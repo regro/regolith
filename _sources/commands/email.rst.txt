@@ -18,7 +18,7 @@ email
 	  --body BODY           email body, as restructured text
 	  --attach ATTACHMENTS [ATTACHMENTS ...]
 	                        attachments to send along as well.
-	  -c COURSE_IDS [COURSE_IDS ...], --course-id COURSE_IDS [COURSE_IDS ...]
+	  -c, --course-id COURSE_IDS [COURSE_IDS ...]
 	                        course identifier that should be emailed.
 	  --db DB               database name
 

@@ -7,21 +7,24 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Broker &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/tutorials/broker.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Top-level Configuration Keys" href="../rc.html" />
+    <link rel="next" title="Mission Control" href="../mission-control.html" />
     <link rel="prev" title="Tutorials" href="index.html" /> 
 </head>
 
@@ -60,6 +63,9 @@
 </li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -68,7 +74,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../commands/index.html">Regolith Commands</a></li>
@@ -94,6 +105,7 @@
           <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
       <li class="breadcrumb-item active">Broker</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/tutorials/broker.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -121,7 +133,7 @@ block of code should be run in the user’s python terminal, in the cloned stora
 directory, with the regolith_env conda environment activated. If you intend to
 add a file to the heap, do not put the file in the cloned directory before loading the
 database as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">regolith.broker</span> <span class="kn">import</span> <span class="n">Broker</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">regolith.broker</span><span class="w"> </span><span class="kn">import</span> <span class="n">Broker</span>
 <span class="n">db</span> <span class="o">=</span> <span class="n">Broker</span><span class="o">.</span><span class="n">from_rc</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -135,12 +147,12 @@ the addition of the file edits their metadata. See below for an example of how t
 both create and store a file in the regro document of the projects collection.</p>
 <p>Note: Now is the time to take files to be added and paste them into the cloned storage
 directory. Do not paste them into the _build folder, but rather the base directory.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">&#39;hello_world.png&#39;</span><span class="p">)</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">db</span><span class="p">[</span><span class="s1">&#39;projects&#39;</span><span class="p">][</span><span class="s1">&#39;regro&#39;</span><span class="p">]</span>
-<span class="n">db</span><span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s1">&#39;hw_file&#39;</span><span class="p">,</span> <span class="s1">&#39;hello_world.png&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">'hello_world.png'</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">db</span><span class="p">[</span><span class="s1">'projects'</span><span class="p">][</span><span class="s1">'regro'</span><span class="p">]</span>
+<span class="n">db</span><span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s1">'hw_file'</span><span class="p">,</span> <span class="s1">'hello_world.png'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This will:</p>
@@ -158,11 +170,11 @@ directory. Do not paste them into the _build folder, but rather the base directo
 <h3>Retrieving files from the store<a class="headerlink" href="#retrieving-files-from-the-store" title="Link to this heading"></a></h3>
 <p>To retrieve files from the store you can use the <code class="docutils literal notranslate"><span class="pre">get_file_path</span></code> interface.
 Importantly, this will only retrieve the path to the file.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">regolith.broker</span> <span class="kn">import</span> <span class="n">Broker</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">regolith.broker</span><span class="w"> </span><span class="kn">import</span> <span class="n">Broker</span>
 
 <span class="n">db</span> <span class="o">=</span> <span class="n">Broker</span><span class="o">.</span><span class="n">from_rc</span><span class="p">()</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">db</span><span class="p">[</span><span class="s1">&#39;projects&#39;</span><span class="p">][</span><span class="s1">&#39;regro&#39;</span><span class="p">]</span>
-<span class="n">path</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get_file_path</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s1">&#39;hw_file&#39;</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">db</span><span class="p">[</span><span class="s1">'projects'</span><span class="p">][</span><span class="s1">'regro'</span><span class="p">]</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get_file_path</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s1">'hw_file'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This can be used inside tex documents via the <code class="docutils literal notranslate"><span class="pre">FigureBuilder</span></code> class/CLI. In order to do so,
@@ -176,7 +188,7 @@ the user must have latex installed on their local machine.</p>
 <span class="k">\affiliation</span><span class="nb">{</span>Department of Applied Physics
 and Applied Mathematics, Columbia University, New York, NY 10027<span class="nb">}</span>
 
-<span class="k">\includegraphics</span><span class="nb">{</span> <span class="nb">{{</span>-get<span class="nb">_</span>file<span class="nb">_</span>path(db[&#39;projects&#39;][&#39;regro&#39;], &#39;hw<span class="nb">_</span>file&#39;).replace(&#39;<span class="k">\\</span>&#39;, &#39;/&#39;)-<span class="nb">}}</span> <span class="nb">}</span>
+<span class="k">\includegraphics</span><span class="nb">{</span> <span class="nb">{{</span>-get<span class="nb">_</span>file<span class="nb">_</span>path(db['projects']['regro'], 'hw<span class="nb">_</span>file').replace('<span class="k">\\</span>', '/')-<span class="nb">}}</span> <span class="nb">}</span>
 <span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
 </pre></div>
 </div>
@@ -185,7 +197,7 @@ and Applied Mathematics, Columbia University, New York, NY 10027<span class="nb"
 the path to the file in the store.
 This way the figure can be accessed across machines in a uniform way.</p>
 <p>Note that this isn’t limited to figures, any file can be stored in the store,
-so if there were boilerplate or short chunks which could be re-used then
+so if there were boilerplate or short chunks which could be reused then
 they could be stored centrally and retrieved as needed.</p>
 <p>Also note that we could have also used the builder to replace other pieces of
 the document, eg <code class="docutils literal notranslate"><span class="pre">\author{</span> <span class="pre">{{-db['people']['cwright']['name']-}}</span> <span class="pre">}</span></code> would
@@ -199,13 +211,13 @@ have been replaced with the full name of the author.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="Tutorials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../rc.html" class="btn btn-neutral float-right" title="Top-level Configuration Keys" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../mission-control.html" class="btn btn-neutral float-right" title="Mission Control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

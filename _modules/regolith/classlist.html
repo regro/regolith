@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.classlist &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/classlist.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../commands/index.html">Regolith Commands</a></li>
@@ -88,24 +99,24 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.classlist</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Classlist implementation&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Classlist implementation."""</span>
 
-<span class="kn">import</span> <span class="nn">csv</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">re</span>
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">from</span> <span class="nn">html.parser</span> <span class="kn">import</span> <span class="n">HTMLParser</span>
-<span class="kn">from</span> <span class="nn">pprint</span> <span class="kn">import</span> <span class="n">pformat</span><span class="p">,</span> <span class="n">pprint</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">html.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTMLParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">pformat</span><span class="p">,</span> <span class="n">pprint</span>
 
-<span class="kn">from</span> <span class="nn">nameparser</span> <span class="kn">import</span> <span class="n">HumanName</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nameparser</span><span class="w"> </span><span class="kn">import</span> <span class="n">HumanName</span>
 
 
 <div class="viewcode-block" id="load_json">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.load_json">[docs]</a>
-<span class="k">def</span> <span class="nf">load_json</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns students as a list of dicts from JSON file.&quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_json</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Returns students as a list of dicts from JSON file."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">students</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">students</span></div>
 
@@ -113,58 +124,59 @@
 
 <div class="viewcode-block" id="load_csv">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.load_csv">[docs]</a>
-<span class="k">def</span> <span class="nf">load_csv</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;columbia&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns students as a list of dicts from a csv from Columbia Courseworks&quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_csv</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"columbia"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Returns students as a list of dicts from a csv from Columbia</span>
+<span class="sd">    Courseworks."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
         <span class="n">students</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
             <span class="n">students</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">&quot;columbia&quot;</span><span class="p">:</span>
-        <span class="n">email_suffix</span> <span class="o">=</span> <span class="s2">&quot;@columbia.edu&quot;</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">"columbia"</span><span class="p">:</span>
+        <span class="n">email_suffix</span> <span class="o">=</span> <span class="s2">"@columbia.edu"</span>
         <span class="p">[</span>
             <span class="n">stud</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;first_name&quot;</span><span class="p">:</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">stud</span><span class="p">[</span><span class="s2">&quot;Student&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">first</span><span class="p">,</span>
-                    <span class="s2">&quot;last_name&quot;</span><span class="p">:</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">stud</span><span class="p">[</span><span class="s2">&quot;Student&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">last</span><span class="p">,</span>
-                    <span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stud</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;SIS User ID&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}{</span><span class="n">email_suffix</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;university_id&quot;</span><span class="p">:</span> <span class="n">stud</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;SIS User ID&quot;</span><span class="p">),</span>
+                    <span class="s2">"first_name"</span><span class="p">:</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">stud</span><span class="p">[</span><span class="s2">"Student"</span><span class="p">])</span><span class="o">.</span><span class="n">first</span><span class="p">,</span>
+                    <span class="s2">"last_name"</span><span class="p">:</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">stud</span><span class="p">[</span><span class="s2">"Student"</span><span class="p">])</span><span class="o">.</span><span class="n">last</span><span class="p">,</span>
+                    <span class="s2">"email"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stud</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'SIS User ID'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}{</span><span class="n">email_suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="s2">"university_id"</span><span class="p">:</span> <span class="n">stud</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SIS User ID"</span><span class="p">),</span>
                 <span class="p">}</span>
             <span class="p">)</span>
             <span class="k">for</span> <span class="n">stud</span> <span class="ow">in</span> <span class="n">students</span>
         <span class="p">]</span>
 
     <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">students</span><span class="p">:</span>
-        <span class="n">student</span><span class="p">[</span><span class="s2">&quot;first_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;first_name&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">student</span><span class="p">[</span><span class="s2">&quot;last_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;last_name&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">student</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;first_name&quot;</span><span class="p">),</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;last_name&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">student</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">student</span><span class="p">[</span><span class="s2">&quot;university_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="p">[</span><span class="s2">&quot;university_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">student</span><span class="p">[</span><span class="s2">"first_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"first_name"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">student</span><span class="p">[</span><span class="s2">"last_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"last_name"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">student</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"first_name"</span><span class="p">),</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"last_name"</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">student</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">student</span><span class="p">[</span><span class="s2">"university_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">student</span><span class="p">[</span><span class="s2">"university_id"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">students</span></div>
 
 
 
-<span class="n">RE_ID</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^[A-Z]\d+$&quot;</span><span class="p">)</span>
-<span class="n">RE_NAME</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;^[A-Za-z-]+$&quot;</span><span class="p">)</span>
+<span class="n">RE_ID</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[A-Z]\d+$"</span><span class="p">)</span>
+<span class="n">RE_NAME</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">"^[A-Za-z-]+$"</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_check_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">full</span><span class="p">):</span>
-    <span class="n">parts</span> <span class="o">=</span> <span class="p">(</span><span class="n">name</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">full</span><span class="p">):</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">(</span><span class="n">name</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">RE_NAME</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;skipping because of </span><span class="si">{}</span><span class="s2"> name: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">full</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"skipping because of </span><span class="si">{}</span><span class="s2"> name: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">full</span><span class="p">))</span>
             <span class="k">return</span> <span class="kc">False</span>
     <span class="k">return</span> <span class="kc">True</span>
 
 
 <div class="viewcode-block" id="UscHtmlParser">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.UscHtmlParser">[docs]</a>
-<span class="k">class</span> <span class="nc">UscHtmlParser</span><span class="p">(</span><span class="n">HTMLParser</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class for parsing data from USC-formatted HTML.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">UscHtmlParser</span><span class="p">(</span><span class="n">HTMLParser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Class for parsing data from USC-formatted HTML."""</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">student</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">students</span> <span class="o">=</span> <span class="p">[]</span>
@@ -172,74 +184,73 @@
 
 <div class="viewcode-block" id="UscHtmlParser.should_handle">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.UscHtmlParser.should_handle">[docs]</a>
-    <span class="k">def</span> <span class="nf">should_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">should_handle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">intable</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">inrow</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">incol</span></div>
 
 
 <div class="viewcode-block" id="UscHtmlParser.handle_starttag">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.UscHtmlParser.handle_starttag">[docs]</a>
-    <span class="k">def</span> <span class="nf">handle_starttag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">attrs</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;table&quot;</span><span class="p">:</span>  <span class="c1"># we don&#39;t support nesting tables</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_starttag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">attrs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"table"</span><span class="p">:</span>  <span class="c1"># we don't support nesting tables</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">intable</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_handle</span><span class="p">():</span>
             <span class="k">return</span>
-        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;tr&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"tr"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inrow</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">student</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;td&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"td"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">incol</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;a&quot;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">incol</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"a"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">incol</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">attrs</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">&quot;href&quot;</span> <span class="ow">and</span> <span class="n">val</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;mailto:&quot;</span><span class="p">):</span>
-                    <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">email</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">email</span>
+                <span class="k">if</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">"href"</span> <span class="ow">and</span> <span class="n">val</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"mailto:"</span><span class="p">):</span>
+                    <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">email</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span> <span class="o">=</span> <span class="n">email</span>
                     <span class="k">break</span></div>
 
 
 <div class="viewcode-block" id="UscHtmlParser.handle_endtag">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.UscHtmlParser.handle_endtag">[docs]</a>
-    <span class="k">def</span> <span class="nf">handle_endtag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_endtag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_handle</span><span class="p">():</span>
             <span class="k">return</span>
-        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;table&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"table"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">intable</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;tr&quot;</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">&quot;_id&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"tr"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">"_id"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">students</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">student</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inrow</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;td&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"td"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">incol</span> <span class="o">=</span> <span class="kc">False</span></div>
 
 
 <div class="viewcode-block" id="UscHtmlParser.handle_data">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.UscHtmlParser.handle_data">[docs]</a>
-    <span class="k">def</span> <span class="nf">handle_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">incol</span><span class="p">:</span>
             <span class="k">return</span>
-        <span class="k">if</span> <span class="s2">&quot;,&quot;</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">","</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
             <span class="c1"># found name</span>
-            <span class="n">last</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
+            <span class="n">last</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
             <span class="n">first</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
             <span class="n">last</span> <span class="o">=</span> <span class="n">last</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">_check_name</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_check_name</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="s2">"first"</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
                 <span class="k">return</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">_check_name</span><span class="p">(</span><span class="n">last</span><span class="p">,</span> <span class="s2">&quot;last&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_check_name</span><span class="p">(</span><span class="n">last</span><span class="p">,</span> <span class="s2">"last"</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
                 <span class="k">return</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">first</span> <span class="o">+</span> <span class="s2">&quot; &quot;</span> <span class="o">+</span> <span class="n">last</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">first</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">last</span>
         <span class="k">elif</span> <span class="n">RE_ID</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;university_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">student</span><span class="p">[</span><span class="s2">"university_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="load_usc">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.load_usc">[docs]</a>
-<span class="k">def</span> <span class="nf">load_usc</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns students as a list of dicts from an HTML file obtainted from the University of</span>
-<span class="sd">    South Carolina.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_usc</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Returns students as a list of dicts from an HTML file obtainted</span>
+<span class="sd">    from the University of South Carolina."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">html</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">UscHtmlParser</span><span class="p">()</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">feed</span><span class="p">(</span><span class="n">html</span><span class="p">)</span>
@@ -247,44 +258,44 @@
 
 
 
-<span class="n">LOADERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;usc&quot;</span><span class="p">:</span> <span class="n">load_usc</span><span class="p">,</span> <span class="s2">&quot;json&quot;</span><span class="p">:</span> <span class="n">load_json</span><span class="p">,</span> <span class="s2">&quot;csv&quot;</span><span class="p">:</span> <span class="n">load_csv</span><span class="p">}</span>
+<span class="n">LOADERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"usc"</span><span class="p">:</span> <span class="n">load_usc</span><span class="p">,</span> <span class="s2">"json"</span><span class="p">:</span> <span class="n">load_json</span><span class="p">,</span> <span class="s2">"csv"</span><span class="p">:</span> <span class="n">load_csv</span><span class="p">}</span>
 
 
 <div class="viewcode-block" id="add_students_to_db">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.add_students_to_db">[docs]</a>
-<span class="k">def</span> <span class="nf">add_students_to_db</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add new students to the student directory.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_students_to_db</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Add new students to the student directory."""</span>
     <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">students</span><span class="p">:</span>
-        <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">db</span><span class="p">,</span> <span class="s2">&quot;students&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">student</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]},</span> <span class="n">student</span><span class="p">,</span> <span class="n">upsert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+        <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">db</span><span class="p">,</span> <span class="s2">"students"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">student</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]},</span> <span class="n">student</span><span class="p">,</span> <span class="n">upsert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="add_students_to_course">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.add_students_to_course">[docs]</a>
-<span class="k">def</span> <span class="nf">add_students_to_course</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add students to the course listed&quot;&quot;&quot;</span>
-    <span class="n">course</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">find_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">db</span><span class="p">,</span> <span class="s2">&quot;courses&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">course_id</span><span class="p">})</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_students_to_course</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Add students to the course listed."""</span>
+    <span class="n">course</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">find_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">db</span><span class="p">,</span> <span class="s2">"courses"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">course_id</span><span class="p">})</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">course</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;no course </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">course_id</span><span class="si">}</span><span class="s2"> found in database&quot;</span><span class="p">)</span>
-    <span class="n">registry</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">students</span><span class="p">}</span>
-    <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">&quot;add&quot;</span><span class="p">:</span>
-        <span class="n">registry</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">course</span><span class="p">[</span><span class="s2">&quot;students&quot;</span><span class="p">])</span>
-    <span class="k">elif</span> <span class="n">rc</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">&quot;replace&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no course </span><span class="si">{</span><span class="n">rc</span><span class="o">.</span><span class="n">course_id</span><span class="si">}</span><span class="s2"> found in database"</span><span class="p">)</span>
+    <span class="n">registry</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">students</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">"add"</span><span class="p">:</span>
+        <span class="n">registry</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">course</span><span class="p">[</span><span class="s2">"students"</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">rc</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">"replace"</span><span class="p">:</span>
         <span class="k">pass</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;operation </span><span class="si">{0!r}</span><span class="s2"> nor recognized&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">op</span><span class="p">))</span>
-    <span class="n">course</span><span class="p">[</span><span class="s2">&quot;students&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">registry</span><span class="p">)</span>
-    <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">db</span><span class="p">,</span> <span class="s2">&quot;courses&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;_id&quot;</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">course_id</span><span class="p">},</span> <span class="n">course</span><span class="p">,</span> <span class="n">upsert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"operation </span><span class="si">{0!r}</span><span class="s2"> nor recognized"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">op</span><span class="p">))</span>
+    <span class="n">course</span><span class="p">[</span><span class="s2">"students"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">registry</span><span class="p">)</span>
+    <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">update_one</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">db</span><span class="p">,</span> <span class="s2">"courses"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">rc</span><span class="o">.</span><span class="n">course_id</span><span class="p">},</span> <span class="n">course</span><span class="p">,</span> <span class="n">upsert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="register">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.classlist.register">[docs]</a>
-<span class="k">def</span> <span class="nf">register</span><span class="p">(</span><span class="n">rc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Entry point for registering classes.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">rc</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Entry point for registering classes."""</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">filename</span><span class="p">):</span>
         <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span>
-            <span class="s2">&quot;classlist file </span><span class="si">{}</span><span class="s2"> can&#39;t be found</span><span class="se">\n</span><span class="s2">Please check the filename &quot;</span> <span class="s2">&quot;and try again&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
+            <span class="s2">"classlist file </span><span class="si">{}</span><span class="s2"> can't be found</span><span class="se">\n</span><span class="s2">Please check the filename "</span> <span class="s2">"and try again"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">format</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">rc</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">filename</span><span class="p">)[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:]</span>
@@ -299,9 +310,9 @@
             <span class="n">rc</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dbs</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="s2">&quot;More than one database present in run control, &quot;</span>
-                <span class="s1">&#39;please select one with the &quot;--db&quot; option. &#39;</span>
-                <span class="s2">&quot;Available dbs are: &quot;</span> <span class="o">+</span> <span class="n">pformat</span><span class="p">(</span><span class="n">dbs</span><span class="p">)</span>
+                <span class="s2">"More than one database present in run control, "</span>
+                <span class="s1">'please select one with the "--db" option. '</span>
+                <span class="s2">"Available dbs are: "</span> <span class="o">+</span> <span class="n">pformat</span><span class="p">(</span><span class="n">dbs</span><span class="p">)</span>
             <span class="p">)</span>
     <span class="n">add_students_to_db</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">rc</span><span class="p">)</span>
     <span class="n">add_students_to_course</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">rc</span><span class="p">)</span></div>
@@ -315,7 +326,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

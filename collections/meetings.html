@@ -7,22 +7,25 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meetings &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/collections/meetings.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="News" href="news.html" />
-    <link rel="prev" title="Jobs" href="jobs.html" /> 
+    <link rel="prev" title="Mc_Tasks" href="mc_tasks.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -69,6 +75,9 @@
 <li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="institutions.html">Institutions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="jobs.html">Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_goals.html">Mc_Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_projects.html">Mc_Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_tasks.html">Mc_Tasks</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Meetings</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#schema">Schema</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#yaml-example">YAML Example</a></li>
@@ -84,14 +93,21 @@
 <li class="toctree-l2"><a class="reference internal" href="proposals.html">Proposals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reading_lists.html">Reading_Lists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="refereeReports.html">Refereereports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slides.html">Slides</a></li>
 <li class="toctree-l2"><a class="reference internal" href="software.html">Software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="students.html">Students</a></li>
+<li class="toctree-l2"><a class="reference internal" href="talks.html">Talks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="todos.html">Todos</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../commands/index.html">Regolith Commands</a></li>
@@ -117,6 +133,7 @@
           <li class="breadcrumb-item"><a href="index.html">Collections</a></li>
       <li class="breadcrumb-item active">Meetings</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/collections/meetings.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -215,31 +232,31 @@
 <span class="w">  </span><span class="nt">actions</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Everyone) Update overdue milestones</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Professor Billinge) Explore, and plan a machine learning project for DSI</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for this DSI project</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">competition for this DSI project</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Emil) Set up the slack channel for the DSI project</span>
 <span class="w">  </span><span class="nt">agenda</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Review actions</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fargo is not free on any streaming platforms</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Review Airtable for deliverables and celebrate</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Mention diversity action initiative</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Songsheng&#39;s journal club presentation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Songsheng's journal club presentation</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Vivian and Zicheng) Finish rest of crystallography presentation next week</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Emil&#39;s 7th inning Yoga Stretch</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Emil's 7th inning Yoga Stretch</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Crystallography talk</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Presentation</span>
 <span class="w">  </span><span class="nt">buddies</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Jaylyn</span><span class="nv"> </span><span class="s">C.</span><span class="nv"> </span><span class="s">Umana,</span><span class="nv">    </span><span class="s">Simon</span><span class="nv"> </span><span class="s">J.</span><span class="nv"> </span><span class="s">L.</span><span class="nv"> </span><span class="s">Billinge&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Long</span><span class="nv"> </span><span class="s">Yang,</span><span class="nv">    </span><span class="s">Emil</span><span class="nv"> </span><span class="s">Kjaer&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Sani</span><span class="nv"> </span><span class="s">Harouna-Mayer,</span><span class="nv">   </span><span class="s">Akshay</span><span class="nv"> </span><span class="s">Choudhry&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Vivian</span><span class="nv"> </span><span class="s">Lin,</span><span class="nv">    </span><span class="s">Songsheng</span><span class="nv"> </span><span class="s">Tao&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Ran</span><span class="nv"> </span><span class="s">Gu,</span><span class="nv">    </span><span class="s">Adiba</span><span class="nv"> </span><span class="s">Ejaz&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Zach</span><span class="nv"> </span><span class="s">Thatcher,</span><span class="nv">    </span><span class="s">Yevgeny</span><span class="nv"> </span><span class="s">Rakita&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;</span><span class="nv">   </span><span class="s">Zicheng</span><span class="nv"> </span><span class="s">&#39;Taylor&#39;</span><span class="nv"> </span><span class="s">Liu,</span><span class="nv">    </span><span class="s">Eric</span><span class="nv"> </span><span class="s">Shen</span><span class="nv"> </span><span class="s">&quot;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Hung</span><span class="nv"> </span><span class="s">Vuong,</span><span class="nv">    </span><span class="s">Daniela</span><span class="nv"> </span><span class="s">Hikari</span><span class="nv"> </span><span class="s">Yano&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Ahmed</span><span class="nv"> </span><span class="s">Shaaban,</span><span class="nv">    </span><span class="s">Jiawei</span><span class="nv"> </span><span class="s">Zang&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Berrak</span><span class="nv"> </span><span class="s">Ozer,</span><span class="nv">    </span><span class="s">Michael</span><span class="nv"> </span><span class="s">Winitch&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Shomik</span><span class="nv"> </span><span class="s">Ghose&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Jaylyn</span><span class="nv"> </span><span class="s">C.</span><span class="nv"> </span><span class="s">Umana,</span><span class="nv">    </span><span class="s">Simon</span><span class="nv"> </span><span class="s">J.</span><span class="nv"> </span><span class="s">L.</span><span class="nv"> </span><span class="s">Billinge'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Long</span><span class="nv"> </span><span class="s">Yang,</span><span class="nv">    </span><span class="s">Emil</span><span class="nv"> </span><span class="s">Kjaer'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Sani</span><span class="nv"> </span><span class="s">Harouna-Mayer,</span><span class="nv">   </span><span class="s">Akshay</span><span class="nv"> </span><span class="s">Choudhry'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Vivian</span><span class="nv"> </span><span class="s">Lin,</span><span class="nv">    </span><span class="s">Songsheng</span><span class="nv"> </span><span class="s">Tao'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Ran</span><span class="nv"> </span><span class="s">Gu,</span><span class="nv">    </span><span class="s">Adiba</span><span class="nv"> </span><span class="s">Ejaz'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Zach</span><span class="nv"> </span><span class="s">Thatcher,</span><span class="nv">    </span><span class="s">Yevgeny</span><span class="nv"> </span><span class="s">Rakita'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"</span><span class="nv">   </span><span class="s">Zicheng</span><span class="nv"> </span><span class="s">'Taylor'</span><span class="nv"> </span><span class="s">Liu,</span><span class="nv">    </span><span class="s">Eric</span><span class="nv"> </span><span class="s">Shen</span><span class="nv"> </span><span class="s">"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Hung</span><span class="nv"> </span><span class="s">Vuong,</span><span class="nv">    </span><span class="s">Daniela</span><span class="nv"> </span><span class="s">Hikari</span><span class="nv"> </span><span class="s">Yano'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Ahmed</span><span class="nv"> </span><span class="s">Shaaban,</span><span class="nv">    </span><span class="s">Jiawei</span><span class="nv"> </span><span class="s">Zang'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Berrak</span><span class="nv"> </span><span class="s">Ozer,</span><span class="nv">    </span><span class="s">Michael</span><span class="nv"> </span><span class="s">Winitch'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Shomik</span><span class="nv"> </span><span class="s">Ghose'</span>
 <span class="w">  </span><span class="nt">day</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">journal_club</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">doi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.1107/S2053273319005606</span>
@@ -256,12 +273,12 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Talked about fargo, and the merits (or lack thereof) of the Dakotas</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Celebrated finished prums</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Songhsheng holds journal club presentation on Machine Learning techniques</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and other ML topics</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed Linear Classification, Gradient Descent, Perceptrons,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Convolution and other ML topics</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed how we can derive scientific meaning from ML algorithms</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed real space versus reciprocal space</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Finished journal club, had to postpone Akshay&#39;s presentation, and the Yoga session</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to next week</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Finished journal club, had to postpone Akshay's presentation, and the Yoga</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">session to next week</span>
 <span class="w">  </span><span class="nt">month</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">place</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Mudd 1106</span>
 <span class="w">  </span><span class="nt">presentation</span><span class="p">:</span>
@@ -269,39 +286,39 @@
 <span class="w">    </span><span class="nt">presenter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sbillinge</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PDF Distance Extraction</span>
 <span class="w">  </span><span class="nt">scribe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sbillinge</span>
-<span class="w">  </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;0&#39;</span>
-<span class="w">  </span><span class="nt">updated</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-07-31</span><span class="nv"> </span><span class="s">23:27:50.764475&#39;</span>
+<span class="w">  </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="s">'0'</span>
+<span class="w">  </span><span class="nt">updated</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-07-31</span><span class="nv"> </span><span class="s">23:27:50.764475'</span>
 <span class="w">  </span><span class="nt">uuid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3fbee8d9-e283-48e7-948f-eecfc2a123b7</span>
 <span class="w">  </span><span class="nt">year</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">grp2020-07-31</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">actions</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Everyone) Update overdue milestones</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Professor Billinge) Explore, and plan a machine learning project for DSI</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for this DSI project</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">competition for this DSI project</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Emil) Set up the slack channel for the DSI project</span>
 <span class="w">  </span><span class="nt">agenda</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Review actions</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fargo is not free on any streaming platforms</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Review Airtable for deliverables and celebrate</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Mention diversity action initiative</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Songsheng&#39;s journal club presentation</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Songsheng's journal club presentation</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(Vivian and Zicheng) Finish rest of crystallography presentation next week</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Emil&#39;s 7th inning Yoga Stretch</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Emil's 7th inning Yoga Stretch</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Crystallography talk</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Presentation</span>
 <span class="w">  </span><span class="nt">buddies</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Jaylyn</span><span class="nv"> </span><span class="s">C.</span><span class="nv"> </span><span class="s">Umana,</span><span class="nv">    </span><span class="s">Simon</span><span class="nv"> </span><span class="s">J.</span><span class="nv"> </span><span class="s">L.</span><span class="nv"> </span><span class="s">Billinge&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Long</span><span class="nv"> </span><span class="s">Yang,</span><span class="nv">    </span><span class="s">Emil</span><span class="nv"> </span><span class="s">Kjaer&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Sani</span><span class="nv"> </span><span class="s">Harouna-Mayer,</span><span class="nv">   </span><span class="s">Akshay</span><span class="nv"> </span><span class="s">Choudhry&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Vivian</span><span class="nv"> </span><span class="s">Lin,</span><span class="nv">    </span><span class="s">Songsheng</span><span class="nv"> </span><span class="s">Tao&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Ran</span><span class="nv"> </span><span class="s">Gu,</span><span class="nv">    </span><span class="s">Adiba</span><span class="nv"> </span><span class="s">Ejaz&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Zach</span><span class="nv"> </span><span class="s">Thatcher,</span><span class="nv">    </span><span class="s">Yevgeny</span><span class="nv"> </span><span class="s">Rakita&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;</span><span class="nv">   </span><span class="s">Zicheng</span><span class="nv"> </span><span class="s">&#39;Taylor&#39;</span><span class="nv"> </span><span class="s">Liu,</span><span class="nv">    </span><span class="s">Eric</span><span class="nv"> </span><span class="s">Shen</span><span class="nv"> </span><span class="s">&quot;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Hung</span><span class="nv"> </span><span class="s">Vuong,</span><span class="nv">    </span><span class="s">Daniela</span><span class="nv"> </span><span class="s">Hikari</span><span class="nv"> </span><span class="s">Yano&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Ahmed</span><span class="nv"> </span><span class="s">Shaaban,</span><span class="nv">    </span><span class="s">Jiawei</span><span class="nv"> </span><span class="s">Zang&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Berrak</span><span class="nv"> </span><span class="s">Ozer,</span><span class="nv">    </span><span class="s">Michael</span><span class="nv"> </span><span class="s">Winitch&#39;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;</span><span class="nv">   </span><span class="s">Shomik</span><span class="nv"> </span><span class="s">Ghose&#39;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Jaylyn</span><span class="nv"> </span><span class="s">C.</span><span class="nv"> </span><span class="s">Umana,</span><span class="nv">    </span><span class="s">Simon</span><span class="nv"> </span><span class="s">J.</span><span class="nv"> </span><span class="s">L.</span><span class="nv"> </span><span class="s">Billinge'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Long</span><span class="nv"> </span><span class="s">Yang,</span><span class="nv">    </span><span class="s">Emil</span><span class="nv"> </span><span class="s">Kjaer'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Sani</span><span class="nv"> </span><span class="s">Harouna-Mayer,</span><span class="nv">   </span><span class="s">Akshay</span><span class="nv"> </span><span class="s">Choudhry'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Vivian</span><span class="nv"> </span><span class="s">Lin,</span><span class="nv">    </span><span class="s">Songsheng</span><span class="nv"> </span><span class="s">Tao'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Ran</span><span class="nv"> </span><span class="s">Gu,</span><span class="nv">    </span><span class="s">Adiba</span><span class="nv"> </span><span class="s">Ejaz'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Zach</span><span class="nv"> </span><span class="s">Thatcher,</span><span class="nv">    </span><span class="s">Yevgeny</span><span class="nv"> </span><span class="s">Rakita'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"</span><span class="nv">   </span><span class="s">Zicheng</span><span class="nv"> </span><span class="s">'Taylor'</span><span class="nv"> </span><span class="s">Liu,</span><span class="nv">    </span><span class="s">Eric</span><span class="nv"> </span><span class="s">Shen</span><span class="nv"> </span><span class="s">"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Hung</span><span class="nv"> </span><span class="s">Vuong,</span><span class="nv">    </span><span class="s">Daniela</span><span class="nv"> </span><span class="s">Hikari</span><span class="nv"> </span><span class="s">Yano'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Ahmed</span><span class="nv"> </span><span class="s">Shaaban,</span><span class="nv">    </span><span class="s">Jiawei</span><span class="nv"> </span><span class="s">Zang'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Berrak</span><span class="nv"> </span><span class="s">Ozer,</span><span class="nv">    </span><span class="s">Michael</span><span class="nv"> </span><span class="s">Winitch'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'</span><span class="nv">   </span><span class="s">Shomik</span><span class="nv"> </span><span class="s">Ghose'</span>
 <span class="w">  </span><span class="nt">day</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">journal_club</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">doi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.1107/S2053273319005606</span>
@@ -317,12 +334,12 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Talked about fargo, and the merits (or lack thereof) of the Dakotas</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Celebrated finished prums</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Songhsheng holds journal club presentation on Machine Learning techniques</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and other ML topics</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed Linear Classification, Gradient Descent, Perceptrons,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Convolution and other ML topics</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed how we can derive scientific meaning from ML algorithms</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Discussed real space versus reciprocal space</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Finished journal club, had to postpone Akshay&#39;s presentation, and the Yoga session</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to next week</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Finished journal club, had to postpone Akshay's presentation, and the Yoga</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">session to next week</span>
 <span class="w">  </span><span class="nt">month</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">place</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Mudd 1106</span>
 <span class="w">  </span><span class="nt">presentation</span><span class="p">:</span>
@@ -330,8 +347,8 @@
 <span class="w">    </span><span class="nt">presenter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not_a_valid_group_id</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PDF Distance Extraction</span>
 <span class="w">  </span><span class="nt">scribe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sbillinge</span>
-<span class="w">  </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;0&#39;</span>
-<span class="w">  </span><span class="nt">updated</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-07-31</span><span class="nv"> </span><span class="s">23:27:50.764475&#39;</span>
+<span class="w">  </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="s">'0'</span>
+<span class="w">  </span><span class="nt">updated</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-07-31</span><span class="nv"> </span><span class="s">23:27:50.764475'</span>
 <span class="w">  </span><span class="nt">uuid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3fbee8d9-e283-48e7-948f-eecfc2a123b7</span>
 <span class="w">  </span><span class="nt">year</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7000</span>
 </pre></div>
@@ -340,137 +357,137 @@
 <section id="json-mongo-example">
 <h2>JSON/Mongo Example<a class="headerlink" href="#json-mongo-example" title="Link to this heading"></a></h2>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;grp1000-01-01&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;(Everyone) Update overdue milestones&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Professor Billinge) Explore, and plan a machine learning project for DSI&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition for this DSI project&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Emil) Set up the slack channel for the DSI project&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"grp1000-01-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"(Everyone) Update overdue milestones"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Professor Billinge) Explore, and plan a machine learning project for DSI"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition for this DSI project"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Emil) Set up the slack channel for the DSI project"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;agenda&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;Review actions&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Fargo is not free on any streaming platforms&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Review Airtable for deliverables and celebrate&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Mention diversity action initiative&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Songsheng&#39;s journal club presentation&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Vivian and Zicheng) Finish rest of crystallography presentation next week&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Emil&#39;s 7th inning Yoga Stretch&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Crystallography talk&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Presentation&quot;</span>
+<span class="w">    </span><span class="nt">"agenda"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Review actions"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Fargo is not free on any streaming platforms"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Review Airtable for deliverables and celebrate"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Mention diversity action initiative"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Songsheng's journal club presentation"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Vivian and Zicheng) Finish rest of crystallography presentation next week"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Emil's 7th inning Yoga Stretch"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Crystallography talk"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Presentation"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;buddies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;   Jaylyn C. Umana,    Simon J. L. Billinge&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Long Yang,    Emil Kjaer&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Sani Harouna-Mayer,   Akshay Choudhry&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Vivian Lin,    Songsheng Tao&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Ran Gu,    Adiba Ejaz&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Zach Thatcher,    Yevgeny Rakita&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Zicheng &#39;Taylor&#39; Liu,    Eric Shen &quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Hung Vuong,    Daniela Hikari Yano&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Ahmed Shaaban,    Jiawei Zang&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Berrak Ozer,    Michael Winitch&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Shomik Ghose&quot;</span>
+<span class="w">    </span><span class="nt">"buddies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"   Jaylyn C. Umana,    Simon J. L. Billinge"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Long Yang,    Emil Kjaer"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Sani Harouna-Mayer,   Akshay Choudhry"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Vivian Lin,    Songsheng Tao"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Ran Gu,    Adiba Ejaz"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Zach Thatcher,    Yevgeny Rakita"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Zicheng 'Taylor' Liu,    Eric Shen "</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Hung Vuong,    Daniela Hikari Yano"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Ahmed Shaaban,    Jiawei Zang"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Berrak Ozer,    Michael Winitch"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Shomik Ghose"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;journal_club&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;doi&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;10.1107/S2053273319005606&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;link&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://link/to/my/talk.ppt&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;presenter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;what the paper was about and more&quot;</span>
+<span class="w">    </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"journal_club"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"doi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.1107/S2053273319005606"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"link"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://link/to/my/talk.ppt"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"presenter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"what the paper was about and more"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;lead&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;minutes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;Talked about eyesight and prescription lenses&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Professor Billinge tells everyone a Logician/Mathematician joke&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Mentioned pyjokes, a package in Python that lists bad jokes&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Jaylyn greets everyone&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Reviewed action items from last time&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Talked about fargo, and the merits (or lack thereof) of the Dakotas&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Celebrated finished prums&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Songhsheng holds journal club presentation on Machine Learning techniques&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution and other ML topics&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Discussed how we can derive scientific meaning from ML algorithms&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Discussed real space versus reciprocal space&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Finished journal club, had to postpone Akshay&#39;s presentation, and the Yoga session to next week&quot;</span>
+<span class="w">    </span><span class="nt">"lead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"minutes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Talked about eyesight and prescription lenses"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Professor Billinge tells everyone a Logician/Mathematician joke"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Mentioned pyjokes, a package in Python that lists bad jokes"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Jaylyn greets everyone"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Reviewed action items from last time"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Talked about fargo, and the merits (or lack thereof) of the Dakotas"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Celebrated finished prums"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Songhsheng holds journal club presentation on Machine Learning techniques"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution and other ML topics"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Discussed how we can derive scientific meaning from ML algorithms"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Discussed real space versus reciprocal space"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Finished journal club, had to postpone Akshay's presentation, and the Yoga session to next week"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;place&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mudd 1106&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;presentation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;link&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2007ac_grpmtg&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;presenter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PDF Distance Extraction&quot;</span>
+<span class="w">    </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"place"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mudd 1106"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"link"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2007ac_grpmtg"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"presenter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PDF Distance Extraction"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;scribe&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;time&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;updated&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-07-31 23:27:50.764475&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3fbee8d9-e283-48e7-948f-eecfc2a123b7&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span>
+<span class="w">    </span><span class="nt">"scribe"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"updated"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-07-31 23:27:50.764475"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"uuid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3fbee8d9-e283-48e7-948f-eecfc2a123b7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;grp2020-07-31&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;actions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;(Everyone) Update overdue milestones&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Professor Billinge) Explore, and plan a machine learning project for DSI&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition for this DSI project&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Emil) Set up the slack channel for the DSI project&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"grp2020-07-31"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"(Everyone) Update overdue milestones"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Professor Billinge) Explore, and plan a machine learning project for DSI"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition for this DSI project"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Emil) Set up the slack channel for the DSI project"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;agenda&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;Review actions&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Fargo is not free on any streaming platforms&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Review Airtable for deliverables and celebrate&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Mention diversity action initiative&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Songsheng&#39;s journal club presentation&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;(Vivian and Zicheng) Finish rest of crystallography presentation next week&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Emil&#39;s 7th inning Yoga Stretch&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Crystallography talk&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Presentation&quot;</span>
+<span class="w">    </span><span class="nt">"agenda"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Review actions"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Fargo is not free on any streaming platforms"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Review Airtable for deliverables and celebrate"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Mention diversity action initiative"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Songsheng's journal club presentation"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"(Vivian and Zicheng) Finish rest of crystallography presentation next week"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Emil's 7th inning Yoga Stretch"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Crystallography talk"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Presentation"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;buddies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;   Jaylyn C. Umana,    Simon J. L. Billinge&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Long Yang,    Emil Kjaer&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Sani Harouna-Mayer,   Akshay Choudhry&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Vivian Lin,    Songsheng Tao&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Ran Gu,    Adiba Ejaz&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Zach Thatcher,    Yevgeny Rakita&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Zicheng &#39;Taylor&#39; Liu,    Eric Shen &quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Hung Vuong,    Daniela Hikari Yano&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Ahmed Shaaban,    Jiawei Zang&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Berrak Ozer,    Michael Winitch&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;   Shomik Ghose&quot;</span>
+<span class="w">    </span><span class="nt">"buddies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"   Jaylyn C. Umana,    Simon J. L. Billinge"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Long Yang,    Emil Kjaer"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Sani Harouna-Mayer,   Akshay Choudhry"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Vivian Lin,    Songsheng Tao"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Ran Gu,    Adiba Ejaz"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Zach Thatcher,    Yevgeny Rakita"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Zicheng 'Taylor' Liu,    Eric Shen "</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Hung Vuong,    Daniela Hikari Yano"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Ahmed Shaaban,    Jiawei Zang"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Berrak Ozer,    Michael Winitch"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"   Shomik Ghose"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;day&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;journal_club&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;doi&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;10.1107/S2053273319005606&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;link&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://myslides.com/link/to/2007ac_grpmtg&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;presenter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;not_a_valid_group_id&quot;</span>
+<span class="w">    </span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"journal_club"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"doi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.1107/S2053273319005606"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"link"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://myslides.com/link/to/2007ac_grpmtg"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"presenter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not_a_valid_group_id"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;lead&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;minutes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;Talked about eyesight and prescription lenses&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Professor Billinge tells everyone a Logician/Mathematician joke&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Mentioned pyjokes, a package in Python that lists bad jokes&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Jaylyn greets everyone&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Reviewed action items from last time&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Talked about fargo, and the merits (or lack thereof) of the Dakotas&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Celebrated finished prums&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Songhsheng holds journal club presentation on Machine Learning techniques&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution and other ML topics&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Discussed how we can derive scientific meaning from ML algorithms&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Discussed real space versus reciprocal space&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Finished journal club, had to postpone Akshay&#39;s presentation, and the Yoga session to next week&quot;</span>
+<span class="w">    </span><span class="nt">"lead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"minutes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Talked about eyesight and prescription lenses"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Professor Billinge tells everyone a Logician/Mathematician joke"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Mentioned pyjokes, a package in Python that lists bad jokes"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Jaylyn greets everyone"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Reviewed action items from last time"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Talked about fargo, and the merits (or lack thereof) of the Dakotas"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Celebrated finished prums"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Songhsheng holds journal club presentation on Machine Learning techniques"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution and other ML topics"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Discussed how we can derive scientific meaning from ML algorithms"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Discussed real space versus reciprocal space"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Finished journal club, had to postpone Akshay's presentation, and the Yoga session to next week"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;place&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mudd 1106&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;presentation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;link&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2007ac_grpmtg&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;presenter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;not_a_valid_group_id&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PDF Distance Extraction&quot;</span>
+<span class="w">    </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"place"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mudd 1106"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"link"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2007ac_grpmtg"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"presenter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"not_a_valid_group_id"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PDF Distance Extraction"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;scribe&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;time&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;updated&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-07-31 23:27:50.764475&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3fbee8d9-e283-48e7-948f-eecfc2a123b7&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7000</span>
+<span class="w">    </span><span class="nt">"scribe"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"updated"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-07-31 23:27:50.764475"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"uuid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3fbee8d9-e283-48e7-948f-eecfc2a123b7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">7000</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -481,14 +498,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="jobs.html" class="btn btn-neutral float-left" title="Jobs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mc_tasks.html" class="btn btn-neutral float-left" title="Mc_Tasks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="news.html" class="btn btn-neutral float-right" title="News" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

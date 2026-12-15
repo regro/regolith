@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helper_gui_main &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helper_gui_main.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../commands/index.html">Regolith Commands</a></li>
@@ -88,38 +99,38 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helper_gui_main</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;The main CLI for regolith&quot;&quot;&quot;</span>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">print_function</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gooey</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gooey</span><span class="p">,</span> <span class="n">GooeyParser</span>
 
-<span class="kn">import</span> <span class="nn">copy</span>
-<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.commands</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONNECTED_COMMANDS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.database</span><span class="w"> </span><span class="kn">import</span> <span class="n">connect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">HELPERS</span><span class="p">,</span> <span class="n">gui_rule</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.runcontrol</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_RC</span><span class="p">,</span> <span class="n">filter_databases</span><span class="p">,</span> <span class="n">load_rcfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCHEMAS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">update_schemas</span>
 
-<span class="kn">from</span> <span class="nn">gooey</span> <span class="kn">import</span> <span class="n">Gooey</span><span class="p">,</span> <span class="n">GooeyParser</span>
-
-<span class="kn">from</span> <span class="nn">regolith</span> <span class="kn">import</span> <span class="n">commands</span>
-<span class="kn">from</span> <span class="nn">regolith.commands</span> <span class="kn">import</span> <span class="n">CONNECTED_COMMANDS</span>
-<span class="kn">from</span> <span class="nn">regolith.database</span> <span class="kn">import</span> <span class="n">connect</span>
-<span class="kn">from</span> <span class="nn">regolith.helper</span> <span class="kn">import</span> <span class="n">HELPERS</span>
-<span class="kn">from</span> <span class="nn">regolith.runcontrol</span> <span class="kn">import</span> <span class="n">DEFAULT_RC</span><span class="p">,</span> <span class="n">filter_databases</span><span class="p">,</span> <span class="n">load_rcfile</span>
-<span class="kn">from</span> <span class="nn">regolith.schemas</span> <span class="kn">import</span> <span class="n">SCHEMAS</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">update_schemas</span>
+<span class="c1"># Set at the very top of your GUI script</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NO_COLOR"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"1"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"TERM"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"dumb"</span> <span class="s2">"""The main CLI for regolith."""</span>
 
 <span class="n">NEED_RC</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">CONNECTED_COMMANDS</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="n">NEED_RC</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">&quot;rc&quot;</span><span class="p">,</span> <span class="s2">&quot;deploy&quot;</span><span class="p">,</span> <span class="s2">&quot;store&quot;</span><span class="p">}</span>
+<span class="n">NEED_RC</span> <span class="o">|=</span> <span class="p">{</span><span class="s2">"rc"</span><span class="p">,</span> <span class="s2">"deploy"</span><span class="p">,</span> <span class="s2">"store"</span><span class="p">}</span>
 
 
 <span class="c1"># @Gooey(advanced=True)</span>
-<span class="nd">@Gooey</span><span class="p">(</span>  <span class="c1"># body_bg_color=&#39;#808080&#39;,</span>
-    <span class="c1"># header_bg_color=&#39;#808080&#39;,</span>
+<span class="nd">@Gooey</span><span class="p">(</span>  <span class="c1"># body_bg_color='#808080',</span>
+    <span class="c1"># header_bg_color='#808080',</span>
     <span class="n">required_cols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">optional_cols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">sidebar_title</span><span class="o">=</span><span class="s2">&quot;Helpers&quot;</span><span class="p">,</span>
-    <span class="n">program_name</span><span class="o">=</span><span class="s2">&quot;Regolith Helper GUI&quot;</span><span class="p">,</span>
+    <span class="n">sidebar_title</span><span class="o">=</span><span class="s2">"Helpers"</span><span class="p">,</span>
+    <span class="n">program_name</span><span class="o">=</span><span class="s2">"Regolith Helper GUI"</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="k">def</span> <span class="nf">create_parser</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_parser</span><span class="p">():</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">GooeyParser</span><span class="p">()</span>
-    <span class="n">subp</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">add_subparsers</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;helper_target&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;helper_target&quot;</span><span class="p">)</span>
+    <span class="n">subp</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">add_subparsers</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"helper_target"</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">"helper_target"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">HELPERS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">subpi</span> <span class="o">=</span> <span class="n">subp</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
         <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">](</span><span class="n">subpi</span><span class="p">)</span>
@@ -129,16 +140,21 @@
 
 <div class="viewcode-block" id="main">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.helper_gui_main.main">[docs]</a>
-<span class="k">def</span> <span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">rc</span> <span class="o">=</span> <span class="n">DEFAULT_RC</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">create_parser</span><span class="p">()</span>
     <span class="n">ns</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
-    <span class="n">ns</span><span class="o">.</span><span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;helper&quot;</span>
+    <span class="n">ns</span><span class="o">.</span><span class="n">cmd</span> <span class="o">=</span> <span class="s2">"helper"</span>
+    <span class="c1"># Gooey shows every run in one console, so each run's output starts</span>
+    <span class="c1"># with a line saying where it begins and which helper it is from</span>
+    <span class="n">rule</span> <span class="o">=</span> <span class="n">gui_rule</span><span class="p">(</span><span class="n">ns</span><span class="o">.</span><span class="n">helper_target</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rule</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">user_config</span><span class="p">):</span>
         <span class="n">rc</span><span class="o">.</span><span class="n">_update</span><span class="p">(</span><span class="n">load_rcfile</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">user_config</span><span class="p">))</span>
-    <span class="n">rc</span><span class="o">.</span><span class="n">_update</span><span class="p">(</span><span class="n">load_rcfile</span><span class="p">(</span><span class="s2">&quot;regolithrc.json&quot;</span><span class="p">))</span>
+    <span class="n">rc</span><span class="o">.</span><span class="n">_update</span><span class="p">(</span><span class="n">load_rcfile</span><span class="p">(</span><span class="s2">"regolithrc.json"</span><span class="p">))</span>
     <span class="n">rc</span><span class="o">.</span><span class="n">_update</span><span class="p">(</span><span class="n">ns</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
-    <span class="k">if</span> <span class="s2">&quot;schemas&quot;</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">_dict</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"schemas"</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">_dict</span><span class="p">:</span>
         <span class="n">user_schema</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">schemas</span><span class="p">)</span>
         <span class="n">default_schema</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">SCHEMAS</span><span class="p">)</span>
         <span class="n">rc</span><span class="o">.</span><span class="n">schemas</span> <span class="o">=</span> <span class="n">update_schemas</span><span class="p">(</span><span class="n">default_schema</span><span class="p">,</span> <span class="n">user_schema</span><span class="p">)</span>
@@ -151,7 +167,7 @@
 
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 
@@ -162,7 +178,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

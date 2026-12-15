@@ -1,0 +1,109 @@
+Talks
+=====
+This collection describes talks, which are assembled from decks in the slides collection. A talk is the reusable content, and a presentation in the presentations collection is one occasion on which it was given.
+
+Schema
+------
+The following lists key names mapped to its type and meaning for each entry.
+
+:_id: string, The unique id for the talk. By convention this is the length of the talk in minutes, followed by a short name, with the words separated by dashes, such as 30-example-talk., required
+:active: boolean, Whether the talk is one that may still be given., optional
+:addresses: ['string', 'list'], The affiliations of the authors, in the same order as authorlist. An entry is either an id in the institutions collection, which is dereferenced when the talk is built, or an address written out in full., optional
+:authorlist: ['string', 'list'], The authors of the talk. An entry is either an id in the people or contacts collections, which is dereferenced when the talk is built, or a name written out in full., optional
+:learning_objectives: ['string', 'list'], The things the audience should take away from the talk., optional
+:notes: ['string', 'list'], The notes made about how the talk went., optional
+:presentationid: string, The id of the presentation in the presentations collection that this talk was built for., optional
+:presenter: string, The id or name of the person who gives the talk, who is normally one of the authorlist., optional
+:talk_description: string, The short description of what the talk covers., optional
+:topics: list, The sections of the talk, in the order they are shown. An entry is either a topic taken straight from a deck, or a supertopic gathering slides from several decks under one section heading., required
+
+	:type: dict, optional
+	:anyof: dict, optional
+:year: integer, The year the talk was written., optional
+
+
+YAML Example
+------------
+
+.. code-block:: yaml
+
+	30-graphite-rock:
+	  active: true
+	  addresses:
+	    - columbiau
+	    - usouthcarolina
+	    - Department of Chemistry, Sample University, Boston, MA 02115, USA
+	  authorlist:
+	    - sbillinge
+	    - afriend
+	    - C. D. Sample
+	  learning_objectives:
+	    - what a pair distribution function is
+	    - why local structure matters for nanomaterials
+	  notes:
+	    - the audience asked about sample preparation
+	  presentationid: 18sb_nslsii
+	  presenter: sbillinge
+	  talk_description: An overview of the group's work on nanostructure, for a 
+	    general audience.
+	  topics:
+	    - slide_list: '[:]'
+	      topic: example-introduction
+	    - supertopic: Local structure of materials
+	      topics:
+	        - slide_list: '[0]'
+	          topic: example-introduction
+	        - slide_list: '[0:2]'
+	          topic: example-methods
+	  year: 2024
+
+
+JSON/Mongo Example
+------------------
+
+.. code-block:: json
+
+	{
+	    "_id": "30-graphite-rock",
+	    "active": true,
+	    "addresses": [
+	        "columbiau",
+	        "usouthcarolina",
+	        "Department of Chemistry, Sample University, Boston, MA 02115, USA"
+	    ],
+	    "authorlist": [
+	        "sbillinge",
+	        "afriend",
+	        "C. D. Sample"
+	    ],
+	    "learning_objectives": [
+	        "what a pair distribution function is",
+	        "why local structure matters for nanomaterials"
+	    ],
+	    "notes": [
+	        "the audience asked about sample preparation"
+	    ],
+	    "presentationid": "18sb_nslsii",
+	    "presenter": "sbillinge",
+	    "talk_description": "An overview of the group's work on nanostructure, for a general audience.",
+	    "topics": [
+	        {
+	            "slide_list": "[:]",
+	            "topic": "example-introduction"
+	        },
+	        {
+	            "supertopic": "Local structure of materials",
+	            "topics": [
+	                {
+	                    "slide_list": "[0]",
+	                    "topic": "example-introduction"
+	                },
+	                {
+	                    "slide_list": "[0:2]",
+	                    "topic": "example-methods"
+	                }
+	            ]
+	        }
+	    ],
+	    "year": 2024
+	}

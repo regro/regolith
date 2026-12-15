@@ -15,7 +15,9 @@ The following lists key names mapped to its type and meaning for each entry.
 		* doe
 		* other
 :competency_of_team: list, Is the team competent, required
+:doe_appropriateness_data_management_plan: list, Appropriateness of the data management and sharing plan. only used if agency is doe., optional
 :doe_appropriateness_of_approach: list, Appropriateness of Research. only used if agency is doe., optional
+:doe_other: list, Any other comments on the proposal. only used if agency is doe., optional
 :doe_reasonableness_of_budget: list, Reasonableness of budget. only used if agency is doe., optional
 :doe_relevance_to_program_mission: list, Relevance to program mission. only used if agency is doe., optional
 :does_how: list, How will the research be done, required
@@ -60,8 +62,12 @@ YAML Example
 	  agency: doe
 	  competency_of_team:
 	    - super competent!
+	  doe_appropriateness_data_management_plan:
+	    - The DMSP names a repository and is appropriate
 	  doe_appropriateness_of_approach:
 	    - The proposed approach is highly innovative
+	  doe_other:
+	    - The team should say more about the mosquito nets
 	  doe_reasonableness_of_budget:
 	    - They could do it with half the money
 	  doe_relevance_to_program_mission:
@@ -75,8 +81,8 @@ YAML Example
 	    - I can put extra things here, such as special instructions from the
 	    - program officer
 	  goals:
-	    - The goals of the proposal are to put together a team to find a cure for Malaria,
-	      and then to find it
+	    - The goals of the proposal are to put together a team to find a cure for 
+	      Malaria, and then to find it
 	  importance:
 	    - save lives
 	    - lift people from poverty
@@ -112,8 +118,8 @@ YAML Example
 	  due_date: '2020-04-10'
 	  freewrite: I can put extra things here, such as special instructions from the
 	  goals:
-	    - The goals of the proposal are to put together a team to find a cure for Poverty,
-	      and then to find it
+	    - The goals of the proposal are to put together a team to find a cure for 
+	      Poverty, and then to find it
 	  importance:
 	    - save lives
 	    - lift people from poverty
@@ -154,8 +160,14 @@ JSON/Mongo Example
 	    "competency_of_team": [
 	        "super competent!"
 	    ],
+	    "doe_appropriateness_data_management_plan": [
+	        "The DMSP names a repository and is appropriate"
+	    ],
 	    "doe_appropriateness_of_approach": [
 	        "The proposed approach is highly innovative"
+	    ],
+	    "doe_other": [
+	        "The team should say more about the mosquito nets"
 	    ],
 	    "doe_reasonableness_of_budget": [
 	        "They could do it with half the money"

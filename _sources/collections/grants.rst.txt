@@ -11,11 +11,11 @@ The following lists key names mapped to its type and meaning for each entry.
 :admin: string, the unit or group administering the grant, optional
 :alias: string, the alias of the grant, optional
 :amount: ['integer', 'float'], value of award, required
-:awardnr: string, the number of the award from the agency, optional
+:awardnr: ['string', 'integer'], the number of the award from the agency, optional
 :begin_date: ['string', 'date'], start date of the grant (if string, in format YYYY-MM-DD), optional
-:begin_day: integer, start day of the grant, optional
-:begin_month: ['string', 'integer'], start month of the grant, optional
-:begin_year: integer, start year of the grant, optional
+:begin_day: integer, start day of the grant. Legacy, kept so older entries still validate: please use begin_date instead., optional
+:begin_month: ['string', 'integer'], start month of the grant. Legacy, kept so older entries still validate: please use begin_date instead., optional
+:begin_year: integer, start year of the grant. Legacy, kept so older entries still validate: please use begin_date instead., optional
 :benefit_of_collaboration: string, optional
 :budget: list, budget periods of grant, optional
 
@@ -29,10 +29,10 @@ The following lists key names mapped to its type and meaning for each entry.
 		:amount: ['float', 'integer'], subaward for this budget period, optional
 :call_for_proposals: string, optional
 :currency: string, typically '$' or 'USD', optional
-:end_date: ['string', 'date'], start date of the grant (if string, in format YYYY-MM-DD), optional
-:end_day: ['string', 'integer'], end day of the grant, optional
-:end_month: ['string', 'integer'], end month of the grant, optional
-:end_year: integer, end year of the grant, optional
+:end_date: ['string', 'date'], end date of the grant (if string, in format YYYY-MM-DD), optional
+:end_day: ['string', 'integer'], end day of the grant. Legacy, kept so older entries still validate: please use end_date instead., optional
+:end_month: ['string', 'integer'], end month of the grant. Legacy, kept so older entries still validate: please use end_date instead., optional
+:end_year: integer, end year of the grant. Legacy, kept so older entries still validate: please use end_date instead., optional
 :funder: string, the agency funding the work, required
 :funds_available: list, funds available on date, optional
 
@@ -47,12 +47,19 @@ The following lists key names mapped to its type and meaning for each entry.
 
 		:year: integer, optional
 		:month: integer, optional
-		:description: string, optional
+		:description: string, any tags for the type of the highlight.  Use any that you want but ones currently used are (principal_discipline, other_discipline,human_resource_development, physical_infrastructure, institutional_infrastructure, information_infrastructure, technology_transfer, broader_society) which correspond to US DOE/NSF progress reports, optional
+		:tags: string, optional
 :institution: string, the host institution for the grant, optional
 :narrative: string, optional
 :notes: string, notes about the grant, optional
 :person_months_academic: ['integer', 'float'], Number of months of funding during the academic year, optional
 :person_months_summer: ['integer', 'float'], Number of months of funding during the summer, optional
+:prior_support: dict, everything we need to generate a prior support section in the proposal, optional
+
+	:introduction: string, text for the intellectual merit section, optional
+	:intellectual_merit: string, text for the intellectual merit section, optional
+	:broader_impact: string, text for the broader impacts section, optional
+	:products: string, text describing non-publication products, optional
 :program: string, the program the work was funded under, optional
 :proposal_id: string, initial proposal made for grant, optional
 :scope: string, The scope of the grant, answers the prompt: Describe Research Including Synergies and Delineation with Respect to this Proposal/Award:, optional
@@ -76,6 +83,7 @@ The following lists key names mapped to its type and meaning for each entry.
 			Allowed values: 
 				* pi
 				* copi
+				* co-pi
 		:subaward_amount: ['integer', 'float'], optional
 :title: string, actual title of proposal / grant, required
 
@@ -112,7 +120,8 @@ YAML Example
 	      postdoc_months: 0.0
 	      ss_months: 0.0
 	      student_months: 3.0
-	  call_for_proposals: https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ
+	  call_for_proposals: 
+	    https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ
 	  end_day: 31
 	  end_month: December
 	  end_year: 2030
@@ -126,6 +135,11 @@ YAML Example
 	      funds_available: 2600.0
 	  narrative: 
 	    https://docs.google.com/document/d/1nZxqoL-Ucni_aXLWmXtRDd3IWqW0mZBO65CEvDrsXZM/edit?usp=sharing
+	  prior_support:
+	    broader_impact: all of science became higher quality
+	    intellectual_merit: Open source software got much better
+	    introduction: A general overview of the project
+	    products: all of science became higher quality
 	  program: Small Development Grants
 	  team:
 	    - institution: University of South Carolina
@@ -135,20 +149,17 @@ YAML Example
 	        - A. D. Ministrator
 	      institution: University of South Carolina
 	      name: Aaron Meurer
-	      position: researcher
+	      position: copi
 	  title: SymPy 1.1 Release Support
 	SymPy-2.0:
 	  admin: APAM
 	  alias: sym2.0
 	  amount: 3000.0
 	  awardnr: NF-1234
-	  begin_day: 1
-	  begin_month: 6
-	  begin_year: 2019
-	  call_for_proposals: https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ
-	  end_day: 31
-	  end_month: December
-	  end_year: 2030
+	  begin_date: '2019-06-01'
+	  call_for_proposals: 
+	    https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ
+	  end_date: '2030-12-31'
 	  funder: NumFOCUS
 	  funds_available:
 	    - date: '2020-04-01'
@@ -172,7 +183,7 @@ YAML Example
 	      position: pi
 	    - institution: University of South Carolina
 	      name: Aaron Meurer
-	      position: researcher
+	      position: co-pi
 	  title: SymPy 2.0 Release Support
 	abc42:
 	  alias: abc42
@@ -230,9 +241,9 @@ YAML Example
 	  person_months_summer: 0.25
 	  program: DMREF
 	  proposal_id: dmref15
-	  scope: This grant is to develop complex modeling methods for regularizing ill-posed
-	    nanostructure inverse problems using data analytic and machine learning based
-	    approaches. This does not overlap with any other grant.
+	  scope: This grant is to develop complex modeling methods for regularizing 
+	    ill-posed nanostructure inverse problems using data analytic and machine 
+	    learning based approaches. This does not overlap with any other grant.
 	  team:
 	    - institution: Columbia University
 	      name: qdu
@@ -329,6 +340,12 @@ JSON/Mongo Example
 	        }
 	    ],
 	    "narrative": "https://docs.google.com/document/d/1nZxqoL-Ucni_aXLWmXtRDd3IWqW0mZBO65CEvDrsXZM/edit?usp=sharing",
+	    "prior_support": {
+	        "broader_impact": "all of science became higher quality",
+	        "intellectual_merit": "Open source software got much better",
+	        "introduction": "A general overview of the project",
+	        "products": "all of science became higher quality"
+	    },
 	    "program": "Small Development Grants",
 	    "team": [
 	        {
@@ -342,7 +359,7 @@ JSON/Mongo Example
 	            ],
 	            "institution": "University of South Carolina",
 	            "name": "Aaron Meurer",
-	            "position": "researcher"
+	            "position": "copi"
 	        }
 	    ],
 	    "title": "SymPy 1.1 Release Support"
@@ -353,13 +370,9 @@ JSON/Mongo Example
 	    "alias": "sym2.0",
 	    "amount": 3000.0,
 	    "awardnr": "NF-1234",
-	    "begin_day": 1,
-	    "begin_month": 6,
-	    "begin_year": 2019,
+	    "begin_date": "2019-06-01",
 	    "call_for_proposals": "https://groups.google.com/d/msg/numfocus/wPjhdm8NJiA/S8JL1_NZDQAJ",
-	    "end_day": 31,
-	    "end_month": "December",
-	    "end_year": 2030,
+	    "end_date": "2030-12-31",
 	    "funder": "NumFOCUS",
 	    "funds_available": [
 	        {
@@ -395,7 +408,7 @@ JSON/Mongo Example
 	        {
 	            "institution": "University of South Carolina",
 	            "name": "Aaron Meurer",
-	            "position": "researcher"
+	            "position": "co-pi"
 	        }
 	    ],
 	    "title": "SymPy 2.0 Release Support"

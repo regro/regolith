@@ -1,0 +1,101 @@
+Mc_Projects
+===========
+A project someone is responsible for.  The top level of mission control: goals belong to a project and tasks belong to a goal.
+
+Schema
+------
+The following lists key names mapped to its type and meaning for each entry.
+
+:_id: string, Short, human typable id, e.g. pl-nanoparticle-pdf., required
+:begin_date: ['date', 'string'], The date the project began., optional
+:collaborators: list, The ids of everyone working on it.  One list: which of them are group members is answered by looking each up in people., optional
+
+	:type: string, optional
+:end_date: ['date', 'string'], The date the project closed., optional
+:grants: list, The ids of the grants that support the project., optional
+
+	:type: string, optional
+:lead: string, The id of the person responsible.  Absent means the project is unassigned and is listed as an orphan., optional
+:name: string, The title, shown at the top of the mission control document., required
+:notes: list, Free text about the project., optional
+
+	:type: string, optional
+:pi_id: string, The id of the principal investigator.  Kept rather than derived from the grant, since a grant can have several., optional
+:project_deliverable: string, The concrete thing the project produces, e.g. submit the paper.  Discussed weekly., optional
+:project_description: string, What the project is, written for the external project report., optional
+:status: string, The status of the project., required
+
+	Allowed values: 
+		* proposed
+		* active
+		* on-deck
+		* wishlist
+		* finished
+		* dropped
+:urls: list, Links belonging to the project, each named., optional
+
+	:type: dict, optional
+
+		:name: string, What the link is., optional
+		:url: string, The link., optional
+
+
+YAML Example
+------------
+
+.. code-block:: yaml
+
+	sb-nanoparticle-pdf:
+	  begin_date: '2026-07-01'
+	  collaborators:
+	    - sbillinge
+	    - ascopatz
+	    - afriend
+	  grants:
+	    - dmref15
+	  lead: sbillinge
+	  name: Nanoparticle structure from the PDF
+	  notes:
+	    - Started from the 2019 result.
+	  pi_id: scopatz
+	  project_deliverable: Submit the paper to Acta Cryst A.
+	  project_description: Recovering nanoparticle structure from the atomic pair 
+	    distribution function.
+	  status: active
+	  urls:
+	    - name: analysis notebook
+	      url: https://example.com/notebook
+
+
+JSON/Mongo Example
+------------------
+
+.. code-block:: json
+
+	{
+	    "_id": "sb-nanoparticle-pdf",
+	    "begin_date": "2026-07-01",
+	    "collaborators": [
+	        "sbillinge",
+	        "ascopatz",
+	        "afriend"
+	    ],
+	    "grants": [
+	        "dmref15"
+	    ],
+	    "lead": "sbillinge",
+	    "name": "Nanoparticle structure from the PDF",
+	    "notes": [
+	        "Started from the 2019 result."
+	    ],
+	    "pi_id": "scopatz",
+	    "project_deliverable": "Submit the paper to Acta Cryst A.",
+	    "project_description": "Recovering nanoparticle structure from the atomic pair distribution function.",
+	    "status": "active",
+	    "urls": [
+	        {
+	            "name": "analysis notebook",
+	            "url": "https://example.com/notebook"
+	        }
+	    ]
+	}

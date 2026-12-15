@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helper.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../commands/index.html">Regolith Commands</a></li>
@@ -88,93 +99,279 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helper</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Generic builder.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Generic helper."""</span>
 
-<span class="kn">from</span> <span class="nn">copy</span> <span class="kn">import</span> <span class="n">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_expensehelper</span> <span class="k">as</span> <span class="n">a_expense</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_grppub_readlisthelper</span> <span class="k">as</span> <span class="n">a_gprl</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_manurevhelper</span> <span class="k">as</span> <span class="n">a_manurev</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_presentationhelper</span> <span class="k">as</span> <span class="n">a_presentation</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_projectumhelper</span> <span class="k">as</span> <span class="n">a_projectum</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_proposalhelper</span> <span class="k">as</span> <span class="n">a_proposal</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_proprevhelper</span> <span class="k">as</span> <span class="n">a_proprev</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">a_todohelper</span> <span class="k">as</span> <span class="n">a_todo</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">attestationshelper</span> <span class="k">as</span> <span class="n">attestations</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">f_todohelper</span> <span class="k">as</span> <span class="n">f_todo</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_abstracthelper</span> <span class="k">as</span> <span class="n">l_abstract</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_contactshelper</span> <span class="k">as</span> <span class="n">l_contacts</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_currentappointmentshelper</span> <span class="k">as</span> <span class="n">l_currentappointments</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_generalhelper</span> <span class="k">as</span> <span class="n">l_general</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_grantshelper</span> <span class="k">as</span> <span class="n">l_grants</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_membershelper</span> <span class="k">as</span> <span class="n">l_members</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_milestoneshelper</span> <span class="k">as</span> <span class="n">l_milestone</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_progressreporthelper</span> <span class="k">as</span> <span class="n">l_progress</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_projectahelper</span> <span class="k">as</span> <span class="n">l_projecta</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">l_todohelper</span> <span class="k">as</span> <span class="n">l_todo</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">makeappointmentshelper</span> <span class="k">as</span> <span class="n">makeappointments</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">reimbstatushelper</span> <span class="k">as</span> <span class="n">reimbstatus</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">u_contacthelper</span> <span class="k">as</span> <span class="n">u_contact</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">u_finishprumhelper</span> <span class="k">as</span> <span class="n">u_finishprum</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">u_institutionshelper</span> <span class="k">as</span> <span class="n">u_institutions</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">u_logurlhelper</span> <span class="k">as</span> <span class="n">u_logurl</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">u_milestonehelper</span> <span class="k">as</span> <span class="n">u_milestone</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">u_todohelper</span> <span class="k">as</span> <span class="n">u_todo</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers</span> <span class="kn">import</span> <span class="n">v_meetingshelper</span> <span class="k">as</span> <span class="n">v_meetings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">LazyRegistry</span>
 
-<span class="c1"># Updtaer helpers will update the db and should not load all databases but only</span>
-<span class="c1"># the one specified in rc.database for updating.</span>
-<span class="n">UPDATER_HELPERS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;a_expense&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_expense</span><span class="o">.</span><span class="n">ExpenseAdderHelper</span><span class="p">,</span> <span class="n">a_expense</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;a_grppub_readlist&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_gprl</span><span class="o">.</span><span class="n">GrpPubReadListAdderHelper</span><span class="p">,</span> <span class="n">a_gprl</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;a_manurev&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_manurev</span><span class="o">.</span><span class="n">ManuRevAdderHelper</span><span class="p">,</span> <span class="n">a_manurev</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;a_presentation&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_presentation</span><span class="o">.</span><span class="n">PresentationAdderHelper</span><span class="p">,</span> <span class="n">a_presentation</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;a_projectum&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_projectum</span><span class="o">.</span><span class="n">ProjectumAdderHelper</span><span class="p">,</span> <span class="n">a_projectum</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;a_proposal&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_proposal</span><span class="o">.</span><span class="n">ProposalAdderHelper</span><span class="p">,</span> <span class="n">a_proposal</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;a_proprev&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_proprev</span><span class="o">.</span><span class="n">PropRevAdderHelper</span><span class="p">,</span> <span class="n">a_proprev</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;a_todo&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">a_todo</span><span class="o">.</span><span class="n">TodoAdderHelper</span><span class="p">,</span> <span class="n">a_todo</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;f_prum&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">u_finishprum</span><span class="o">.</span><span class="n">FinishprumUpdaterHelper</span><span class="p">,</span> <span class="n">u_finishprum</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;f_todo&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">f_todo</span><span class="o">.</span><span class="n">TodoFinisherHelper</span><span class="p">,</span> <span class="n">f_todo</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;u_contact&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">u_contact</span><span class="o">.</span><span class="n">ContactUpdaterHelper</span><span class="p">,</span> <span class="n">u_contact</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;u_institution&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">u_institutions</span><span class="o">.</span><span class="n">InstitutionsUpdaterHelper</span><span class="p">,</span> <span class="n">u_institutions</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;u_logurl&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">u_logurl</span><span class="o">.</span><span class="n">LogUrlUpdaterHelper</span><span class="p">,</span> <span class="n">u_logurl</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;u_milestone&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">u_milestone</span><span class="o">.</span><span class="n">MilestoneUpdaterHelper</span><span class="p">,</span> <span class="n">u_milestone</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;u_todo&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">u_todo</span><span class="o">.</span><span class="n">TodoUpdaterHelper</span><span class="p">,</span> <span class="n">u_todo</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-<span class="p">}</span>
+<span class="c1"># The import path of each helper and its subparser rather than the objects</span>
+<span class="c1"># themselves, so that running one helper imports only that one.  See</span>
+<span class="c1"># regolith.lazy for why.</span>
+<span class="c1">#</span>
+<span class="c1"># The order here is the order the helper GUI shows them in, so they are grouped</span>
+<span class="c1"># by what they do and sorted within each group: the listers first, then the</span>
+<span class="c1"># adders, the finishers and the updaters.  Targets are spelled with hyphens,</span>
+<span class="c1"># the way argparse spells an argument; the underscored spelling of any of them</span>
+<span class="c1"># still works, which regolith.lazy takes care of.</span>
 
-<span class="c1"># Lister helpers need to load collections across all the databses to show everything</span>
-<span class="n">LISTER_HELPERS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;l_abstract&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_abstract</span><span class="o">.</span><span class="n">AbstractListerHelper</span><span class="p">,</span> <span class="n">l_abstract</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_contacts&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_contacts</span><span class="o">.</span><span class="n">ContactsListerHelper</span><span class="p">,</span> <span class="n">l_contacts</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_currentappointments&quot;</span><span class="p">:</span> <span class="p">(</span>
-        <span class="n">l_currentappointments</span><span class="o">.</span><span class="n">CurrentAppointmentsListerHelper</span><span class="p">,</span>
-        <span class="n">l_currentappointments</span><span class="o">.</span><span class="n">subparser</span><span class="p">,</span>
+<span class="c1"># Helpers that print and do not write.  These open every database.</span>
+<span class="n">LISTER_HELPER_SPECS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># list what a collection holds</span>
+    <span class="s2">"l-abstract"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_abstracthelper:AbstractListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_abstracthelper:subparser"</span><span class="p">,</span>
     <span class="p">),</span>
-    <span class="s2">&quot;l_grants&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_grants</span><span class="o">.</span><span class="n">GrantsListerHelper</span><span class="p">,</span> <span class="n">l_grants</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_members&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_members</span><span class="o">.</span><span class="n">MembersListerHelper</span><span class="p">,</span> <span class="n">l_members</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_milestones&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_milestone</span><span class="o">.</span><span class="n">MilestonesListerHelper</span><span class="p">,</span> <span class="n">l_milestone</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_progress&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_progress</span><span class="o">.</span><span class="n">ProgressReportHelper</span><span class="p">,</span> <span class="n">l_progress</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_projecta&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_projecta</span><span class="o">.</span><span class="n">ProjectaListerHelper</span><span class="p">,</span> <span class="n">l_projecta</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_reimbstatus&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">reimbstatus</span><span class="o">.</span><span class="n">ReimbstatusHelper</span><span class="p">,</span> <span class="n">reimbstatus</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;l_todo&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_todo</span><span class="o">.</span><span class="n">TodoListerHelper</span><span class="p">,</span> <span class="n">l_todo</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;v_meetings&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">v_meetings</span><span class="o">.</span><span class="n">MeetingsValidatorHelper</span><span class="p">,</span> <span class="n">v_meetings</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;attestations&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">attestations</span><span class="o">.</span><span class="n">AttestationsHelper</span><span class="p">,</span> <span class="n">attestations</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;lister&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">l_general</span><span class="o">.</span><span class="n">GeneralListerHelper</span><span class="p">,</span> <span class="n">l_general</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
-    <span class="s2">&quot;makeappointments&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">makeappointments</span><span class="o">.</span><span class="n">MakeAppointmentsHelper</span><span class="p">,</span> <span class="n">makeappointments</span><span class="o">.</span><span class="n">subparser</span><span class="p">),</span>
+    <span class="s2">"l-contacts"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_contactshelper:ContactsListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_contactshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-currentappointments"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_currentappointmentshelper:CurrentAppointmentsListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_currentappointmentshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-grants"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_grantshelper:GrantsListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_grantshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-hiringplan"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_hiringplanhelper:HiringPlanHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_hiringplanhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-mcgoals"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_mcgoalshelper:MCGoalsListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_mcgoalshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-mcprojects"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_mcprojectshelper:MCProjectsListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_mcprojectshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-members"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_membershelper:MembersListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_membershelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-milestones"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_milestoneshelper:MilestonesListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_milestoneshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-person"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_personhelper:PersonListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_personhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-progress"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_progressreporthelper:ProgressReportHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_progressreporthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-projecta"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_projectahelper:ProjectaListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_projectahelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-proposals"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_proposalshelper:ProposalsListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_proposalshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-reimbstatus"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.reimbstatushelper:ReimbstatusHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.reimbstatushelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-slides"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_slideshelper:SlidesListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_slideshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-talks"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_talkshelper:TalksListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_talkshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"l-todo"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_todohelper:TodoListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_todohelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="c1"># the rest of the reading helpers, which have no prefix of their own</span>
+    <span class="s2">"attestations"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.attestationshelper:AttestationsHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.attestationshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"lister"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.l_generalhelper:GeneralListerHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.l_generalhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"makeappointments"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.makeappointmentshelper:MakeAppointmentsHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.makeappointmentshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"v-meetings"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.v_meetingshelper:MeetingsValidatorHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.v_meetingshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
 <span class="p">}</span>
 
-<span class="n">HELPERS</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">LISTER_HELPERS</span><span class="p">)</span>
-<span class="n">HELPERS</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">UPDATER_HELPERS</span><span class="p">)</span>
-<span class="c1"># fast_updater updaters only connects to the one requested db, not to all dbs</span>
-<span class="c1"># in rc.databases which is the default behavior</span>
-<span class="n">FAST_UPDATER_WHITELIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;u_milestone&quot;</span><span class="p">,</span> <span class="s2">&quot;f_prum&quot;</span><span class="p">]</span>
+<span class="c1"># Helpers that write.  These open only the database named in rc.database.</span>
+<span class="n">UPDATER_HELPER_SPECS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># add something to a collection</span>
+    <span class="s2">"a-expense"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_expensehelper:ExpenseAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_expensehelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-grant"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_granthelper:GrantAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_granthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-grppub-readlist"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_grppub_readlisthelper:GrpPubReadListAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_grppub_readlisthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-manurev"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_manurevhelper:ManuRevAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_manurevhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-mcproject"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_mcprojecthelper:MCProjectAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_mcprojecthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-person"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_personhelper:PersonAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_personhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-presentation"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_presentationhelper:PresentationAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_presentationhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-projectum"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_projectumhelper:ProjectumAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_projectumhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-proposal"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_proposalhelper:ProposalAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_proposalhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-proprev"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_proprevhelper:PropRevAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_proprevhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-service"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_servicehelper:ServiceAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_servicehelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"a-todo"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.a_todohelper:TodoAdderHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.a_todohelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="c1"># mark something finished</span>
+    <span class="s2">"f-mcproject"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.f_mcprojecthelper:MCProjectFinisherHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.f_mcprojecthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"f-prum"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_finishprumhelper:FinishprumUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_finishprumhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"f-todo"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.f_todohelper:TodoFinisherHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.f_todohelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="c1"># change something that is there</span>
+    <span class="s2">"u-appointments"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_appointmentshelper:AppointmentsUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_appointmentshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-contact"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_contacthelper:ContactUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_contacthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-grant"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_granthelper:GrantUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_granthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-institution"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_institutionshelper:InstitutionsUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_institutionshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-logurl"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_logurlhelper:LogUrlUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_logurlhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-mcproject"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_mcprojecthelper:MCProjectUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_mcprojecthelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-mcsync"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.mcsynchelper:MCSyncHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.mcsynchelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-milestone"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_milestonehelper:MilestoneUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_milestonehelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-person"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_personhelper:PersonUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_personhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-proposal"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_proposalhelper:ProposalUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_proposalhelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-service-uuids"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_serviceuuidshelper:ServiceUuidsUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_serviceuuidshelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"u-todo"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"regolith.helpers.u_todohelper:TodoUpdaterHelper"</span><span class="p">,</span>
+        <span class="s2">"regolith.helpers.u_todohelper:subparser"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+
+<span class="n">UPDATER_HELPERS</span> <span class="o">=</span> <span class="n">LazyRegistry</span><span class="p">(</span><span class="n">UPDATER_HELPER_SPECS</span><span class="p">)</span>
+<span class="n">LISTER_HELPERS</span> <span class="o">=</span> <span class="n">LazyRegistry</span><span class="p">(</span><span class="n">LISTER_HELPER_SPECS</span><span class="p">)</span>
+<span class="n">HELPERS</span> <span class="o">=</span> <span class="n">LazyRegistry</span><span class="p">({</span><span class="o">**</span><span class="n">LISTER_HELPER_SPECS</span><span class="p">,</span> <span class="o">**</span><span class="n">UPDATER_HELPER_SPECS</span><span class="p">})</span>
+
+<span class="c1"># fast_updater updaters only connects to the one requested db, not to all</span>
+<span class="c1"># dbs in rc.databases which is the default behavior</span>
+<span class="n">FAST_UPDATER_WHITELIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"u-milestone"</span><span class="p">,</span> <span class="s2">"f-prum"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="helpr">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.helper.helpr">[docs]</a>
-<span class="k">def</span> <span class="nf">helpr</span><span class="p">(</span><span class="n">btype</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns helper of the appropriate type.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">helpr</span><span class="p">(</span><span class="n">btype</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Returns helper of the appropriate type."""</span>
     <span class="k">return</span> <span class="n">HELPERS</span><span class="p">[</span><span class="n">btype</span><span class="p">][</span><span class="mi">0</span><span class="p">](</span><span class="n">rc</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># how many dashes go either side of the helper's name in the line setting</span>
+<span class="c1"># one run's output off from the last.  Short, so it never wraps in a</span>
+<span class="c1"># narrow window</span>
+<span class="n">RULE_DASHES</span> <span class="o">=</span> <span class="mi">5</span>
+
+
+<div class="viewcode-block" id="gui_rule">
+<a class="viewcode-back" href="../../api/regolith.html#regolith.helper.gui_rule">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gui_rule</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">environ</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the line that sets one run's output off from the last.</span>
+
+<span class="sd">    The helper GUI keeps every run's output in one console, where it is</span>
+<span class="sd">    hard to see where one ends and the next begins.  Gooey sets GOOEY</span>
+<span class="sd">    in the environment of the program it runs, so the line is drawn</span>
+<span class="sd">    only there: the command line gets a fresh prompt instead, and the</span>
+<span class="sd">    tests see what they always saw.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    target : str</span>
+<span class="sd">        The helper being run, e.g. ``l-talks``.</span>
+<span class="sd">    environ : mapping, optional</span>
+<span class="sd">        The environment to look in.  The default is the process's own.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str or None</span>
+<span class="sd">        The helper's name between dashes, or None away from the GUI.</span>
+<span class="sd">    """</span>
+    <span class="n">environ</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span> <span class="k">if</span> <span class="n">environ</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">environ</span>
+    <span class="k">if</span> <span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"GOOEY"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"1"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">dashes</span> <span class="o">=</span> <span class="s2">"-"</span> <span class="o">*</span> <span class="n">RULE_DASHES</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dashes</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">dashes</span><span class="si">}</span><span class="s2">"</span></div>
 
 </pre></div>
 
@@ -185,7 +382,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -6,21 +6,26 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Release Notes &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=7ab3649f" />
+  <title>Release notes &mdash; Regolith - Academic group content management system</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/release.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=016a97bc"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=f539c95a"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=cca77546"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" /> 
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Regolith Commands" href="commands/index.html" />
+    <link rel="prev" title="License" href="license.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rc.html#user-configuration">User Configuration</a></li>
@@ -55,7 +63,12 @@
 <li class="toctree-l1"><a class="reference internal" href="collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">regolith package</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="commands/index.html">Regolith Commands</a></li>
@@ -78,8 +91,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Release Notes</li>
+      <li class="breadcrumb-item active">Release notes</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/release.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -88,9 +102,149 @@
            <div itemprop="articleBody">
              
   <section id="release-notes">
-<span id="index-0"></span><h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
+<span id="index-0"></span><h1>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>0.9.1<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h2>0.10.1<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><strong>Added:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--date</span></code> option to the <code class="docutils literal notranslate"><span class="pre">a_proprev</span></code> helper, so tests can fix the date that the</p></li>
+</ul>
+<p>document id is built from.  It follows the convention already used by
+<code class="docutils literal notranslate"><span class="pre">a_proposal</span></code>, <code class="docutils literal notranslate"><span class="pre">a_grppub_readlist</span></code>, <code class="docutils literal notranslate"><span class="pre">u_milestone</span></code> and <code class="docutils literal notranslate"><span class="pre">l_progressreport</span></code>.
+* <code class="docutils literal notranslate"><span class="pre">doe_other</span></code> and <code class="docutils literal notranslate"><span class="pre">doe_appropriateness_data_management_plan</span></code> fields to the
+<code class="docutils literal notranslate"><span class="pre">proposalReviews</span></code> schema, so that the prompts a_proprev now writes validate.
+* <code class="docutils literal notranslate"><span class="pre">a_expense</span></code> and <code class="docutils literal notranslate"><span class="pre">a_presentation</span></code> now itemize breakfast, lunch, dinner and
+incidentals for every day of a trip, from the begin date to the end date.  Each
+amount is drawn uniformly from the mean rate for that meal plus or minus 20%, so
+meals that were not taken or were paid for by someone else can simply be deleted.
+* <code class="docutils literal notranslate"><span class="pre">--no-meals</span></code> option to <code class="docutils literal notranslate"><span class="pre">a_expense</span></code> and <code class="docutils literal notranslate"><span class="pre">a_presentation</span></code>, which leaves the
+meals off.  The meals are added by default.
+* <code class="docutils literal notranslate"><span class="pre">--seed</span></code> option to <code class="docutils literal notranslate"><span class="pre">a_expense</span></code> and <code class="docutils literal notranslate"><span class="pre">a_presentation</span></code>, which fixes the meal
+amounts.  Used for testing.
+* <code class="docutils literal notranslate"><span class="pre">doe_appropriateness_data_management_plan</span></code> and <code class="docutils literal notranslate"><span class="pre">doe_other</span></code> to the exemplar DOE
+proposal review, so the new sections of the report are covered by the tests.
+* <code class="docutils literal notranslate"><span class="pre">meals-log</span></code> builder, which fills the UCSB daily meals log with the meals left on
+a travel expense.  <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">build</span> <span class="pre">meals-log</span></code> builds the expenses of the
+<code class="docutils literal notranslate"><span class="pre">default_user_id</span></code> that have still to be submitted, <code class="docutils literal notranslate"><span class="pre">--people</span> <span class="pre">&lt;person&gt;</span></code> builds
+for somebody else, and <code class="docutils literal notranslate"><span class="pre">--kwargs</span> <span class="pre">_id:&lt;id&gt;</span></code> builds one named expense whatever its
+status and whoever its payee.  One form is written per expense that has meals on
+it, and a trip longer than the 19 rows the form carries is written over as many
+copies as it needs.
+* <code class="docutils literal notranslate"><span class="pre">ucsb-meals-log.pdf</span></code>, the empty form, to the templates folder.  It is a fillable
+AcroForm, so the builder sets the field values rather than rendering a template,
+and the form the university issued is passed through untouched.
+* <code class="docutils literal notranslate"><span class="pre">pypdf</span></code> to the requirements, used to fill the form.</p>
+<p><strong>Changed:</strong></p>
+<ul class="simple">
+<li><p>Update template for new DOE proposals with new DOE requirements</p></li>
+<li><p>The mean dinner rate is now 42.50 USD and incidentals 5.00 USD, down from 55.00 and</p></li>
+</ul>
+<p>10.00.  The four means now sum to 84.50, which keeps a day inside the 92 USD limit
+about nine times in ten.
+* Database directory and file paths in <code class="docutils literal notranslate"><span class="pre">tools.dbdirname</span></code>, <code class="docutils literal notranslate"><span class="pre">tools.dbpathname</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fsclient.py</span></code>, <code class="docutils literal notranslate"><span class="pre">mongoclient.py</span></code> and <code class="docutils literal notranslate"><span class="pre">database.xsh</span></code> are now composed with
+<code class="docutils literal notranslate"><span class="pre">pathlib.Path</span></code> instead of <code class="docutils literal notranslate"><span class="pre">os.path</span></code> string joins.</p>
+<p><strong>Fixed:</strong></p>
+<ul class="simple">
+<li><p>The expected <code class="docutils literal notranslate"><span class="pre">a_proprev</span></code> output is compared again.  It sat in</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">tests/outputs/helper/proposalReviews.yml</span></code>, where the test never looked, so it
+went stale and the helper had no output coverage.  Moved to
+<code class="docutils literal notranslate"><span class="pre">tests/outputs/a_proprev/proposalReviews.yaml</span></code>, the name the test builds from the
+helper name and the extension the helper writes, and refreshed to the current output.
+* Stop ANSI colors being passed when Gooey is being invoked
+* The proposal review report now prints the reviewer’s answers on the data management
+and sharing plan and their other comments.  <code class="docutils literal notranslate"><span class="pre">a_proprev</span></code> has been prompting for both
+since the DOE prompt update, but <code class="docutils literal notranslate"><span class="pre">propreport.txt</span></code> never rendered them, so the
+answers were collected and silently dropped.  Reviews written before those fields
+existed are read with a default, and the NSF report is unchanged.
+* The expected <code class="docutils literal notranslate"><span class="pre">a_proprev</span></code> output now carries the two DOE fields that were added to
+the exemplar proposal review.  The fixture is a snapshot of the whole
+<code class="docutils literal notranslate"><span class="pre">proposalReviews</span></code> collection, so adding a field to any document in it changes the
+file, and the two changes were written against a <code class="docutils literal notranslate"><span class="pre">main</span></code> that did not yet have the
+other.
+* <code class="docutils literal notranslate"><span class="pre">OSError:</span> <span class="pre">[Errno</span> <span class="pre">22]</span> <span class="pre">Invalid</span> <span class="pre">argument</span></code> when dumping collections on Windows under
+python 3.14.  A posix-style <code class="docutils literal notranslate"><span class="pre">url</span></code> or <code class="docutils literal notranslate"><span class="pre">path</span></code> in <code class="docutils literal notranslate"><span class="pre">regolithrc.json</span></code> was joined as a
+string, producing a filename such as <code class="docutils literal notranslate"><span class="pre">..\../rg-db-private/db\people.yml</span></code> that mixes
+<code class="docutils literal notranslate"><span class="pre">/</span></code> and <code class="docutils literal notranslate"><span class="pre">\</span></code> separators.</p>
+</section>
+<section id="id2">
+<h2>0.10.0<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><strong>Added:</strong></p>
+<ul class="simple">
+<li><p>article synopsis and professional summary added to grant-report citation list</p></li>
+<li><p>acknowledgement statement added to grant-report citation list</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l_talks</span></code> lister, which shows each talk beside the presentations it was given at,</p></li>
+</ul>
+<p>filtered by id, description, presenter or year.
+* <code class="docutils literal notranslate"><span class="pre">l_slides</span></code> lister, which shows each deck of slides and how many slides it holds,
+filtered by id, tag or the title of a slide it contains.
+* ‘prettier’ and ‘docformatter’ added to .pre-commit-configs.yml
+* PyPI/Github full-release nd conda-forge release checklist added.
+* Add command line utility to Github Repos metadata extractor to build <cite>releaselist</cite>
+* Add test output for releaselist.
+* <code class="docutils literal notranslate"><span class="pre">format_affiliation</span></code> in <code class="docutils literal notranslate"><span class="pre">tools.py</span></code>, which renders the affiliation returned by
+<code class="docutils literal notranslate"><span class="pre">get_person_affiliation</span></code> as one line of text in a full, short or institution style.
+* <code class="docutils literal notranslate"><span class="pre">--kwargs</span> <span class="pre">presentation:&lt;id&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">--kwargs</span> <span class="pre">talk:&lt;id&gt;</span></code> on the presentation builder,
+to build one presentation, or every presentation of one talk, rather than all of them.
+* student response rate to annual activity columbia template
+* Added Python 3.14 support
+* <code class="docutils literal notranslate"><span class="pre">get_person_affiliation</span></code> tool returning a person’s canonical name and affiliation as a flat dict, with <code class="docutils literal notranslate"><span class="pre">missing_fields</span></code> and the <code class="docutils literal notranslate"><span class="pre">MISSING_INFO</span></code> placeholder for unresolved information
+* <code class="docutils literal notranslate"><span class="pre">talks</span></code> and <code class="docutils literal notranslate"><span class="pre">slides</span></code> schemas and exemplars, describing reusable talks assembled
+from decks of slides, together with the <code class="docutils literal notranslate"><span class="pre">SLIDE_TYPES</span></code> allowed list.
+* Add Github repository extractor
+* Add software-exemplar in exemplar.json.
+* article synopsis and professional summary added to grant-report citation list
+* acknowledgement statement added to grant-report citation list
+* subtitle added to schemas and exemplars
+* Add <cite>ReleaseListBuilder</cite> functionality, filter criteria
+* Ability to print a prior-support statement as part of the grant-report.
+* <code class="docutils literal notranslate"><span class="pre">presentation</span></code> builder, which renders a beamer document for each presentation that
+names a talk, gathering the slides from the decks the talk lists under its topics.
+* <code class="docutils literal notranslate"><span class="pre">question</span></code> and <code class="docutils literal notranslate"><span class="pre">answers</span></code> fields on a slide, used by the cork slide types.</p>
+<p><strong>Changed:</strong></p>
+<ul class="simple">
+<li><p>CV and resume now differentiates current and past projects.</p></li>
+<li><p>Better printing of results from prums in grant report builder</p></li>
+<li><p>a_presentation helper now adds new fields needed for new way of building talks</p></li>
+<li><p>Modified the prum adder so that by default it creates a less bloated prum</p></li>
+<li><p>Progress lister tweaked to be more easily readable</p></li>
+<li><p>The help of <code class="docutils literal notranslate"><span class="pre">--kwargs</span></code> now names the options each builder accepts, so that they can</p></li>
+</ul>
+<p>be found from the command line.
+* Brought up to latest scikit-package standards
+* defaults for adding presentations is no-cal and no-repo.  These will be created if selected as –cal and –repo on the command line
+* The presentation builder credits the authors of the presentation, falling back to the
+authorlist of the talk, rather than reading the talk alone.</p>
+<p><strong>Fixed:</strong></p>
+<ul class="simple">
+<li><p>spacing in names in citations in grant-reports</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l_talks</span></code> and <code class="docutils literal notranslate"><span class="pre">l_slides</span></code> now say when the collection is empty, rather than telling</p></li>
+</ul>
+<p>the reader to loosen filters they may not have set.
+* errors introduced by auto linting that broke the eallowed validator in cerberus
+* Repo structure modified to the new diffpy (cookiecutter) standard
+* Formatting of reimbursed amounts in reimbursement lister
+* Support <code class="docutils literal notranslate"><span class="pre">scikit-package</span></code> Level 5 standard (<a class="reference external" href="https://scikit-package.github.io/scikit-package/">https://scikit-package.github.io/scikit-package/</a>).
+* Added presenter and talk_id to the presentations schema
+* Tests no longer load an interactive matplotlib backend, so the suite passes
+locally without setting <code class="docutils literal notranslate"><span class="pre">MPLBACKEND=Agg</span></code> by hand.
+* Strip inputs of leading and trailing whitespace
+* <code class="docutils literal notranslate"><span class="pre">get_person_affiliation</span></code> no longer takes an employment entry marked <code class="docutils literal notranslate"><span class="pre">not_in_cv</span></code>,
+such as an editorship held alongside a post, as a person’s affiliation.
+* The institute line of a talk no longer runs <code class="docutils literal notranslate"><span class="pre">\small</span></code> into the text of a single
+affiliation, which made an undefined control sequence.
+* spacing in names in citations in grant-reports
+* Helpful error message when grant is not found in grant report builder
+* Better formatting and ordering of finished todos when <cite>–stati finished</cite> is supplied
+* The general key-value lister can now saerch for booleans when True or False are entered in the CLI.</p>
+<p><strong>Removed:</strong></p>
+<ul class="simple">
+<li><p>Python 3.11 support</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>0.9.1<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p><strong>Fixed:</strong></p>
 <ul class="simple">
 <li><p>incorrectly named test for fs_to_mongo</p></li>
@@ -99,8 +253,8 @@
 <li><p>change name and then fix tests for function that formats awards and honors</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>0.9.0<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id4">
+<h2>0.9.0<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p><strong>Added:</strong></p>
 <ul class="simple">
 <li><p>new helper_connect app added that will connect the databases then return back a prompt to input helper commands for
@@ -215,7 +369,7 @@ and ignore variables paths that have proven to be unstable</p></li>
 </div></blockquote>
 <ul class="simple">
 <li><dl class="simple">
-<dt>Standardized CLI option names by replacing the underscore with a hyphen in the</dt><dd><p>following: –end_date, –<a href="#id3"><span class="problematic" id="id4">begin_</span></a>-date, –submitted_date, –no_cal, –due_date,
+<dt>Standardized CLI option names by replacing the underscore with a hyphen in the</dt><dd><p>following: –end_date, –<a href="#id5"><span class="problematic" id="id6">begin_</span></a>-date, –submitted_date, –no_cal, –due_date,
 –group_members, –other_agencies, –months_academic, –months_summer,
 –assigned_to, –assigned_by, –loc_inst, –kv_filter, –return_fields,
 –helper_help, –school_aka, –school_name, –school-id, –dept_aka, –dept_name,
@@ -524,7 +678,7 @@ if running on windows, rather than <code class="docutils literal notranslate"><s
 </ul>
 <p><strong>Changed:</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">open</span></code> uses explict ‘utf-8’ bindings (for windows users)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">open</span></code> uses explicit ‘utf-8’ bindings (for windows users)</p></li>
 <li><p>Allow education to be ongoing</p></li>
 <li><p>Allow begin and end years for service</p></li>
 <li><p>Make employment optional</p></li>
@@ -622,7 +776,7 @@ present)</p></li>
 <li><p>Error in <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> which caused builders to not be found</p></li>
 <li><p>Error in <code class="docutils literal notranslate"><span class="pre">BaseBuilder</span></code> which caused it to look in the wrong spot for
 templates</p></li>
-<li><p>Fixed bug in grad builder when the total wieght is zero.</p></li>
+<li><p>Fixed bug in grad builder when the total weight is zero.</p></li>
 <li><p>Actually use <code class="docutils literal notranslate"><span class="pre">ChainedDB</span></code> when working with the DBs</p></li>
 <li><p>Error in <code class="docutils literal notranslate"><span class="pre">ChainedDB</span></code> which caused bad keys to return with <code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
 </ul>
@@ -645,7 +799,7 @@ templates</p></li>
 </ul>
 <p><strong>Changed:</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">CVBuilder</span></code> and <code class="docutils literal notranslate"><span class="pre">ResumeBuilder</span></code> builders now inheret from <code class="docutils literal notranslate"><span class="pre">LatexBuilderBase</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CVBuilder</span></code> and <code class="docutils literal notranslate"><span class="pre">ResumeBuilder</span></code> builders now inherit from <code class="docutils literal notranslate"><span class="pre">LatexBuilderBase</span></code></p></li>
 </ul>
 <p><strong>Fixed:</strong></p>
 <ul class="simple">
@@ -751,12 +905,15 @@ Each collection can be in either JSON or YAML.</p></li>
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="license.html" class="btn btn-neutral float-left" title="License" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="commands/index.html" class="btn btn-neutral float-right" title="Regolith Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

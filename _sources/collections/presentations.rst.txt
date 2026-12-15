@@ -18,11 +18,13 @@ The following lists key names mapped to its type and meaning for each entry.
 :end_day: integer, optional
 :end_month: ['string', 'integer'], optional
 :end_year: integer, year the conference or trip ends, optional
+:hide: boolean, Whether the presentation should be hidden in the presentation list, optional
 :institution: string, institution where thepresentation will be made, if applicable., optional
 :location: string, city and {state or country} of meeting, optional
 :meeting_name: string, full name of the conference or meeting.  If it is a departmental seminar or colloquium, write Seminaror Colloquium and fill in department and institution fields, optional
 :notes: ['list', 'string'], any reminder or memory aid about anything, optional
 :presentation_url: string, the url to the presentation on Google slides, GitHub or wherever, optional
+:presenter: string, The _id or name of the person making the presentation, optional
 :project: ['string', 'list'], project or list of projects that this presentation is associated with.  Should be discoverable in projects collection, optional
 :status: string, Is the application in prep or submitted, was the invitation accepted or declined, was the trip cancelled?, required
 
@@ -33,6 +35,8 @@ The following lists key names mapped to its type and meaning for each entry.
 		* declined
 		* cancelled
 		* postponed
+:subtitle: string, subtitle of the presentation, optional
+:talk_id: string, The id of the talk that will be presented, optional
 :title: string, title of the presentation, required
 :type: string, type of presentation, required
 
@@ -71,8 +75,8 @@ YAML Example
 	    - what a week!
 	  project: 18kj_conservation
 	  status: accepted
-	  title: Nanostructure challenges and successes from 16th Century warships to 21st
-	    Century energy
+	  title: Nanostructure challenges and successes from 16th Century warships to 
+	    21st Century energy
 	  type: colloquium
 	  webinar: true
 	18sb_nslsii:
@@ -92,8 +96,10 @@ YAML Example
 	  notes:
 	    - We hope the weather will be sunny
 	    - if the weather is nice we will go to the beach
+	  presenter: sbillinge
 	  project: 18sob_clustermining
 	  status: accepted
+	  talk_id: 30-graphite-rock
 	  title: 'ClusterMining: extracting core structures of metallic nanoparticles from
 	    the atomic pair distribution function'
 	  type: poster
@@ -106,6 +112,7 @@ YAML Example
 	  begin_month: 5
 	  begin_year: 2018
 	  department: apam
+	  hide: false
 	  institution: columbiau
 	  location: Upton NY
 	  meeting_name: Meeting to check flexibility on dates
@@ -115,6 +122,7 @@ YAML Example
 	  presentation_url: http://github.com/blob/my_talk.pdf
 	  project: 18sob_clustermining
 	  status: accepted
+	  subtitle: Throwing the baby out with the bathwater
 	  title: Graphitic Dephenestration
 	  type: award
 	  webinar: false
@@ -168,8 +176,10 @@ JSON/Mongo Example
 	        "We hope the weather will be sunny",
 	        "if the weather is nice we will go to the beach"
 	    ],
+	    "presenter": "sbillinge",
 	    "project": "18sob_clustermining",
 	    "status": "accepted",
+	    "talk_id": "30-graphite-rock",
 	    "title": "ClusterMining: extracting core structures of metallic nanoparticles from the atomic pair distribution function",
 	    "type": "poster"
 	}
@@ -184,6 +194,7 @@ JSON/Mongo Example
 	    "begin_month": 5,
 	    "begin_year": 2018,
 	    "department": "apam",
+	    "hide": false,
 	    "institution": "columbiau",
 	    "location": "Upton NY",
 	    "meeting_name": "Meeting to check flexibility on dates",
@@ -194,6 +205,7 @@ JSON/Mongo Example
 	    "presentation_url": "http://github.com/blob/my_talk.pdf",
 	    "project": "18sob_clustermining",
 	    "status": "accepted",
+	    "subtitle": "Throwing the baby out with the bathwater",
 	    "title": "Graphitic Dephenestration",
 	    "type": "award",
 	    "webinar": false

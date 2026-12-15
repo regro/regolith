@@ -7,17 +7,20 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>helper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/commands/helper.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -57,7 +63,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Regolith Commands</a><ul class="current">
@@ -68,6 +79,7 @@
 <li class="toctree-l2"><a class="reference internal" href="deploy.html">deploy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="email.html">email</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fs-to-mongo.html">fs-to-mongo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gh-extractor.html">gh-extractor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="grade.html">grade</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">helper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ingest.html">ingest</a></li>
@@ -101,6 +113,7 @@
           <li class="breadcrumb-item"><a href="index.html">Regolith Commands</a></li>
       <li class="breadcrumb-item active">helper</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/commands/helper.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -110,10 +123,25 @@
              
   <section id="helper">
 <h1>helper<a class="headerlink" href="#helper" title="Link to this heading"></a></h1>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>usage:<span class="w"> </span>regolith<span class="w"> </span>helper<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>usage:<span class="w"> </span>regolith<span class="w"> </span>helper<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span>helper_target
+
+positional<span class="w"> </span>arguments:
+<span class="w">  </span>helper_target<span class="w">  </span>helper<span class="w"> </span>target<span class="w"> </span>to<span class="w"> </span>run.<span class="w"> </span>Currently<span class="w"> </span>valid<span class="w"> </span>targets<span class="w"> </span>are:
+<span class="w">                 </span><span class="o">[</span><span class="s1">'l-abstract'</span>,<span class="w"> </span><span class="s1">'l-contacts'</span>,<span class="w"> </span><span class="s1">'l-currentappointments'</span>,
+<span class="w">                 </span><span class="s1">'l-grants'</span>,<span class="w"> </span><span class="s1">'l-hiringplan'</span>,<span class="w"> </span><span class="s1">'l-mcgoals'</span>,<span class="w"> </span><span class="s1">'l-mcprojects'</span>,
+<span class="w">                 </span><span class="s1">'l-members'</span>,<span class="w"> </span><span class="s1">'l-milestones'</span>,<span class="w"> </span><span class="s1">'l-person'</span>,<span class="w"> </span><span class="s1">'l-progress'</span>,
+<span class="w">                 </span><span class="s1">'l-projecta'</span>,<span class="w"> </span><span class="s1">'l-proposals'</span>,<span class="w"> </span><span class="s1">'l-reimbstatus'</span>,<span class="w"> </span><span class="s1">'l-slides'</span>,
+<span class="w">                 </span><span class="s1">'l-talks'</span>,<span class="w"> </span><span class="s1">'l-todo'</span>,<span class="w"> </span><span class="s1">'attestations'</span>,<span class="w"> </span><span class="s1">'lister'</span>,
+<span class="w">                 </span><span class="s1">'makeappointments'</span>,<span class="w"> </span><span class="s1">'v-meetings'</span>,<span class="w"> </span><span class="s1">'a-expense'</span>,<span class="w"> </span><span class="s1">'a-grant'</span>,
+<span class="w">                 </span><span class="s1">'a-grppub-readlist'</span>,<span class="w"> </span><span class="s1">'a-manurev'</span>,<span class="w"> </span><span class="s1">'a-mcproject'</span>,<span class="w"> </span><span class="s1">'a-person'</span>,
+<span class="w">                 </span><span class="s1">'a-presentation'</span>,<span class="w"> </span><span class="s1">'a-projectum'</span>,<span class="w"> </span><span class="s1">'a-proposal'</span>,<span class="w"> </span><span class="s1">'a-proprev'</span>,
+<span class="w">                 </span><span class="s1">'a-service'</span>,<span class="w"> </span><span class="s1">'a-todo'</span>,<span class="w"> </span><span class="s1">'f-mcproject'</span>,<span class="w"> </span><span class="s1">'f-prum'</span>,<span class="w"> </span><span class="s1">'f-todo'</span>,
+<span class="w">                 </span><span class="s1">'u-appointments'</span>,<span class="w"> </span><span class="s1">'u-contact'</span>,<span class="w"> </span><span class="s1">'u-grant'</span>,<span class="w"> </span><span class="s1">'u-institution'</span>,
+<span class="w">                 </span><span class="s1">'u-logurl'</span>,<span class="w"> </span><span class="s1">'u-mcproject'</span>,<span class="w"> </span><span class="s1">'u-mcsync'</span>,<span class="w"> </span><span class="s1">'u-milestone'</span>,
+<span class="w">                 </span><span class="s1">'u-person'</span>,<span class="w"> </span><span class="s1">'u-proposal'</span>,<span class="w"> </span><span class="s1">'u-service-uuids'</span>,<span class="w"> </span><span class="s1">'u-todo'</span><span class="o">]</span>
 
 options:
-<span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">  </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
+<span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">     </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
 </pre></div>
 </div>
 </section>
@@ -129,7 +157,7 @@ options:
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

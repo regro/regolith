@@ -31,7 +31,8 @@ YAML Example
 	  department: Mechanical Engineering
 	  email: <b>scopatz</b> <i>(AT)</i> <b>cec.sc.edu</b>
 	  institution: University of South Carolina
-	  mission_statement: We are committed to open and accessible research tools and methods.
+	  mission_statement: We are committed to open and accessible research tools and 
+	    methods.
 	  name: ERGS
 	  pi_name: Anthony Scopatz
 	  projects: ERGS is involved in a large number of computational projects.

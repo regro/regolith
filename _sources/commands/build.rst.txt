@@ -5,13 +5,13 @@ build
 
 	usage: regolith build [-h] [--no-pdf] [--from FROM_DATE] [--to TO_DATE]
 	                      [--grants GRANTS [GRANTS ...]]
-	                      [--people PEOPLE [PEOPLE ...]]
+	                      [--people PEOPLE [PEOPLE ...]] [--all]
 	                      [--kwargs KWARGS [KWARGS ...]]
 	                      build_targets [build_targets ...]
 
 	positional arguments:
 	  build_targets         targets to build. Currently valid targets are: 
-	                        ['annual-activity', 'beamplan', 'current-pending', 'cv', 'figure', 'formalletter', 'grade', 'grades', 'grant-report', 'html', 'internalhtml', 'postdocad', 'preslist', 'publist', 'reading-lists', 'reimb', 'recent-collabs', 'resume', 'review-man', 'review-prop']
+	                        ['annual-activity', 'beamplan', 'current-pending', 'cv', 'figure', 'formalletter', 'grade', 'grades', 'grant-report', 'html', 'internalhtml', 'mission-control', 'meals-log', 'postdocad', 'presentation', 'preslist', 'publist', 'releaselist', 'reading-lists', 'reimb', 'recent-collabs', 'resume', 'review-man', 'review-prop', 'synergistic-activities']
 
 	options:
 	  -h, --help            show this help message and exit
@@ -22,6 +22,7 @@ build
 	                        specify a grant or a space-separated list of grants so items are built only if associated with this(these) grant(s)
 	  --people PEOPLE [PEOPLE ...]
 	                        specify a person or a space-separated list of people such that the build will be for only those people
+	  --all                 build everything the target has, rather than the part of it that is current.  Several builders leave out what has finished or whoever has left the group; this is how to ask for the rest.  It reads the same way as --all on the listers
 	  --kwargs KWARGS [KWARGS ...]
-	                        pass a specific command to build a specific task if it exists
+	                        pass an option to the builder as key:value, for the builders that take one. The presentation builder takes presentation:<id>, to build that one presentation, or talk:<id>, to build every presentation of that talk. The publist builder takes facility:<name>, to build the publications from that facility. The synergistic-activities builder takes uuid:<uuid> once for each activity, in the order they appear
 

@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helpers.l_membershelper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helpers/l_membershelper.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,38 +99,42 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helpers.l_membershelper</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Helper for listing group members.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Helper for listing group members."""</span>
 
-<span class="kn">from</span> <span class="nn">regolith.dates</span> <span class="kn">import</span> <span class="n">get_dates</span><span class="p">,</span> <span class="n">is_current</span>
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers.basehelper</span> <span class="kn">import</span> <span class="n">SoutHelperBase</span>
-<span class="kn">from</span> <span class="nn">regolith.sorters</span> <span class="kn">import</span> <span class="n">position_key</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_dates</span><span class="p">,</span> <span class="n">is_current</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helpers.basehelper</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoutHelperBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.sorters</span><span class="w"> </span><span class="kn">import</span> <span class="n">position_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">all_docs_from_collection</span><span class="p">,</span>
     <span class="n">collection_str</span><span class="p">,</span>
     <span class="n">fuzzy_retrieval</span><span class="p">,</span>
     <span class="n">get_pi_id</span><span class="p">,</span>
     <span class="n">key_value_pair_filter</span><span class="p">,</span>
+    <span class="n">strip_str</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">&quot;people&quot;</span>
-<span class="n">HELPER_TARGET</span> <span class="o">=</span> <span class="s2">&quot;l_members&quot;</span>
-<span class="n">ALLOWED_STATI</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;proposed&quot;</span><span class="p">,</span> <span class="s2">&quot;started&quot;</span><span class="p">,</span> <span class="s2">&quot;finished&quot;</span><span class="p">,</span> <span class="s2">&quot;back_burner&quot;</span><span class="p">,</span> <span class="s2">&quot;paused&quot;</span><span class="p">,</span> <span class="s2">&quot;cancelled&quot;</span><span class="p">]</span>
+<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">"people"</span>
+<span class="n">HELPER_TARGET</span> <span class="o">=</span> <span class="s2">"l-members"</span>
+<span class="n">ALLOWED_STATI</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"proposed"</span><span class="p">,</span> <span class="s2">"started"</span><span class="p">,</span> <span class="s2">"finished"</span><span class="p">,</span> <span class="s2">"back_burner"</span><span class="p">,</span> <span class="s2">"paused"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="subparser">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_membershelper.subparser">[docs]</a>
-<span class="k">def</span> <span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-c&quot;</span><span class="p">,</span> <span class="s2">&quot;--current&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;get only current group members &quot;</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-p&quot;</span><span class="p">,</span> <span class="s2">&quot;--prior&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;get only former group members &quot;</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-v&quot;</span><span class="p">,</span> <span class="s2">&quot;--verbose&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;increase verbosity of output&quot;</span><span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-f&quot;</span><span class="p">,</span> <span class="s2">&quot;--filter&quot;</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Search this collection by giving key element pairs&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"--current"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"get only current group members "</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-p"</span><span class="p">,</span> <span class="s2">"--prior"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"get only former group members "</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-v"</span><span class="p">,</span> <span class="s2">"--verbose"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"increase verbosity of output"</span><span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-k&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--keys&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Specify what keys to return values from when running &quot;</span>
-        <span class="s2">&quot;--filter. If no argument is given the default is just the id.&quot;</span><span class="p">,</span>
+        <span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"--filter"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Search this collection by giving key element pairs"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-k"</span><span class="p">,</span>
+        <span class="s2">"--keys"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Specify what keys to return values from when running "</span>
+        <span class="s2">"--filter. If no argument is given the default is just the id."</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">subpi</span></div>
@@ -128,70 +143,70 @@
 
 <div class="viewcode-block" id="MembersListerHelper">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_membershelper.MembersListerHelper">[docs]</a>
-<span class="k">class</span> <span class="nc">MembersListerHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for listing group members.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MembersListerHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper for listing group members."""</span>
 
     <span class="c1"># btype must be the same as helper target in helper.py</span>
     <span class="n">btype</span> <span class="o">=</span> <span class="n">HELPER_TARGET</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;institutions&quot;</span><span class="p">,</span> <span class="s2">&quot;groups&quot;</span><span class="p">]</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"institutions"</span><span class="p">,</span> <span class="s2">"groups"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="MembersListerHelper.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_membershelper.MembersListerHelper.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
-        <span class="k">if</span> <span class="s2">&quot;groups&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"groups"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">pi_id</span> <span class="o">=</span> <span class="n">get_pi_id</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span>
-        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">colls</span> <span class="o">=</span> <span class="p">[</span>
             <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">collname</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span> <span class="k">for</span> <span class="n">collname</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span>
         <span class="p">]</span>
         <span class="k">for</span> <span class="n">db</span><span class="p">,</span> <span class="n">coll</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">,</span> <span class="n">colls</span><span class="p">):</span>
             <span class="n">gtx</span><span class="p">[</span><span class="n">db</span><span class="p">]</span> <span class="o">=</span> <span class="n">coll</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="MembersListerHelper.sout">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_membershelper.MembersListerHelper.sout">[docs]</a>
-    <span class="k">def</span> <span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">filter</span><span class="p">:</span>
-            <span class="n">collection</span> <span class="o">=</span> <span class="n">key_value_pair_filter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">],</span> <span class="n">rc</span><span class="o">.</span><span class="n">filter</span><span class="p">)</span>
+            <span class="n">collection</span> <span class="o">=</span> <span class="n">key_value_pair_filter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">],</span> <span class="n">rc</span><span class="o">.</span><span class="n">filter</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">collection</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]</span>
+            <span class="n">collection</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span>
         <span class="n">people</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">group</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;groups&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">,</span> <span class="s2">&quot;aka&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="n">rc</span><span class="o">.</span><span class="n">groupname</span><span class="p">)</span>
-        <span class="n">group_id</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">)</span>
+        <span class="n">group</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"groups"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"_id"</span><span class="p">,</span> <span class="s2">"aka"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">],</span> <span class="n">rc</span><span class="o">.</span><span class="n">groupname</span><span class="p">)</span>
+        <span class="n">group_id</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">filter</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
                 <span class="n">results</span> <span class="o">=</span> <span class="n">collection_str</span><span class="p">(</span><span class="n">collection</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">keys</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
                 <span class="k">return</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">collection</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span>
-                        <span class="s2">&quot;</span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2"> | group_id: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                            <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;position&quot;</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">)</span>
+                        <span class="s2">"</span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2"> | group_id: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                            <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"position"</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">)</span>
                         <span class="p">)</span>
                     <span class="p">)</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    orcid: </span><span class="si">{}</span><span class="s2"> | github_id: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;orcid_id&quot;</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;github_id&quot;</span><span class="p">)))</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"    orcid: </span><span class="si">{}</span><span class="s2"> | github_id: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"orcid_id"</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"github_id"</span><span class="p">)))</span>
                 <span class="k">pass</span>
             <span class="c1"># code to print verbosely on filtering</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">filter</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]:</span>
+            <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]:</span>
                 <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">current</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;active&quot;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"active"</span><span class="p">):</span>
                         <span class="k">continue</span>
                     <span class="n">people</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">rc</span><span class="o">.</span><span class="n">prior</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;active&quot;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"active"</span><span class="p">):</span>
                         <span class="k">continue</span>
                     <span class="n">people</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
@@ -199,61 +214,62 @@
 
         <span class="n">cleaned_people</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">people</span><span class="p">:</span>
-            <span class="n">not_current_positions</span> <span class="o">=</span> <span class="p">[</span><span class="n">emp</span> <span class="k">for</span> <span class="n">emp</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;employment&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_current</span><span class="p">(</span><span class="n">emp</span><span class="p">)]</span>
-            <span class="n">not_current_positions</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="s2">&quot;end_date&quot;</span><span class="p">])</span>
-            <span class="n">current_positions</span> <span class="o">=</span> <span class="p">[</span><span class="n">emp</span> <span class="k">for</span> <span class="n">emp</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;employment&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_current</span><span class="p">(</span><span class="n">emp</span><span class="p">)]</span>
-            <span class="n">current_positions</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="s2">&quot;begin_date&quot;</span><span class="p">])</span>
+            <span class="n">not_current_positions</span> <span class="o">=</span> <span class="p">[</span><span class="n">emp</span> <span class="k">for</span> <span class="n">emp</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"employment"</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_current</span><span class="p">(</span><span class="n">emp</span><span class="p">)]</span>
+            <span class="n">not_current_positions</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="s2">"end_date"</span><span class="p">])</span>
+            <span class="n">current_positions</span> <span class="o">=</span> <span class="p">[</span><span class="n">emp</span> <span class="k">for</span> <span class="n">emp</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"employment"</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_current</span><span class="p">(</span><span class="n">emp</span><span class="p">)]</span>
+            <span class="n">current_positions</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">get_dates</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="s2">"begin_date"</span><span class="p">])</span>
             <span class="n">positions</span> <span class="o">=</span> <span class="n">not_current_positions</span> <span class="o">+</span> <span class="n">current_positions</span>
             <span class="n">position_keys</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">position_key</span><span class="p">(</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span> <span class="k">if</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;group&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">group_id</span>
+                <span class="n">position_key</span><span class="p">(</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span> <span class="k">if</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"group"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="o">==</span> <span class="n">group_id</span>
             <span class="p">]</span>
             <span class="k">if</span> <span class="n">position_keys</span><span class="p">:</span>
-                <span class="n">person</span><span class="p">[</span><span class="s2">&quot;position_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">position_keys</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">person</span><span class="p">[</span><span class="s2">"position_key"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">position_keys</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">person</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">positions</span>
                 <span class="n">cleaned_people</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Person </span><span class="si">{</span><span class="n">person</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> has no positions in group </span><span class="si">{</span><span class="n">group_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="n">cleaned_people</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">k</span><span class="p">[</span><span class="s2">&quot;position_key&quot;</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Person </span><span class="si">{</span><span class="n">person</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2"> has no positions in group </span><span class="si">{</span><span class="n">group_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">cleaned_people</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">k</span><span class="p">[</span><span class="s2">"position_key"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">position_names</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;Undergrads&quot;</span><span class="p">,</span>
-            <span class="mf">2.5</span><span class="p">:</span> <span class="s2">&quot;Masters Students&quot;</span><span class="p">,</span>
-            <span class="mi">2</span><span class="p">:</span> <span class="s2">&quot;Visiting Students&quot;</span><span class="p">,</span>
-            <span class="mi">3</span><span class="p">:</span> <span class="s2">&quot;Graduate Students&quot;</span><span class="p">,</span>
-            <span class="mi">4</span><span class="p">:</span> <span class="s2">&quot;Post Docs&quot;</span><span class="p">,</span>
-            <span class="mi">5</span><span class="p">:</span> <span class="s2">&quot;Visitors&quot;</span><span class="p">,</span>
-            <span class="mi">8</span><span class="p">:</span> <span class="s2">&quot;Assistant Scientists&quot;</span><span class="p">,</span>
-            <span class="mi">9</span><span class="p">:</span> <span class="s2">&quot;Associate Scientists&quot;</span><span class="p">,</span>
-            <span class="mi">10</span><span class="p">:</span> <span class="s2">&quot;Scientists&quot;</span><span class="p">,</span>
-            <span class="mi">11</span><span class="p">:</span> <span class="s2">&quot;PI&quot;</span><span class="p">,</span>
+            <span class="mi">1</span><span class="p">:</span> <span class="s2">"Undergrads"</span><span class="p">,</span>
+            <span class="mf">2.5</span><span class="p">:</span> <span class="s2">"Masters Students"</span><span class="p">,</span>
+            <span class="mi">2</span><span class="p">:</span> <span class="s2">"Visiting Students"</span><span class="p">,</span>
+            <span class="mi">3</span><span class="p">:</span> <span class="s2">"Graduate Students"</span><span class="p">,</span>
+            <span class="mi">4</span><span class="p">:</span> <span class="s2">"Post Docs"</span><span class="p">,</span>
+            <span class="mi">5</span><span class="p">:</span> <span class="s2">"Visitors"</span><span class="p">,</span>
+            <span class="mi">8</span><span class="p">:</span> <span class="s2">"Assistant Scientists"</span><span class="p">,</span>
+            <span class="mi">9</span><span class="p">:</span> <span class="s2">"Associate Scientists"</span><span class="p">,</span>
+            <span class="mi">10</span><span class="p">:</span> <span class="s2">"Scientists"</span><span class="p">,</span>
+            <span class="mi">11</span><span class="p">:</span> <span class="s2">"PI"</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="n">accounting</span> <span class="o">=</span> <span class="mi">12</span>
         <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">cleaned_people</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;position_key&quot;</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">accounting</span><span class="p">:</span>
-                <span class="n">accounting</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;position_key&quot;</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    -- </span><span class="si">{</span><span class="n">position_names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">accounting</span><span class="p">,</span><span class="w"> </span><span class="n">position_names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span><span class="si">}</span><span class="s2"> --&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"position_key"</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">accounting</span><span class="p">:</span>
+                <span class="n">accounting</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"position_key"</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    -- </span><span class="si">{</span><span class="n">position_names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">accounting</span><span class="p">,</span><span class="w"> </span><span class="n">position_names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span><span class="si">}</span><span class="s2"> --"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;position&quot;</span><span class="p">)))</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    email: </span><span class="si">{}</span><span class="s2"> | group_id: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_id&quot;</span><span class="p">)))</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    github_id: </span><span class="si">{}</span><span class="s2"> | orcid: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;github_id&quot;</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;orcid_id&quot;</span><span class="p">)))</span>
-                <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"position"</span><span class="p">)))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"    email: </span><span class="si">{}</span><span class="s2"> | group_id: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">)))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"    github_id: </span><span class="si">{}</span><span class="s2"> | orcid: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"github_id"</span><span class="p">),</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"orcid_id"</span><span class="p">)))</span>
+                <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">person</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">]:</span>
                     <span class="k">if</span> <span class="n">is_current</span><span class="p">(</span><span class="n">position</span><span class="p">):</span>
                         <span class="n">inst</span> <span class="o">=</span> <span class="n">fuzzy_retrieval</span><span class="p">(</span>
-                            <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;institutions&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;aka&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;_id&quot;</span><span class="p">],</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;organization&quot;</span><span class="p">)</span>
+                            <span class="n">gtx</span><span class="p">[</span><span class="s2">"institutions"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"aka"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"_id"</span><span class="p">],</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"organization"</span><span class="p">)</span>
                         <span class="p">)</span>
                         <span class="k">if</span> <span class="n">inst</span><span class="p">:</span>
-                            <span class="n">instname</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)</span>
+                            <span class="n">instname</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: </span><span class="si">{</span><span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;organization&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> not in institutions collection&quot;</span><span class="p">)</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    current organization: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">instname</span><span class="p">))</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WARNING: </span><span class="si">{</span><span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'organization'</span><span class="p">)</span><span class="si">}</span><span class="s2"> not in institutions collection"</span><span class="p">)</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">"    current organization: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">instname</span><span class="p">))</span>
                         <span class="nb">print</span><span class="p">(</span>
-                            <span class="s2">&quot;    current position: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                                <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;full_position&quot;</span><span class="p">,</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;position&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>
+                            <span class="s2">"    current position: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                                <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"full_position"</span><span class="p">,</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"position"</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>
                             <span class="p">)</span>
                         <span class="p">)</span>
-                    <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;active&quot;</span><span class="p">):</span>
-                        <span class="k">if</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;group&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;bg&quot;</span><span class="p">:</span>
-                            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    billinge group position: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;position&quot;</span><span class="p">)))</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"active"</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"group"</span><span class="p">)</span> <span class="o">==</span> <span class="n">group_id</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">group</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'name'</span><span class="p">,</span><span class="w"> </span><span class="n">group_id</span><span class="p">)</span><span class="si">}</span><span class="s2"> position: </span><span class="si">{</span><span class="n">position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'position'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)))</span>
         <span class="k">return</span></div>
 </div>
 
@@ -266,7 +282,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -6,18 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Regolith &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=7ab3649f" />
+  <title>regolith documentation &mdash; Regolith - Academic group content management system</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/index.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=016a97bc"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=f539c95a"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=cca77546"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -48,6 +51,9 @@
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rc.html#user-configuration">User Configuration</a></li>
@@ -56,7 +62,12 @@
 <li class="toctree-l1"><a class="reference internal" href="collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="commands/index.html">Regolith Commands</a></li>
@@ -79,8 +90,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Regolith</li>
+      <li class="breadcrumb-item active">regolith documentation</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/index.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -92,10 +104,10 @@
 <script src="_static/unicodetiles.min.js"></script>
 <script src="_static/rg-dungeon.js"></script>
 <div style="text-align:center;">
-    <div id="game"><h1>welcome to the regolith docs</h1></div>
+   <div id="game"><h1>welcome to the regolith docs</h1></div>
 </div>
-<script type="text/javascript">initRgDungeon();</script><section id="regolith">
-<h1>Regolith<a class="headerlink" href="#regolith" title="Link to this heading"></a></h1>
+<script type="text/javascript">initRgDungeon();</script><section id="title">
+<h1>regolith documentation<a class="headerlink" href="#title" title="Link to this heading"></a></h1>
 <p>Regolith is a content management system for software &amp; research groups.
 Regolith creates and manages a database of people, publications, projects,
 proposals &amp; grants, courses, and more! From this database, regolith is then
@@ -107,9 +119,21 @@ able to:</p>
 </ul>
 <p>Databases may be file-based (JSON and YAML) or MongoDB-based.</p>
 <p>Regolith is developed as a <a class="reference external" href="https://regro.github.io/">regro project</a></p>
+<div class="line-block">
+<div class="line">Software version 0.0.1</div>
+<div class="line">Last updated December 15, 2026.</div>
+</div>
+<section id="authors">
+<h2>Authors<a class="headerlink" href="#authors" title="Link to this heading"></a></h2>
+<p>regolith was mostly written by Anthony Scopatz, with significant contributions
+from CJ Wright.  More recently development has been led By simon Billinge and
+regolith is currently developed by the Billinge Group
+and its community contributors.</p>
+<p>For a detailed list of contributors see
+<a class="reference external" href="https://github.com/regro/regolith/graphs/contributors">https://github.com/regro/regolith/graphs/contributors</a>.</p>
 </section>
 <section id="example-sites">
-<h1>Example Sites<a class="headerlink" href="#example-sites" title="Link to this heading"></a></h1>
+<h2>Example Sites<a class="headerlink" href="#example-sites" title="Link to this heading"></a></h2>
 <p>The following are some sample websites that are powered by regolith, even though
 building
 websites is just one of the many facets of this tool:</p>
@@ -119,9 +143,9 @@ websites is just one of the many facets of this tool:</p>
 </ol>
 </section>
 <section id="installation">
-<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
 <section id="make-your-first-database">
-<h2>1. Make your first database<a class="headerlink" href="#make-your-first-database" title="Link to this heading"></a></h2>
+<h3>1. Make your first database<a class="headerlink" href="#make-your-first-database" title="Link to this heading"></a></h3>
 <p>The quickest way to get started is to set up your first minimal database using a
 handy cookie cutter.  These instructions use the command line and assume you know
 how to use the terminal/cmd prompt, and that you know how to install software from
@@ -196,7 +220,7 @@ $<span class="w"> </span>ls
 </div>
 <p>or open a file
 browser such as windows explorer and check out what is in there.</p>
-<p>You will see a direcotry called <code class="code highlight bash docutils literal highlight-bash">db</code> and a file called <code class="code highlight bash docutils literal highlight-bash">regolithrc.json</code>.
+<p>You will see a directory called <code class="code highlight bash docutils literal highlight-bash">db</code> and a file called <code class="code highlight bash docutils literal highlight-bash">regolithrc.json</code>.
 All of the collections in your database are in the <code class="code highlight bash docutils literal highlight-bash">db</code> directory.  The
 <code class="code highlight bash docutils literal highlight-bash">regolithrc.json</code> contains a bunch of information that Regolith needs to run and do its business.</p>
 <p>You can use the Regolith program to do many things with, and to, your
@@ -205,7 +229,7 @@ database. But you must always run Regolith from a directory that contains a
 you can run Regolith from here, but first you have to install it….</p>
 </section>
 <section id="install-regolith">
-<h2>2. install Regolith<a class="headerlink" href="#install-regolith" title="Link to this heading"></a></h2>
+<h3>2. install Regolith<a class="headerlink" href="#install-regolith" title="Link to this heading"></a></h3>
 <p>Regolith packages are available from conda-forge and PyPI:</p>
 <p><strong>conda:</strong></p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>regolith
@@ -246,20 +270,20 @@ usage:<span class="w"> </span>regolith<span class="w"> </span>helper<span class=
 
 positional<span class="w"> </span>arguments:
 <span class="w">  </span>helper_target<span class="w">         </span>helper<span class="w"> </span>target<span class="w"> </span>to<span class="w"> </span>run.<span class="w"> </span>Currently<span class="w"> </span>valid<span class="w"> </span>targets<span class="w"> </span>are:
-<span class="w">                        </span><span class="o">[</span><span class="s1">&#39;a_expense&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_grppub_readlist&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_manurev&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;a_presentation&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_projectum&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_proposal&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;a_proprev&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;f_prum&#39;</span>,<span class="w"> </span><span class="s1">&#39;f_todo&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;l_abstract&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_contacts&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_grants&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_members&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;l_milestones&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_progress&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_projecta&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_todo&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;u_contact&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_institution&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_logurl&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;u_milestone&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;v_meetings&#39;</span>,<span class="w"> </span><span class="s1">&#39;lister&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;makeappointments&#39;</span><span class="o">]</span>
+<span class="w">                        </span><span class="o">[</span><span class="s1">'a_expense'</span>,<span class="w"> </span><span class="s1">'a_grppub_readlist'</span>,<span class="w"> </span><span class="s1">'a_manurev'</span>,
+<span class="w">                        </span><span class="s1">'a_presentation'</span>,<span class="w"> </span><span class="s1">'a_projectum'</span>,<span class="w"> </span><span class="s1">'a_proposal'</span>,
+<span class="w">                        </span><span class="s1">'a_proprev'</span>,<span class="w"> </span><span class="s1">'a_todo'</span>,<span class="w"> </span><span class="s1">'f_prum'</span>,<span class="w"> </span><span class="s1">'f_todo'</span>,
+<span class="w">                        </span><span class="s1">'l_abstract'</span>,<span class="w"> </span><span class="s1">'l_contacts'</span>,<span class="w"> </span><span class="s1">'l_grants'</span>,<span class="w"> </span><span class="s1">'l_members'</span>,
+<span class="w">                        </span><span class="s1">'l_milestones'</span>,<span class="w"> </span><span class="s1">'l_progress'</span>,<span class="w"> </span><span class="s1">'l_projecta'</span>,<span class="w"> </span><span class="s1">'l_todo'</span>,
+<span class="w">                        </span><span class="s1">'u_contact'</span>,<span class="w"> </span><span class="s1">'u_institution'</span>,<span class="w"> </span><span class="s1">'u_logurl'</span>,
+<span class="w">                        </span><span class="s1">'u_milestone'</span>,<span class="w"> </span><span class="s1">'u_todo'</span>,<span class="w"> </span><span class="s1">'v_meetings'</span>,<span class="w"> </span><span class="s1">'lister'</span>,
+<span class="w">                        </span><span class="s1">'makeappointments'</span><span class="o">]</span>
 
 optional<span class="w"> </span>arguments:
 <span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
 <span class="w">  </span>-s<span class="w"> </span>STATI<span class="w"> </span><span class="o">[</span>STATI<span class="w"> </span>...<span class="o">]</span>,<span class="w"> </span>--stati<span class="w"> </span>STATI<span class="w"> </span><span class="o">[</span>STATI<span class="w"> </span>...<span class="o">]</span>
-<span class="w">                        </span>Filter<span class="w"> </span>tasks<span class="w"> </span>with<span class="w"> </span>specific<span class="w"> </span>status<span class="w"> </span>from<span class="w"> </span><span class="o">[</span><span class="s1">&#39;started&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;finished&#39;</span>,<span class="w"> </span><span class="s1">&#39;cancelled&#39;</span>,<span class="w"> </span><span class="s1">&#39;paused&#39;</span><span class="o">]</span>.<span class="w"> </span>Default<span class="w"> </span>is
+<span class="w">                        </span>Filter<span class="w"> </span>tasks<span class="w"> </span>with<span class="w"> </span>specific<span class="w"> </span>status<span class="w"> </span>from<span class="w"> </span><span class="o">[</span><span class="s1">'started'</span>,
+<span class="w">                        </span><span class="s1">'finished'</span>,<span class="w"> </span><span class="s1">'cancelled'</span>,<span class="w"> </span><span class="s1">'paused'</span><span class="o">]</span>.<span class="w"> </span>Default<span class="w"> </span>is
 <span class="w">                        </span>started.
 <span class="w">  </span>--short<span class="w"> </span><span class="o">[</span>SHORT<span class="o">]</span><span class="w">       </span>Filter<span class="w"> </span>tasks<span class="w"> </span>with<span class="w"> </span>estimated<span class="w"> </span>duration<span class="w"> </span>&lt;<span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="w"> </span>mins,<span class="w"> </span>but
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span>a<span class="w"> </span>number<span class="w"> </span>is<span class="w"> </span>specified,<span class="w"> </span>the<span class="w"> </span>duration<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>filtered
@@ -278,8 +302,8 @@ optional<span class="w"> </span>arguments:
 <span class="w">                        </span>Default<span class="w"> </span>is<span class="w"> </span>today.
 <span class="w">  </span>-f<span class="w"> </span>FILTER<span class="w"> </span><span class="o">[</span>FILTER<span class="w"> </span>...<span class="o">]</span>,<span class="w"> </span>--filter<span class="w"> </span>FILTER<span class="w"> </span><span class="o">[</span>FILTER<span class="w"> </span>...<span class="o">]</span>
 <span class="w">                        </span>Search<span class="w"> </span>this<span class="w"> </span>collection<span class="w"> </span>by<span class="w"> </span>giving<span class="w"> </span>key<span class="w"> </span>element<span class="w"> </span>pairs.
-<span class="w">                        </span><span class="s1">&#39;-f description paper&#39;</span><span class="w"> </span>will<span class="w"> </span><span class="k">return</span><span class="w"> </span>tasks<span class="w"> </span>with
-<span class="w">                        </span>description<span class="w"> </span>containing<span class="w"> </span><span class="s1">&#39;paper&#39;</span>
+<span class="w">                        </span><span class="s1">'-f description paper'</span><span class="w"> </span>will<span class="w"> </span><span class="k">return</span><span class="w"> </span>tasks<span class="w"> </span>with
+<span class="w">                        </span>description<span class="w"> </span>containing<span class="w"> </span><span class="s1">'paper'</span>
 If<span class="w"> </span>the<span class="w"> </span>indices<span class="w"> </span>are<span class="w"> </span>far<span class="w"> </span>from<span class="w"> </span>being<span class="w"> </span><span class="k">in</span><span class="w"> </span>numerical<span class="w"> </span>order,<span class="w"> </span>please<span class="w"> </span>renumber<span class="w"> </span>them<span class="w"> </span>by<span class="w"> </span>running<span class="w"> </span>regolith<span class="w"> </span>helper<span class="w"> </span>u_todo<span class="w"> </span>-r
 <span class="o">(</span>index<span class="o">)</span><span class="w"> </span>action<span class="w"> </span><span class="o">(</span>days<span class="w"> </span>to<span class="w"> </span>due<span class="w"> </span>date<span class="p">|</span>importance<span class="p">|</span>expected<span class="w"> </span>duration<span class="w"> </span><span class="o">(</span>mins<span class="o">)</span><span class="p">|</span>tags<span class="p">|</span>assigned<span class="w"> </span>by<span class="o">)</span>
 --------------------------------------------------------------------------------
@@ -299,10 +323,8 @@ Deadlines:
 <p>OK, your Regolith is working.  If it isn’t working, consider joining, browsing
 and posting questions to the <a class="reference external" href="https://groups.google.com/u/1/g/regolith-users">regolith-users</a>
 Google group.</p>
-</section>
-</section>
 <section id="quick-ish-start">
-<h1>Quick(ish) Start<a class="headerlink" href="#quick-ish-start" title="Link to this heading"></a></h1>
+<h4>Quick(ish) Start<a class="headerlink" href="#quick-ish-start" title="Link to this heading"></a></h4>
 <p>OK, let’s use Regolith to build our cv.  Why not.  again, in a terminal navigate
 to the top level directory of your database (where the <code class="code highlight bash docutils literal highlight-bash">regolithrc.json</code>
 file is). and type:</p>
@@ -336,7 +358,7 @@ your computer, such as MikTeX for windows (latex comes installed with many linux
 systems and is easily installed on IOS).</p>
 </section>
 <section id="what-next">
-<h1>What Next?<a class="headerlink" href="#what-next" title="Link to this heading"></a></h1>
+<h4>What Next?<a class="headerlink" href="#what-next" title="Link to this heading"></a></h4>
 <p>You have not spent too much time entering data into your database yet, but you
 can already build a number of different things.  Try building your
 resume (<code class="code highlight bash docutils literal highlight-bash">$<span class="w"> </span>regolith<span class="w"> </span>build<span class="w"> </span>resume</code>), your publication list
@@ -362,7 +384,7 @@ For example,</p>
 <span class="w">  </span>-<span class="w"> </span>another<span class="w"> </span>list<span class="w"> </span>item
 </pre></div>
 </div>
-<p>would be read by python as <code class="code highlight python docutils literal highlight-python"><span class="p">{</span><span class="s2">&quot;key&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;list item&quot;</span><span class="p">,</span> <span class="s2">&quot;another list item&quot;</span><span class="p">]}</span></code>,
+<p>would be read by python as <code class="code highlight python docutils literal highlight-python"><span class="p">{</span><span class="s2">"key"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"list item"</span><span class="p">,</span> <span class="s2">"another list item"</span><span class="p">]}</span></code>,
 and a collection consisting of a list of dictionaries would look like this in yaml:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>id:
 <span class="w">  </span>-<span class="w"> </span>name:<span class="w"> </span>Arthur
@@ -384,7 +406,7 @@ schema in <code class="code highlight bash docutils literal highlight-bash">sche
 edits are valid by running <code class="code highlight bash docutils literal highlight-bash">$<span class="w"> </span>regolith<span class="w"> </span>validate</code>.</p>
 </section>
 <section id="getting-help-from-helpers">
-<h1>Getting Help from Helpers<a class="headerlink" href="#getting-help-from-helpers" title="Link to this heading"></a></h1>
+<h4>Getting Help from Helpers<a class="headerlink" href="#getting-help-from-helpers" title="Link to this heading"></a></h4>
 <p>Regolith builders build documents, but there are a small but growing number of
 tools that either will run popular queries on the database and print the results
 to the terminal (“lister helpers” with <code class="code highlight bash docutils literal highlight-bash">l_</code> prefixes – you
@@ -417,13 +439,13 @@ With this alias I just type <code class="code highlight bash docutils literal hi
 
 <span class="w">    </span>positional<span class="w"> </span>arguments:
 <span class="w">      </span>helper_target<span class="w">  </span>helper<span class="w"> </span>target<span class="w"> </span>to<span class="w"> </span>run.<span class="w"> </span>Currently<span class="w"> </span>valid<span class="w"> </span>targets<span class="w"> </span>are:
-<span class="w">                     </span><span class="o">[</span><span class="s1">&#39;a_expense&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_grppub_readlist&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_manurev&#39;</span>,
-<span class="w">                     </span><span class="s1">&#39;a_presentation&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_projectum&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_proposal&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_proprev&#39;</span>,
-<span class="w">                     </span><span class="s1">&#39;a_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;f_prum&#39;</span>,<span class="w"> </span><span class="s1">&#39;f_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_abstract&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_contacts&#39;</span>,
-<span class="w">                     </span><span class="s1">&#39;l_grants&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_members&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_milestones&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_progress&#39;</span>,
-<span class="w">                     </span><span class="s1">&#39;l_projecta&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_contact&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_institution&#39;</span>,
-<span class="w">                     </span><span class="s1">&#39;u_logurl&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_milestone&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;v_meetings&#39;</span>,<span class="w"> </span><span class="s1">&#39;lister&#39;</span>,
-<span class="w">                     </span><span class="s1">&#39;makeappointments&#39;</span><span class="o">]</span>
+<span class="w">                     </span><span class="o">[</span><span class="s1">'a_expense'</span>,<span class="w"> </span><span class="s1">'a_grppub_readlist'</span>,<span class="w"> </span><span class="s1">'a_manurev'</span>,
+<span class="w">                     </span><span class="s1">'a_presentation'</span>,<span class="w"> </span><span class="s1">'a_projectum'</span>,<span class="w"> </span><span class="s1">'a_proposal'</span>,<span class="w"> </span><span class="s1">'a_proprev'</span>,
+<span class="w">                     </span><span class="s1">'a_todo'</span>,<span class="w"> </span><span class="s1">'f_prum'</span>,<span class="w"> </span><span class="s1">'f_todo'</span>,<span class="w"> </span><span class="s1">'l_abstract'</span>,<span class="w"> </span><span class="s1">'l_contacts'</span>,
+<span class="w">                     </span><span class="s1">'l_grants'</span>,<span class="w"> </span><span class="s1">'l_members'</span>,<span class="w"> </span><span class="s1">'l_milestones'</span>,<span class="w"> </span><span class="s1">'l_progress'</span>,
+<span class="w">                     </span><span class="s1">'l_projecta'</span>,<span class="w"> </span><span class="s1">'l_todo'</span>,<span class="w"> </span><span class="s1">'u_contact'</span>,<span class="w"> </span><span class="s1">'u_institution'</span>,
+<span class="w">                     </span><span class="s1">'u_logurl'</span>,<span class="w"> </span><span class="s1">'u_milestone'</span>,<span class="w"> </span><span class="s1">'u_todo'</span>,<span class="w"> </span><span class="s1">'v_meetings'</span>,<span class="w"> </span><span class="s1">'lister'</span>,
+<span class="w">                     </span><span class="s1">'makeappointments'</span><span class="o">]</span>
 </pre></div>
 </div>
 <p>then if you want to know how to use any of the helpers type</p>
@@ -444,16 +466,16 @@ usage:<span class="w"> </span>regolith<span class="w"> </span>helper<span class=
 
 positional<span class="w"> </span>arguments:
 <span class="w">  </span>helper_target<span class="w">         </span>helper<span class="w"> </span>target<span class="w"> </span>to<span class="w"> </span>run.<span class="w"> </span>Currently<span class="w"> </span>valid<span class="w"> </span>targets<span class="w"> </span>are:
-<span class="w">                        </span><span class="o">[</span><span class="s1">&#39;a_expense&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_grppub_readlist&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_manurev&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;a_presentation&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_projectum&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_proposal&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;a_proprev&#39;</span>,<span class="w"> </span><span class="s1">&#39;a_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;f_prum&#39;</span>,<span class="w"> </span><span class="s1">&#39;f_todo&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;l_abstract&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_contacts&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_grants&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_members&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;l_milestones&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_progress&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_projecta&#39;</span>,<span class="w"> </span><span class="s1">&#39;l_todo&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;u_contact&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_institution&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_logurl&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;u_milestone&#39;</span>,<span class="w"> </span><span class="s1">&#39;u_todo&#39;</span>,<span class="w"> </span><span class="s1">&#39;v_meetings&#39;</span>,<span class="w"> </span><span class="s1">&#39;lister&#39;</span>,
-<span class="w">                        </span><span class="s1">&#39;makeappointments&#39;</span><span class="o">]</span>
+<span class="w">                        </span><span class="o">[</span><span class="s1">'a_expense'</span>,<span class="w"> </span><span class="s1">'a_grppub_readlist'</span>,<span class="w"> </span><span class="s1">'a_manurev'</span>,
+<span class="w">                        </span><span class="s1">'a_presentation'</span>,<span class="w"> </span><span class="s1">'a_projectum'</span>,<span class="w"> </span><span class="s1">'a_proposal'</span>,
+<span class="w">                        </span><span class="s1">'a_proprev'</span>,<span class="w"> </span><span class="s1">'a_todo'</span>,<span class="w"> </span><span class="s1">'f_prum'</span>,<span class="w"> </span><span class="s1">'f_todo'</span>,
+<span class="w">                        </span><span class="s1">'l_abstract'</span>,<span class="w"> </span><span class="s1">'l_contacts'</span>,<span class="w"> </span><span class="s1">'l_grants'</span>,<span class="w"> </span><span class="s1">'l_members'</span>,
+<span class="w">                        </span><span class="s1">'l_milestones'</span>,<span class="w"> </span><span class="s1">'l_progress'</span>,<span class="w"> </span><span class="s1">'l_projecta'</span>,<span class="w"> </span><span class="s1">'l_todo'</span>,
+<span class="w">                        </span><span class="s1">'u_contact'</span>,<span class="w"> </span><span class="s1">'u_institution'</span>,<span class="w"> </span><span class="s1">'u_logurl'</span>,
+<span class="w">                        </span><span class="s1">'u_milestone'</span>,<span class="w"> </span><span class="s1">'u_todo'</span>,<span class="w"> </span><span class="s1">'v_meetings'</span>,<span class="w"> </span><span class="s1">'lister'</span>,
+<span class="w">                        </span><span class="s1">'makeappointments'</span><span class="o">]</span>
 <span class="w">  </span>run<span class="w">                   </span>run<span class="w"> </span>the<span class="w"> </span>lister.<span class="w"> </span>To<span class="w"> </span>see<span class="w"> </span>allowed<span class="w"> </span>optional<span class="w"> </span>arguments,
-<span class="w">                        </span><span class="nb">type</span><span class="w"> </span><span class="s2">&quot;regolith helper l_contacts&quot;</span>.
+<span class="w">                        </span><span class="nb">type</span><span class="w"> </span><span class="s2">"regolith helper l_contacts"</span>.
 
 optional<span class="w"> </span>arguments:
 <span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
@@ -497,12 +519,14 @@ returned than if you don’t type <code class="code highlight bash docutils lite
 </div>
 </section>
 <section id="setting-up-gitlab-repository-information-for-api-requests">
-<h1>Setting up Gitlab repository information for API requests<a class="headerlink" href="#setting-up-gitlab-repository-information-for-api-requests" title="Link to this heading"></a></h1>
+<h4>Setting up Gitlab repository information for API requests<a class="headerlink" href="#setting-up-gitlab-repository-information-for-api-requests" title="Link to this heading"></a></h4>
 <p>Some helpers have features that make API requests to GitLab (or GitHub). For example, the a_presentation helper has a functionality that
 creates a repository in a designated GitLab group. In order to use these features, the target repository
 information needs to be defined in your configuration files (<code class="code docutils literal notranslate"><span class="pre">regolithrc.json</span></code>, <code class="code docutils literal notranslate"><span class="pre">user.json</span></code>).</p>
+</section>
+</section>
 <section id="setting-up-destination-repo-information">
-<h2>Setting up Destination Repo Information<a class="headerlink" href="#setting-up-destination-repo-information" title="Link to this heading"></a></h2>
+<h3>Setting up Destination Repo Information<a class="headerlink" href="#setting-up-destination-repo-information" title="Link to this heading"></a></h3>
 <p>The designated repository information should be defined in <code class="code docutils literal notranslate"><span class="pre">regolithrc.json</span></code> in the directory in which you are
 running the helper. Create a collection of repository targets designated as <code class="code docutils literal notranslate"><span class="pre">repos</span></code> (see below for an example).
 according to the following pattern.  We will use as an example an entry that will
@@ -516,7 +540,7 @@ on a GitLab instance.</p>
 <dt>“repos”:[</dt><dd><blockquote>
 <div><dl>
 <dt>{“_id”: “talk_repo”,     # a_presentation looks for the entry with this ID</dt><dd><dl class="simple">
-<dt>“params”: {“namespace_id”: “35”,             # These params are handed to the API post request.</dt><dd><p>“initialize_with_readme”: “True”  # “name” is also needed but a_presentation generates that automatially
+<dt>“params”: {“namespace_id”: “35”,             # These params are handed to the API post request.</dt><dd><p>“initialize_with_readme”: “True”  # “name” is also needed but a_presentation generates that automatically
 },</p>
 </dd>
 </dl>
@@ -547,17 +571,17 @@ see GitHub or GitLab API documentation, e.g., for GitLab the <a class="reference
 (Note that additional attributes can be defined under <code class="docutils literal notranslate"><span class="pre">params</span></code>, where needed.)</p>
 </section>
 <section id="setting-up-your-private-access-token">
-<h2>Setting up your Private Access Token<a class="headerlink" href="#setting-up-your-private-access-token" title="Link to this heading"></a></h2>
+<h3>Setting up your Private Access Token<a class="headerlink" href="#setting-up-your-private-access-token" title="Link to this heading"></a></h3>
 <p>Your personal/private API request token should be defined in <code class="code docutils literal notranslate"><span class="pre">user.json</span></code>, which can be found in your
 ~/.config directory. Similarly, define a distinct ID for each private token. For example, to create a repo
 in GitLab, you should define your authentication token with the ID, <code class="docutils literal notranslate"><span class="pre">&quot;gitlab_private_token&quot;</span></code>:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gitlab_private_token&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;token&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;private-token&gt;&quot;</span>
+<span class="w">        </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gitlab_private_token"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;private-token&gt;"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example_token&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example_token"</span><span class="p">,</span>
 <span class="w">        </span><span class="p">[</span><span class="err">...</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">]</span>
@@ -569,13 +593,11 @@ Note that your personal access token should have the <code class="docutils liter
 <p>To change the target directory, you can change the parameters (or IDs) in the function
 <code class="code docutils literal notranslate"><span class="pre">create_repo(destination_id,</span> <span class="pre">token_info_id,</span> <span class="pre">rc)</span></code> in <cite>a_presentationhelper.py</cite> to
 the IDs of your desired repo info and corresponding token.</p>
-</section>
-</section>
 <section id="setting-up-github-repository-information-for-api-requests">
-<h1>Setting up GitHub repository information for API requests<a class="headerlink" href="#setting-up-github-repository-information-for-api-requests" title="Link to this heading"></a></h1>
+<h4>Setting up GitHub repository information for API requests<a class="headerlink" href="#setting-up-github-repository-information-for-api-requests" title="Link to this heading"></a></h4>
 </section>
 <section id="using-the-filter-capabilities-in-the-helpers">
-<h1>Using the filter capabilities in the helpers<a class="headerlink" href="#using-the-filter-capabilities-in-the-helpers" title="Link to this heading"></a></h1>
+<h4>Using the filter capabilities in the helpers<a class="headerlink" href="#using-the-filter-capabilities-in-the-helpers" title="Link to this heading"></a></h4>
 <p>Most helpers have a filter  field.  This allows you to filter the relevant collection
 before running the helper functionality.</p>
 <p>The logic of filter is the following.  A document will be valid if the value of key contains value for all keys and values using AND logic.</p>
@@ -587,7 +609,7 @@ If you specify <code class="code highlight bash docutils literal highlight-bash"
 <p>unfortunately the filter function does not currently recurse, so it will only operate on top level key-value pairs where the type of the value is a string or a list or a tuple.</p>
 </section>
 <section id="backing-up-and-protecting-your-work">
-<h1>Backing up and protecting your work<a class="headerlink" href="#backing-up-and-protecting-your-work" title="Link to this heading"></a></h1>
+<h4>Backing up and protecting your work<a class="headerlink" href="#backing-up-and-protecting-your-work" title="Link to this heading"></a></h4>
 <p>Now you have started saving your precious life’s work in your regolith database
 you better start protecting it and backing it up.  One low overhead approach
 for this is simply to set up your database directory to be backed up remotely as
@@ -617,7 +639,7 @@ and synchronize your local database with this repo.
 <a class="reference external" href="https://docs.github.com/en/github/importing-your-projects-to-github/importing-source-code-to-github/adding-an-existing-project-to-github-using-the-command-line">Instructions for doing this are here</a></p>
 <p>Once you get everything set up you will want to periodically (meaning
 frequently) type</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-a<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;my commit message&quot;</span>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-a<span class="w"> </span>-m<span class="w"> </span><span class="s2">"my commit message"</span>
 $<span class="w"> </span>git<span class="w"> </span>push
 </pre></div>
 </div>
@@ -625,7 +647,7 @@ $<span class="w"> </span>git<span class="w"> </span>push
 updated locally.  If you add a new file to the repository and want it in the
 GitHub backup, you will have to explicitly add it before committing,</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>my_new_file.py
-$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;an even more informative commit message&quot;</span>
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"an even more informative commit message"</span>
 </pre></div>
 </div>
 <p><code class="code highlight bash docutils literal highlight-bash">$<span class="w"> </span>git<span class="w"> </span>commit</code> commits (i.e., checks in) to the git database (yes,
@@ -648,16 +670,22 @@ add tutorials below explaining some of these things, so check back
 from time to time.  And remember join and to ask questions at the <a class="reference external" href="https://groups.google.com/u/1/g/regolith-users">regolith-users</a>
 Google group.  They will get answered.</p>
 </section>
-<section id="tutorials">
-<h1>Tutorials<a class="headerlink" href="#tutorials" title="Link to this heading"></a></h1>
+</section>
+</section>
+<section id="acknowledgements">
+<h2>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">regolith</span></code> is built and maintained with <a class="reference external" href="https://scikit-package.github.io/scikit-package/">scikit-package</a>.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
 </ul>
 </div>
-</section>
-<section id="run-control">
-<h1>Run Control<a class="headerlink" href="#run-control" title="Link to this heading"></a></h1>
+<p>Running the group from a document per person, read back into the database.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mission-control.html">Mission Control</a></li>
+</ul>
+</div>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="rc.html">Top-level Configuration Keys</a></li>
@@ -665,9 +693,6 @@ Google group.  They will get answered.</p>
 <li class="toctree-l1"><a class="reference internal" href="rc.html#user-configuration">User Configuration</a></li>
 </ul>
 </div>
-</section>
-<section id="database-collections">
-<h1>Database Collections<a class="headerlink" href="#database-collections" title="Link to this heading"></a></h1>
 <p><strong>Collections</strong> are the regolith (and mongo) abstraction for <em>tables</em>.
 <strong>Entries</strong> (or <em>rows</em>) in
 a collection must follow the schema defined below. In general, the following notions
@@ -699,6 +724,9 @@ With these points in mind, feel free to dive into the databases below!</p>
 <li class="toctree-l2"><a class="reference internal" href="collections/groups.html">Groups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/institutions.html">Institutions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/jobs.html">Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/mc_goals.html">Mc_Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/mc_projects.html">Mc_Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/mc_tasks.html">Mc_Tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/meetings.html">Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/news.html">News</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/people.html">People</a></li>
@@ -709,26 +737,41 @@ With these points in mind, feel free to dive into the databases below!</p>
 <li class="toctree-l2"><a class="reference internal" href="collections/proposals.html">Proposals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/reading_lists.html">Reading_Lists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/refereeReports.html">Refereereports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/slides.html">Slides</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/software.html">Software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/students.html">Students</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collections/talks.html">Talks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="collections/todos.html">Todos</a></li>
 </ul>
 </li>
 </ul>
 </div>
-</section>
-<section id="regolith-api">
-<h1>Regolith API<a class="headerlink" href="#regolith-api" title="Link to this heading"></a></h1>
 <p>For those who want to dive deeper into the library itself.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">regolith package</a></li>
 </ul>
 </div>
 </section>
-<section id="regolith-commands">
-<h1>Regolith Commands<a class="headerlink" href="#regolith-commands" title="Link to this heading"></a></h1>
-<p>Shell commmands for regolith</p>
+<section id="table-of-contents">
+<h2>Table of contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/regolith.html">Package API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/regolith.builders.html">regolith.builders package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/regolith.static.html">regolith.static package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/regolith.static.img.html">regolith.static.img package</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/regolith.templates.html">regolith.templates package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/regolith.helpers.html">regolith.helpers package</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<p>Shell commands for regolith</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="commands/index.html">Regolith Commands</a><ul>
@@ -739,6 +782,7 @@ With these points in mind, feel free to dive into the databases below!</p>
 <li class="toctree-l2"><a class="reference internal" href="commands/deploy.html">deploy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="commands/email.html">email</a></li>
 <li class="toctree-l2"><a class="reference internal" href="commands/fs-to-mongo.html">fs-to-mongo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands/gh-extractor.html">gh-extractor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="commands/grade.html">grade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="commands/helper.html">helper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="commands/ingest.html">ingest</a></li>
@@ -752,14 +796,19 @@ With these points in mind, feel free to dive into the databases below!</p>
 </li>
 </ul>
 </div>
-</section>
-<section id="database-maintenance">
-<h1>Database Maintenance<a class="headerlink" href="#database-maintenance" title="Link to this heading"></a></h1>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="database_maintenance/index.html">Database Maintenance</a></li>
 </ul>
 </div>
+</section>
+<section id="indices">
+<h2>Indices<a class="headerlink" href="#indices" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
 </section>
 
 
@@ -772,7 +821,7 @@ With these points in mind, feel free to dive into the databases below!</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

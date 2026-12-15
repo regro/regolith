@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.builders.readinglistsbuilder &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/builders/readinglistsbuilder.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,98 +99,96 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.builders.readinglistsbuilder</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Builder for Reading Lists.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Builder for Reading Lists."""</span>
 
-<span class="kn">from</span> <span class="nn">habanero</span> <span class="kn">import</span> <span class="n">Crossref</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">habanero</span><span class="w"> </span><span class="kn">import</span> <span class="n">Crossref</span>
 
-<span class="kn">from</span> <span class="nn">regolith.builders.basebuilder</span> <span class="kn">import</span> <span class="n">LatexBuilderBase</span>
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.sorters</span> <span class="kn">import</span> <span class="n">position_key</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">get_formatted_crossref_reference</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.builders.basebuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatexBuilderBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.sorters</span><span class="w"> </span><span class="kn">import</span> <span class="n">position_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_docs_from_collection</span><span class="p">,</span> <span class="n">get_formatted_crossref_reference</span>
 
 
 <div class="viewcode-block" id="ReadingListsBuilder">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.readinglistsbuilder.ReadingListsBuilder">[docs]</a>
-<span class="k">class</span> <span class="nc">ReadingListsBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build reading lists from database entries&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReadingListsBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build reading lists from database entries."""</span>
 
-    <span class="n">btype</span> <span class="o">=</span> <span class="s2">&quot;readinglists&quot;</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">,</span> <span class="s2">&quot;reading_lists&quot;</span><span class="p">]</span>
+    <span class="n">btype</span> <span class="o">=</span> <span class="s2">"readinglists"</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"people"</span><span class="p">,</span> <span class="s2">"reading_lists"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="ReadingListsBuilder.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.readinglistsbuilder.ReadingListsBuilder.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cr</span> <span class="o">=</span> <span class="n">Crossref</span><span class="p">()</span>
         <span class="n">rc</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;people&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;people&quot;</span><span class="p">),</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"people"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"people"</span><span class="p">),</span>
             <span class="n">key</span><span class="o">=</span><span class="n">position_key</span><span class="p">,</span>
             <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;reading_lists&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;reading_lists&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"reading_lists"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"reading_lists"</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="ReadingListsBuilder.latex">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.readinglistsbuilder.ReadingListsBuilder.latex">[docs]</a>
-    <span class="k">def</span> <span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Render latex template&quot;&quot;&quot;</span>
-
+    <span class="k">def</span><span class="w"> </span><span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Render latex template."""</span>
         <span class="c1"># build the collection of formatted references so that we only go</span>
         <span class="c1"># and fetch the formatted references once per doi</span>
         <span class="n">dois</span><span class="p">,</span> <span class="n">formatted_refs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">rlist</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;reading_lists&quot;</span><span class="p">]:</span>
-            <span class="k">for</span> <span class="n">paper</span> <span class="ow">in</span> <span class="n">rlist</span><span class="p">[</span><span class="s2">&quot;papers&quot;</span><span class="p">]:</span>
-                <span class="n">dois</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;doi&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">rlist</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"reading_lists"</span><span class="p">]:</span>
+            <span class="k">for</span> <span class="n">paper</span> <span class="ow">in</span> <span class="n">rlist</span><span class="p">[</span><span class="s2">"papers"</span><span class="p">]:</span>
+                <span class="n">dois</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doi"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
         <span class="n">dois</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">dois</span><span class="p">))</span>
-        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;tbd&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">dois</span><span class="p">:</span>
-                <span class="n">dois</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">&quot;tbd&quot;</span><span class="p">)</span>
-                <span class="n">dois</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">bad_doi</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"tbd"</span><span class="p">,</span> <span class="s2">""</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">bad_doi</span> <span class="ow">in</span> <span class="n">dois</span><span class="p">:</span>
+                <span class="n">dois</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">bad_doi</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">doi</span> <span class="ow">in</span> <span class="n">dois</span><span class="p">:</span>
             <span class="n">ref_and_date</span> <span class="o">=</span> <span class="n">get_formatted_crossref_reference</span><span class="p">(</span><span class="n">doi</span><span class="p">)</span>
             <span class="n">formatted_refs</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">doi</span><span class="p">:</span> <span class="n">ref_and_date</span><span class="p">})</span>
 
         <span class="c1"># loop through the reading lists to build the files</span>
-        <span class="k">for</span> <span class="n">rlist</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;reading_lists&quot;</span><span class="p">]:</span>
-            <span class="n">listid</span> <span class="o">=</span> <span class="n">rlist</span><span class="p">[</span><span class="s2">&quot;_id&quot;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">rlist</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"reading_lists"</span><span class="p">]:</span>
+            <span class="n">listid</span> <span class="o">=</span> <span class="n">rlist</span><span class="p">[</span><span class="s2">"_id"</span><span class="p">]</span>
             <span class="n">outfile_bib</span> <span class="o">=</span> <span class="n">listid</span>
 
             <span class="n">n</span> <span class="o">=</span> <span class="mi">1</span>
-            <span class="k">for</span> <span class="n">paper</span> <span class="ow">in</span> <span class="n">rlist</span><span class="p">[</span><span class="s2">&quot;papers&quot;</span><span class="p">]:</span>
-                <span class="n">doi</span> <span class="o">=</span> <span class="n">paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;doi&quot;</span><span class="p">)</span>
-                <span class="n">paper</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">paper</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">doi</span> <span class="o">==</span> <span class="s2">&quot;tbd&quot;</span> <span class="ow">or</span> <span class="n">doi</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">paper</span> <span class="ow">in</span> <span class="n">rlist</span><span class="p">[</span><span class="s2">"papers"</span><span class="p">]:</span>
+                <span class="n">doi</span> <span class="o">=</span> <span class="n">paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doi"</span><span class="p">)</span>
+                <span class="n">paper</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="o">=</span> <span class="n">paper</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">doi</span> <span class="o">==</span> <span class="s2">"tbd"</span> <span class="ow">or</span> <span class="n">doi</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                     <span class="n">doi</span> <span class="o">=</span> <span class="kc">None</span>
-                <span class="n">url</span> <span class="o">=</span> <span class="n">paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;url&quot;</span><span class="p">)</span>
+                <span class="n">url</span> <span class="o">=</span> <span class="n">paper</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"url"</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">doi</span><span class="p">:</span>
                     <span class="n">paper</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
                         <span class="p">{</span>
-                            <span class="s2">&quot;reference&quot;</span><span class="p">:</span> <span class="n">formatted_refs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doi</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
-                            <span class="s2">&quot;ref_date&quot;</span><span class="p">:</span> <span class="n">formatted_refs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doi</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
-                            <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
-                            <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;DOI&quot;</span><span class="p">,</span>
+                            <span class="s2">"reference"</span><span class="p">:</span> <span class="n">formatted_refs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doi</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+                            <span class="s2">"ref_date"</span><span class="p">:</span> <span class="n">formatted_refs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doi</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
+                            <span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
+                            <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"DOI"</span><span class="p">,</span>
                         <span class="p">}</span>
                     <span class="p">)</span>
                     <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="k">elif</span> <span class="n">url</span><span class="p">:</span>
-                    <span class="n">paper</span><span class="p">[</span><span class="s2">&quot;doi&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">url</span>
-                    <span class="n">paper</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;URL&quot;</span><span class="p">})</span>
+                    <span class="n">paper</span><span class="p">[</span><span class="s2">"doi"</span><span class="p">]</span> <span class="o">=</span> <span class="n">url</span>
+                    <span class="n">paper</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"URL"</span><span class="p">})</span>
                     <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">paper</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">})</span>
+                    <span class="n">paper</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">})</span>
                     <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
-                <span class="s2">&quot;rlistbibfile.txt&quot;</span><span class="p">,</span>
-                <span class="n">outfile_bib</span> <span class="o">+</span> <span class="s2">&quot;.txt&quot;</span><span class="p">,</span>
+                <span class="s2">"rlistbibfile.txt"</span><span class="p">,</span>
+                <span class="n">outfile_bib</span> <span class="o">+</span> <span class="s2">".txt"</span><span class="p">,</span>
                 <span class="n">rlist</span><span class="o">=</span><span class="n">rlist</span><span class="p">,</span>
             <span class="p">)</span></div>
 </div>
@@ -193,7 +202,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

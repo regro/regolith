@@ -3,8 +3,23 @@ helper
 
 .. code-block:: bash
 
-	usage: regolith helper [-h]
+	usage: regolith helper [-h] helper_target
+
+	positional arguments:
+	  helper_target  helper target to run. Currently valid targets are:
+	                 ['l-abstract', 'l-contacts', 'l-currentappointments',
+	                 'l-grants', 'l-hiringplan', 'l-mcgoals', 'l-mcprojects',
+	                 'l-members', 'l-milestones', 'l-person', 'l-progress',
+	                 'l-projecta', 'l-proposals', 'l-reimbstatus', 'l-slides',
+	                 'l-talks', 'l-todo', 'attestations', 'lister',
+	                 'makeappointments', 'v-meetings', 'a-expense', 'a-grant',
+	                 'a-grppub-readlist', 'a-manurev', 'a-mcproject', 'a-person',
+	                 'a-presentation', 'a-projectum', 'a-proposal', 'a-proprev',
+	                 'a-service', 'a-todo', 'f-mcproject', 'f-prum', 'f-todo',
+	                 'u-appointments', 'u-contact', 'u-grant', 'u-institution',
+	                 'u-logurl', 'u-mcproject', 'u-mcsync', 'u-milestone',
+	                 'u-person', 'u-proposal', 'u-service-uuids', 'u-todo']
 
 	options:
-	  -h, --help  show this help message and exit
+	  -h, --help     show this help message and exit
 

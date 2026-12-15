@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.builder &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/builder.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../commands/index.html">Regolith Commands</a></li>
@@ -88,56 +99,48 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.builder</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Generic builder.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Generic builder."""</span>
 
-<span class="kn">from</span> <span class="nn">regolith.builders.activitylogbuilder</span> <span class="kn">import</span> <span class="n">ActivitylogBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.beamplanbuilder</span> <span class="kn">import</span> <span class="n">BeamPlanBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.coabuilder</span> <span class="kn">import</span> <span class="n">RecentCollaboratorsBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.cpbuilder</span> <span class="kn">import</span> <span class="n">CPBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.cvbuilder</span> <span class="kn">import</span> <span class="n">CVBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.figurebuilder</span> <span class="kn">import</span> <span class="n">FigureBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.formalletterbuilder</span> <span class="kn">import</span> <span class="n">FormalLetterBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.gradebuilder</span> <span class="kn">import</span> <span class="n">GradeReportBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.grantreportbuilder</span> <span class="kn">import</span> <span class="n">GrantReportBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.htmlbuilder</span> <span class="kn">import</span> <span class="n">HtmlBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.internalhtmlbuilder</span> <span class="kn">import</span> <span class="n">InternalHtmlBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.manuscriptreviewbuilder</span> <span class="kn">import</span> <span class="n">ManRevBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.postdocadbuilder</span> <span class="kn">import</span> <span class="n">PostdocadBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.preslistbuilder</span> <span class="kn">import</span> <span class="n">PresListBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.proposalreviewbuilder</span> <span class="kn">import</span> <span class="n">PropRevBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.publistbuilder</span> <span class="kn">import</span> <span class="n">PubListBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.readinglistsbuilder</span> <span class="kn">import</span> <span class="n">ReadingListsBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.reimbursementbuilder</span> <span class="kn">import</span> <span class="n">ReimbursementBuilder</span>
-<span class="kn">from</span> <span class="nn">regolith.builders.resumebuilder</span> <span class="kn">import</span> <span class="n">ResumeBuilder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">LazyRegistry</span>
 
-<span class="n">BUILDERS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;annual-activity&quot;</span><span class="p">:</span> <span class="n">ActivitylogBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;beamplan&quot;</span><span class="p">:</span> <span class="n">BeamPlanBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;current-pending&quot;</span><span class="p">:</span> <span class="n">CPBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;cv&quot;</span><span class="p">:</span> <span class="n">CVBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;figure&quot;</span><span class="p">:</span> <span class="n">FigureBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;formalletter&quot;</span><span class="p">:</span> <span class="n">FormalLetterBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;grade&quot;</span><span class="p">:</span> <span class="n">GradeReportBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;grades&quot;</span><span class="p">:</span> <span class="n">GradeReportBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;grant-report&quot;</span><span class="p">:</span> <span class="n">GrantReportBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;html&quot;</span><span class="p">:</span> <span class="n">HtmlBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;internalhtml&quot;</span><span class="p">:</span> <span class="n">InternalHtmlBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;postdocad&quot;</span><span class="p">:</span> <span class="n">PostdocadBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;preslist&quot;</span><span class="p">:</span> <span class="n">PresListBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;publist&quot;</span><span class="p">:</span> <span class="n">PubListBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;reading-lists&quot;</span><span class="p">:</span> <span class="n">ReadingListsBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;reimb&quot;</span><span class="p">:</span> <span class="n">ReimbursementBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;recent-collabs&quot;</span><span class="p">:</span> <span class="n">RecentCollaboratorsBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;resume&quot;</span><span class="p">:</span> <span class="n">ResumeBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;review-man&quot;</span><span class="p">:</span> <span class="n">ManRevBuilder</span><span class="p">,</span>
-    <span class="s2">&quot;review-prop&quot;</span><span class="p">:</span> <span class="n">PropRevBuilder</span><span class="p">,</span>
-<span class="p">}</span>
+<span class="c1"># The import path of each builder rather than the builder itself, so that</span>
+<span class="c1"># a build imports only the target it was asked for.  Importing all of them</span>
+<span class="c1"># costs about half a second and pulls in pandas, matplotlib and pypdf.</span>
+<span class="n">BUILDERS</span> <span class="o">=</span> <span class="n">LazyRegistry</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"annual-activity"</span><span class="p">:</span> <span class="s2">"regolith.builders.activitylogbuilder:ActivitylogBuilder"</span><span class="p">,</span>
+        <span class="s2">"beamplan"</span><span class="p">:</span> <span class="s2">"regolith.builders.beamplanbuilder:BeamPlanBuilder"</span><span class="p">,</span>
+        <span class="s2">"current-pending"</span><span class="p">:</span> <span class="s2">"regolith.builders.cpbuilder:CPBuilder"</span><span class="p">,</span>
+        <span class="s2">"cv"</span><span class="p">:</span> <span class="s2">"regolith.builders.cvbuilder:CVBuilder"</span><span class="p">,</span>
+        <span class="s2">"figure"</span><span class="p">:</span> <span class="s2">"regolith.builders.figurebuilder:FigureBuilder"</span><span class="p">,</span>
+        <span class="s2">"formalletter"</span><span class="p">:</span> <span class="s2">"regolith.builders.formalletterbuilder:FormalLetterBuilder"</span><span class="p">,</span>
+        <span class="s2">"grade"</span><span class="p">:</span> <span class="s2">"regolith.builders.gradebuilder:GradeReportBuilder"</span><span class="p">,</span>
+        <span class="s2">"grades"</span><span class="p">:</span> <span class="s2">"regolith.builders.gradebuilder:GradeReportBuilder"</span><span class="p">,</span>
+        <span class="s2">"grant-report"</span><span class="p">:</span> <span class="s2">"regolith.builders.grantreportbuilder:GrantReportBuilder"</span><span class="p">,</span>
+        <span class="s2">"html"</span><span class="p">:</span> <span class="s2">"regolith.builders.htmlbuilder:HtmlBuilder"</span><span class="p">,</span>
+        <span class="s2">"internalhtml"</span><span class="p">:</span> <span class="s2">"regolith.builders.internalhtmlbuilder:InternalHtmlBuilder"</span><span class="p">,</span>
+        <span class="s2">"mission-control"</span><span class="p">:</span> <span class="s2">"regolith.builders.missioncontrolbuilder:MissionControlBuilder"</span><span class="p">,</span>
+        <span class="s2">"meals-log"</span><span class="p">:</span> <span class="s2">"regolith.builders.mealslogbuilder:MealsLogBuilder"</span><span class="p">,</span>
+        <span class="s2">"postdocad"</span><span class="p">:</span> <span class="s2">"regolith.builders.postdocadbuilder:PostdocadBuilder"</span><span class="p">,</span>
+        <span class="s2">"presentation"</span><span class="p">:</span> <span class="s2">"regolith.builders.presentationbuilder:PresentationBuilder"</span><span class="p">,</span>
+        <span class="s2">"preslist"</span><span class="p">:</span> <span class="s2">"regolith.builders.preslistbuilder:PresListBuilder"</span><span class="p">,</span>
+        <span class="s2">"publist"</span><span class="p">:</span> <span class="s2">"regolith.builders.publistbuilder:PubListBuilder"</span><span class="p">,</span>
+        <span class="s2">"releaselist"</span><span class="p">:</span> <span class="s2">"regolith.builders.releaselistbuilder:ReleaseListBuilder"</span><span class="p">,</span>
+        <span class="s2">"reading-lists"</span><span class="p">:</span> <span class="s2">"regolith.builders.readinglistsbuilder:ReadingListsBuilder"</span><span class="p">,</span>
+        <span class="s2">"reimb"</span><span class="p">:</span> <span class="s2">"regolith.builders.reimbursementbuilder:ReimbursementBuilder"</span><span class="p">,</span>
+        <span class="s2">"recent-collabs"</span><span class="p">:</span> <span class="s2">"regolith.builders.coabuilder:RecentCollaboratorsBuilder"</span><span class="p">,</span>
+        <span class="s2">"resume"</span><span class="p">:</span> <span class="s2">"regolith.builders.resumebuilder:ResumeBuilder"</span><span class="p">,</span>
+        <span class="s2">"review-man"</span><span class="p">:</span> <span class="s2">"regolith.builders.manuscriptreviewbuilder:ManRevBuilder"</span><span class="p">,</span>
+        <span class="s2">"review-prop"</span><span class="p">:</span> <span class="s2">"regolith.builders.proposalreviewbuilder:PropRevBuilder"</span><span class="p">,</span>
+        <span class="s2">"synergistic-activities"</span><span class="p">:</span> <span class="s2">"regolith.builders.synergisticactivitiesbuilder:SynergisticActivitiesBuilder"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
 
 
 <div class="viewcode-block" id="builder">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.builder.builder">[docs]</a>
-<span class="k">def</span> <span class="nf">builder</span><span class="p">(</span><span class="n">btype</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns builder of the appropriate type.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">builder</span><span class="p">(</span><span class="n">btype</span><span class="p">,</span> <span class="n">rc</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Returns builder of the appropriate type."""</span>
     <span class="k">return</span> <span class="n">BUILDERS</span><span class="p">[</span><span class="n">btype</span><span class="p">](</span><span class="n">rc</span><span class="p">)</span></div>
 
 </pre></div>
@@ -149,7 +152,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -7,17 +7,20 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proposalreviews &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/collections/proposalReviews.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -69,6 +75,9 @@
 <li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="institutions.html">Institutions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="jobs.html">Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_goals.html">Mc_Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_projects.html">Mc_Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_tasks.html">Mc_Tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meetings.html">Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="news.html">News</a></li>
 <li class="toctree-l2"><a class="reference internal" href="people.html">People</a></li>
@@ -84,14 +93,21 @@
 <li class="toctree-l2"><a class="reference internal" href="proposals.html">Proposals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reading_lists.html">Reading_Lists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="refereeReports.html">Refereereports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slides.html">Slides</a></li>
 <li class="toctree-l2"><a class="reference internal" href="software.html">Software</a></li>
 <li class="toctree-l2"><a class="reference internal" href="students.html">Students</a></li>
+<li class="toctree-l2"><a class="reference internal" href="talks.html">Talks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="todos.html">Todos</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../commands/index.html">Regolith Commands</a></li>
@@ -117,6 +133,7 @@
           <li class="breadcrumb-item"><a href="index.html">Collections</a></li>
       <li class="breadcrumb-item active">Proposalreviews</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/collections/proposalReviews.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -151,8 +168,14 @@
 <dt class="field-even">competency_of_team<span class="colon">:</span></dt>
 <dd class="field-even"><p>list, Is the team competent, required</p>
 </dd>
-<dt class="field-odd">doe_appropriateness_of_approach<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list, Appropriateness of Research. only used if agency is doe., optional</p>
+<dt class="field-odd">doe_appropriateness_data_management_plan<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list, Appropriateness of the data management and sharing plan. only used if agency is doe., optional</p>
+</dd>
+<dt class="field-even">doe_appropriateness_of_approach<span class="colon">:</span></dt>
+<dd class="field-even"><p>list, Appropriateness of Research. only used if agency is doe., optional</p>
+</dd>
+<dt class="field-odd">doe_other<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list, Any other comments on the proposal. only used if agency is doe., optional</p>
 </dd>
 <dt class="field-even">doe_reasonableness_of_budget<span class="colon">:</span></dt>
 <dd class="field-even"><p>list, Reasonableness of budget. only used if agency is doe., optional</p>
@@ -242,8 +265,12 @@
 <span class="w">  </span><span class="nt">agency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">doe</span>
 <span class="w">  </span><span class="nt">competency_of_team</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">super competent!</span>
+<span class="w">  </span><span class="nt">doe_appropriateness_data_management_plan</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The DMSP names a repository and is appropriate</span>
 <span class="w">  </span><span class="nt">doe_appropriateness_of_approach</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The proposed approach is highly innovative</span>
+<span class="w">  </span><span class="nt">doe_other</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The team should say more about the mosquito nets</span>
 <span class="w">  </span><span class="nt">doe_reasonableness_of_budget</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">They could do it with half the money</span>
 <span class="w">  </span><span class="nt">doe_relevance_to_program_mission</span><span class="p">:</span>
@@ -252,13 +279,13 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">they will find the cause of Malaria</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">when they find it they will determine a cure</span>
 <span class="w">  </span><span class="nt">does_what</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Find a cure for Malaria</span>
-<span class="w">  </span><span class="nt">due_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-04-10&#39;</span>
+<span class="w">  </span><span class="nt">due_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-04-10'</span>
 <span class="w">  </span><span class="nt">freewrite</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">I can put extra things here, such as special instructions from the</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">program officer</span>
 <span class="w">  </span><span class="nt">goals</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The goals of the proposal are to put together a team to find a cure for Malaria,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and then to find it</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The goals of the proposal are to put together a team to find a cure for</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Malaria, and then to find it</span>
 <span class="w">  </span><span class="nt">importance</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">save lives</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lift people from poverty</span>
@@ -291,11 +318,11 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">they will find the cause of Poverty</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">when they find it they will determine a cure</span>
 <span class="w">  </span><span class="nt">does_what</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Find a cure for Poverty</span>
-<span class="w">  </span><span class="nt">due_date</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2020-04-10&#39;</span>
+<span class="w">  </span><span class="nt">due_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2020-04-10'</span>
 <span class="w">  </span><span class="nt">freewrite</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">I can put extra things here, such as special instructions from the</span>
 <span class="w">  </span><span class="nt">goals</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The goals of the proposal are to put together a team to find a cure for Poverty,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and then to find it</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The goals of the proposal are to put together a team to find a cure for</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Poverty, and then to find it</span>
 <span class="w">  </span><span class="nt">importance</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">save lives</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lift people from poverty</span>
@@ -308,10 +335,10 @@
 <span class="w">  </span><span class="nt">nsf_create_original_transformative</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">transformative because lives will be transformed</span>
 <span class="w">  </span><span class="nt">nsf_plan_good</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">I don&#39;t see any issues with the plan</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">I don't see any issues with the plan</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">it should be very straightforward</span>
 <span class="w">  </span><span class="nt">nsf_pot_to_advance_knowledge</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This won&#39;t advance knowledge at all</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This won't advance knowledge at all</span>
 <span class="w">  </span><span class="nt">nsf_pot_to_benefit_society</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Society will benefit by poor people being made unpoor if they want to be</span>
 <span class="w">  </span><span class="nt">requester</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Tessemer Guebre</span>
@@ -326,111 +353,117 @@
 <section id="json-mongo-example">
 <h2>JSON/Mongo Example<a class="headerlink" href="#json-mongo-example" title="Link to this heading"></a></h2>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1906doeExample&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;adequacy_of_resources&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;The resources available to the PI seem adequate&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1906doeExample"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"adequacy_of_resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The resources available to the PI seem adequate"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;agency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;doe&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;competency_of_team&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;super competent!&quot;</span>
+<span class="w">    </span><span class="nt">"agency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"doe"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"competency_of_team"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"super competent!"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;doe_appropriateness_of_approach&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;The proposed approach is highly innovative&quot;</span>
+<span class="w">    </span><span class="nt">"doe_appropriateness_data_management_plan"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The DMSP names a repository and is appropriate"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;doe_reasonableness_of_budget&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;They could do it with half the money&quot;</span>
+<span class="w">    </span><span class="nt">"doe_appropriateness_of_approach"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The proposed approach is highly innovative"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;doe_relevance_to_program_mission&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;super relevant&quot;</span>
+<span class="w">    </span><span class="nt">"doe_other"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The team should say more about the mosquito nets"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;does_how&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;they will find the cause of Malaria&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;when they find it they will determine a cure&quot;</span>
+<span class="w">    </span><span class="nt">"doe_reasonableness_of_budget"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"They could do it with half the money"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;does_what&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Find a cure for Malaria&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;due_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-04-10&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;freewrite&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;I can put extra things here, such as special instructions from the&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;program officer&quot;</span>
+<span class="w">    </span><span class="nt">"doe_relevance_to_program_mission"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"super relevant"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;goals&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;The goals of the proposal are to put together a team to find a cure for Malaria, and then to find it&quot;</span>
+<span class="w">    </span><span class="nt">"does_how"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"they will find the cause of Malaria"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"when they find it they will determine a cure"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;importance&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;save lives&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;lift people from poverty&quot;</span>
+<span class="w">    </span><span class="nt">"does_what"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Find a cure for Malaria"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"due_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"freewrite"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"I can put extra things here, such as special instructions from the"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"program officer"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;institutions&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;columbiau&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;May&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;names&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;B. Cause&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;A.N. Effect&quot;</span>
+<span class="w">    </span><span class="nt">"goals"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The goals of the proposal are to put together a team to find a cure for Malaria, and then to find it"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_broader_impacts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_create_original_transformative&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_plan_good&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_pot_to_advance_knowledge&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_pot_to_benefit_society&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;requester&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Lane Wilson&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;reviewer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;submitted&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dynamite proposal&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;A stunning new way to cure Malaria&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2019</span>
+<span class="w">    </span><span class="nt">"importance"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"save lives"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"lift people from poverty"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"institutions"</span><span class="p">:</span><span class="w"> </span><span class="s2">"columbiau"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"May"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"names"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"B. Cause"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"A.N. Effect"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"nsf_broader_impacts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"nsf_create_original_transformative"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"nsf_plan_good"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"nsf_pot_to_advance_knowledge"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"nsf_pot_to_benefit_society"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"requester"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lane Wilson"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reviewer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"submitted"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dynamite proposal"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A stunning new way to cure Malaria"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2019</span>
 <span class="p">}</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1906nsfExample&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;adequacy_of_resources&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;The resources available to the PI seem adequate&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1906nsfExample"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"adequacy_of_resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The resources available to the PI seem adequate"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;agency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nsf&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;competency_of_team&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;super competent!&quot;</span>
+<span class="w">    </span><span class="nt">"agency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nsf"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"competency_of_team"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"super competent!"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;doe_appropriateness_of_approach&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;doe_reasonableness_of_budget&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;doe_relevance_to_program_mission&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;does_how&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;they will find the cause of Poverty&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;when they find it they will determine a cure&quot;</span>
+<span class="w">    </span><span class="nt">"doe_appropriateness_of_approach"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"doe_reasonableness_of_budget"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"doe_relevance_to_program_mission"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"does_how"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"they will find the cause of Poverty"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"when they find it they will determine a cure"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;does_what&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Find a cure for Poverty&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;due_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-04-10&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;freewrite&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;I can put extra things here, such as special instructions from the&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;goals&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;The goals of the proposal are to put together a team to find a cure for Poverty, and then to find it&quot;</span>
+<span class="w">    </span><span class="nt">"does_what"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Find a cure for Poverty"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"due_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"freewrite"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I can put extra things here, such as special instructions from the"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"goals"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"The goals of the proposal are to put together a team to find a cure for Poverty, and then to find it"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;importance&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;save lives&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;lift people from poverty&quot;</span>
+<span class="w">    </span><span class="nt">"importance"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"save lives"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"lift people from poverty"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;institutions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;month&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;May&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;names&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;A Genius&quot;</span>
+<span class="w">    </span><span class="nt">"institutions"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"month"</span><span class="p">:</span><span class="w"> </span><span class="s2">"May"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"names"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"A Genius"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_broader_impacts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;Poor people will be made unpoor&quot;</span>
+<span class="w">    </span><span class="nt">"nsf_broader_impacts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Poor people will be made unpoor"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_create_original_transformative&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;transformative because lives will be transformed&quot;</span>
+<span class="w">    </span><span class="nt">"nsf_create_original_transformative"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"transformative because lives will be transformed"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_plan_good&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;I don&#39;t see any issues with the plan&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;it should be very straightforward&quot;</span>
+<span class="w">    </span><span class="nt">"nsf_plan_good"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"I don't see any issues with the plan"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"it should be very straightforward"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_pot_to_advance_knowledge&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;This won&#39;t advance knowledge at all&quot;</span>
+<span class="w">    </span><span class="nt">"nsf_pot_to_advance_knowledge"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"This won't advance knowledge at all"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;nsf_pot_to_benefit_society&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;Society will benefit by poor people being made unpoor if they want to be&quot;</span>
+<span class="w">    </span><span class="nt">"nsf_pot_to_benefit_society"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Society will benefit by poor people being made unpoor if they want to be"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;requester&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Tessemer Guebre&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;reviewer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sbillinge&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;submitted&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dynamite proposal&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;A stunning new way to cure Poverty&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2019</span>
+<span class="w">    </span><span class="nt">"requester"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tessemer Guebre"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reviewer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sbillinge"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"submitted"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dynamite proposal"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A stunning new way to cure Poverty"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"year"</span><span class="p">:</span><span class="w"> </span><span class="mi">2019</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -448,7 +481,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.builders.formalletterbuilder &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/builders/formalletterbuilder.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,113 +99,113 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.builders.formalletterbuilder</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Builder for publication lists.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Builder for publication lists."""</span>
 
-<span class="kn">import</span> <span class="nn">string</span>
-<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">string</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 
-<span class="kn">from</span> <span class="nn">dateutil</span> <span class="kn">import</span> <span class="n">parser</span> <span class="k">as</span> <span class="n">date_parser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dateutil</span><span class="w"> </span><span class="kn">import</span> <span class="n">parser</span> <span class="k">as</span> <span class="n">date_parser</span>
 
-<span class="kn">from</span> <span class="nn">regolith.builders.basebuilder</span> <span class="kn">import</span> <span class="n">LatexBuilderBase</span>
-<span class="kn">from</span> <span class="nn">regolith.sorters</span> <span class="kn">import</span> <span class="n">position_key</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="n">all_docs_from_collection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.builders.basebuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatexBuilderBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.sorters</span><span class="w"> </span><span class="kn">import</span> <span class="n">position_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_docs_from_collection</span>
 
-<span class="n">LATEX_OPTS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;-halt-on-error&quot;</span><span class="p">,</span> <span class="s2">&quot;-file-line-error&quot;</span><span class="p">]</span>
+<span class="n">LATEX_OPTS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"-halt-on-error"</span><span class="p">,</span> <span class="s2">"-file-line-error"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="FormalLetterBuilder">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.formalletterbuilder.FormalLetterBuilder">[docs]</a>
-<span class="k">class</span> <span class="nc">FormalLetterBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
-    <span class="n">btype</span> <span class="o">=</span> <span class="s2">&quot;formalletter&quot;</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;formalletters&quot;</span><span class="p">]</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FormalLetterBuilder</span><span class="p">(</span><span class="n">LatexBuilderBase</span><span class="p">):</span>
+    <span class="n">btype</span> <span class="o">=</span> <span class="s2">"formalletter"</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"formalletters"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="FormalLetterBuilder.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.formalletterbuilder.FormalLetterBuilder.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">people</span><span class="p">:</span>
-            <span class="n">rc</span><span class="o">.</span><span class="n">people</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;all&quot;</span><span class="p">]</span>
+            <span class="n">rc</span><span class="o">.</span><span class="n">people</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"all"</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">people</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">people</span> <span class="o">=</span> <span class="p">[</span><span class="n">rc</span><span class="o">.</span><span class="n">people</span><span class="p">]</span>
 
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;formalletters&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;formalletters&quot;</span><span class="p">),</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"formalletters"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">"formalletters"</span><span class="p">),</span>
             <span class="n">key</span><span class="o">=</span><span class="n">position_key</span><span class="p">,</span>
             <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;lc&quot;</span><span class="p">:</span> <span class="s2">&quot;Lieutenant Commander&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;co&quot;</span><span class="p">:</span> <span class="s2">&quot;Commanding Officer&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;fl&quot;</span><span class="p">:</span> <span class="s2">&quot;First Lieutenant&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;fls&quot;</span><span class="p">:</span> <span class="s2">&quot;1stLt&quot;</span><span class="p">,</span>
+                    <span class="s2">"lc"</span><span class="p">:</span> <span class="s2">"Lieutenant Commander"</span><span class="p">,</span>
+                    <span class="s2">"co"</span><span class="p">:</span> <span class="s2">"Commanding Officer"</span><span class="p">,</span>
+                    <span class="s2">"fl"</span><span class="p">:</span> <span class="s2">"First Lieutenant"</span><span class="p">,</span>
+                    <span class="s2">"fls"</span><span class="p">:</span> <span class="s2">"1stLt"</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;lc&quot;</span><span class="p">:</span> <span class="s2">&quot;Lieutenant Commander&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;co&quot;</span><span class="p">:</span> <span class="s2">&quot;Commanding Officer&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;fl&quot;</span><span class="p">:</span> <span class="s2">&quot;First Lieutenant&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;fls&quot;</span><span class="p">:</span> <span class="s2">&quot;1stLt&quot;</span><span class="p">,</span>
+                <span class="s2">"lc"</span><span class="p">:</span> <span class="s2">"Lieutenant Commander"</span><span class="p">,</span>
+                <span class="s2">"co"</span><span class="p">:</span> <span class="s2">"Commanding Officer"</span><span class="p">,</span>
+                <span class="s2">"fl"</span><span class="p">:</span> <span class="s2">"First Lieutenant"</span><span class="p">,</span>
+                <span class="s2">"fls"</span><span class="p">:</span> <span class="s2">"1stLt"</span><span class="p">,</span>
             <span class="p">}</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="FormalLetterBuilder.latex">
 <a class="viewcode-back" href="../../../api/regolith.builders.html#regolith.builders.formalletterbuilder.FormalLetterBuilder.latex">[docs]</a>
-    <span class="k">def</span> <span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">filestub</span><span class="p">,</span> <span class="n">qualifiers</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">latex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">filestub</span><span class="p">,</span> <span class="n">qualifiers</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">from_date</span><span class="p">:</span>
             <span class="n">from_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">from_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-            <span class="n">filestub</span> <span class="o">=</span> <span class="n">filestub</span> <span class="o">+</span> <span class="s2">&quot;_from</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">from_date</span><span class="p">)</span>
-            <span class="n">qualifiers</span> <span class="o">=</span> <span class="n">qualifiers</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;in the period from </span><span class="si">{</span><span class="n">from_date</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">filestub</span> <span class="o">=</span> <span class="n">filestub</span> <span class="o">+</span> <span class="s2">"_from</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">from_date</span><span class="p">)</span>
+            <span class="n">qualifiers</span> <span class="o">=</span> <span class="n">qualifiers</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"in the period from </span><span class="si">{</span><span class="n">from_date</span><span class="si">}</span><span class="s2">"</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">to_date</span><span class="p">:</span>
                 <span class="n">to_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">to_date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-                <span class="n">filestub</span> <span class="o">=</span> <span class="n">filestub</span> <span class="o">+</span> <span class="s2">&quot;_to</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">to_date</span><span class="p">)</span>
-                <span class="n">qualifiers</span> <span class="o">=</span> <span class="n">qualifiers</span> <span class="o">+</span> <span class="s2">&quot; to </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">to_date</span><span class="p">)</span>
+                <span class="n">filestub</span> <span class="o">=</span> <span class="n">filestub</span> <span class="o">+</span> <span class="s2">"_to</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">to_date</span><span class="p">)</span>
+                <span class="n">qualifiers</span> <span class="o">=</span> <span class="n">qualifiers</span> <span class="o">+</span> <span class="s2">" to </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">to_date</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">to_date</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">from_date</span><span class="p">,</span> <span class="n">to_date</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
 
-        <span class="k">for</span> <span class="n">letter</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;formalletters&quot;</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">type</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">):</span>
-                <span class="n">letter_date</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">letter</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"formalletters"</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">type</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">):</span>
+                <span class="n">letter_date</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">letter_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-            <span class="n">letter</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">letter_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%m/</span><span class="si">%e</span><span class="s2">/%y&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-            <span class="n">outfile_name_stub</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;_id&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
-            <span class="n">to</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;to&quot;</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;title&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">to</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;title&quot;</span><span class="p">))</span>
-            <span class="n">nc_to</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;title&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;postfix&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
-            <span class="n">fr</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;from&quot;</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;title&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                <span class="n">fr</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;title&quot;</span><span class="p">))</span>
-            <span class="n">nc_fr</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;title&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;postfix&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="n">letter_date</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"date"</span><span class="p">))</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
+            <span class="n">letter</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">letter_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%m/</span><span class="si">%e</span><span class="s2">/%y"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"0"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+            <span class="n">outfile_name_stub</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_id'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">to</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"to"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">to</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">))</span>
+            <span class="n">nc_to</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'title'</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'name'</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">to</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'postfix'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">fr</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"from"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">fr</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span><span class="o">.</span><span class="n">ranks_and_roles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">))</span>
+            <span class="n">nc_fr</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'title'</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'name'</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'postfix'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">nc_fr</span><span class="p">)</span>
             <span class="c1"># The subject has to be upper case and have no trailing period, but what</span>
-            <span class="c1"># if it wasn&#39;t entered in the DB like that...this ensures that it appears</span>
+            <span class="c1"># if it wasn't entered in the DB like that...this ensures that it appears</span>
             <span class="c1"># this way in the final letter.</span>
-            <span class="n">letter</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">letter</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
-            <span class="n">letter</span><span class="p">[</span><span class="s2">&quot;encls&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">string</span><span class="o">.</span><span class="n">ascii_lowercase</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">) </span><span class="si">{</span><span class="n">enc</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">+</span><span class="n">enc</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
-                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">enc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">letter</span><span class="p">[</span><span class="s2">&quot;encls&quot;</span><span class="p">])</span>
+            <span class="n">letter</span><span class="p">[</span><span class="s2">"subject"</span><span class="p">]</span> <span class="o">=</span> <span class="n">letter</span><span class="p">[</span><span class="s2">"subject"</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+            <span class="n">letter</span><span class="p">[</span><span class="s2">"encls"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">string</span><span class="o">.</span><span class="n">ascii_lowercase</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">) </span><span class="si">{</span><span class="n">enc</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">+</span><span class="n">enc</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">enc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">letter</span><span class="p">[</span><span class="s2">"encls"</span><span class="p">])</span>
             <span class="p">]</span>
-            <span class="n">letter</span><span class="p">[</span><span class="s2">&quot;refs&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">string</span><span class="o">.</span><span class="n">ascii_lowercase</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">) </span><span class="si">{</span><span class="n">ref</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">+</span><span class="n">ref</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
-                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ref</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">letter</span><span class="p">[</span><span class="s2">&quot;refs&quot;</span><span class="p">])</span>
+            <span class="n">letter</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">string</span><span class="o">.</span><span class="n">ascii_lowercase</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">) </span><span class="si">{</span><span class="n">ref</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">+</span><span class="n">ref</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ref</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">letter</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">])</span>
             <span class="p">]</span>
             <span class="c1"># ensure that all paras end in a (single) period</span>
-            <span class="n">letter</span><span class="p">[</span><span class="s2">&quot;paras&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">para</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s2">.&quot;</span> <span class="k">for</span> <span class="n">para</span> <span class="ow">in</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;paras&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)]</span>
+            <span class="n">letter</span><span class="p">[</span><span class="s2">"paras"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">para</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s2">."</span> <span class="k">for</span> <span class="n">para</span> <span class="ow">in</span> <span class="n">letter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"paras"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
-                <span class="s2">&quot;naval_correspondence.tex&quot;</span><span class="p">,</span> <span class="n">outfile_name_stub</span> <span class="o">+</span> <span class="s2">&quot;_nc.tex&quot;</span><span class="p">,</span> <span class="n">contents</span><span class="o">=</span><span class="n">letter</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="n">nc_to</span><span class="p">,</span> <span class="n">fr</span><span class="o">=</span><span class="n">nc_fr</span>
+                <span class="s2">"naval_correspondence.tex"</span><span class="p">,</span> <span class="n">outfile_name_stub</span> <span class="o">+</span> <span class="s2">"_nc.tex"</span><span class="p">,</span> <span class="n">contents</span><span class="o">=</span><span class="n">letter</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="n">nc_to</span><span class="p">,</span> <span class="n">fr</span><span class="o">=</span><span class="n">nc_fr</span>
             <span class="p">)</span></div>
 </div>
 
@@ -207,7 +218,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

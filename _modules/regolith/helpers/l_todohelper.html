@@ -6,17 +6,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>regolith.helpers.l_todohelper &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../../../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helpers/l_todohelper.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=cca77546"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -46,6 +49,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../rc.html#user-configuration">User Configuration</a></li>
@@ -54,7 +60,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../collections/index.html">Collections</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../commands/index.html">Regolith Commands</a></li>
@@ -88,96 +99,112 @@
            <div itemprop="articleBody">
              
   <h1>Source code for regolith.helpers.l_todohelper</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Helper for listing the to-do tasks.</span>
+<span></span><span class="sd">"""Helper for listing the to-do tasks.</span>
 
-<span class="sd">Tasks are gathered from people.yml, milestones, and group meeting actions.&quot;&quot;&quot;</span>
+<span class="sd">Tasks are gathered from people.yml, milestones, and group meeting</span>
+<span class="sd">actions.</span>
+<span class="sd">"""</span>
 
-<span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
-<span class="kn">import</span> <span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 
-<span class="kn">import</span> <span class="nn">dateutil.parser</span> <span class="k">as</span> <span class="nn">date_parser</span>
-<span class="kn">from</span> <span class="nn">gooey</span> <span class="kn">import</span> <span class="n">GooeyParser</span>
-<span class="kn">from</span> <span class="nn">nameparser</span> <span class="kn">import</span> <span class="n">HumanName</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dateutil.parser</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">date_parser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gooey</span><span class="w"> </span><span class="kn">import</span> <span class="n">GooeyParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nameparser</span><span class="w"> </span><span class="kn">import</span> <span class="n">HumanName</span>
 
-<span class="kn">from</span> <span class="nn">regolith.fsclient</span> <span class="kn">import</span> <span class="n">_id_key</span>
-<span class="kn">from</span> <span class="nn">regolith.helpers.basehelper</span> <span class="kn">import</span> <span class="n">SoutHelperBase</span>
-<span class="kn">from</span> <span class="nn">regolith.schemas</span> <span class="kn">import</span> <span class="n">PROJECTUM_ACTIVE_STATI</span><span class="p">,</span> <span class="n">alloweds</span>
-<span class="kn">from</span> <span class="nn">regolith.tools</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.fsclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">_id_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helpers.basehelper</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoutHelperBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">PROJECTUM_ACTIVE_STATI</span><span class="p">,</span> <span class="n">alloweds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">all_docs_from_collection</span><span class="p">,</span>
-    <span class="n">document_by_value</span><span class="p">,</span>
     <span class="n">get_pi_id</span><span class="p">,</span>
+    <span class="n">get_todo_order</span><span class="p">,</span>
     <span class="n">key_value_pair_filter</span><span class="p">,</span>
     <span class="n">print_task</span><span class="p">,</span>
+    <span class="n">strip_str</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">&quot;todos&quot;</span>
-<span class="n">HELPER_TARGET</span> <span class="o">=</span> <span class="s2">&quot;l_todo&quot;</span>
+<span class="n">TARGET_COLL</span> <span class="o">=</span> <span class="s2">"todos"</span>
+<span class="n">HELPER_TARGET</span> <span class="o">=</span> <span class="s2">"l-todo"</span>
 <span class="n">Importance</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># eisenhower matrix (important|urgent) tt=3, tf=2, ft=1, ff=0</span>
-<span class="n">STATI</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;accepted&quot;</span><span class="p">,</span> <span class="s2">&quot;downloaded&quot;</span><span class="p">,</span> <span class="s2">&quot;inprep&quot;</span><span class="p">]</span>
+<span class="n">STATI</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"accepted"</span><span class="p">,</span> <span class="s2">"downloaded"</span><span class="p">,</span> <span class="s2">"inprep"</span><span class="p">]</span>
 
-<span class="n">TODO_STATI</span> <span class="o">=</span> <span class="n">alloweds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;TODO_STATI&quot;</span><span class="p">)</span>
+<span class="n">TODO_STATI</span> <span class="o">=</span> <span class="n">alloweds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"TODO_STATI"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="subparser">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_todohelper.subparser">[docs]</a>
-<span class="k">def</span> <span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">subparser</span><span class="p">(</span><span class="n">subpi</span><span class="p">):</span>
     <span class="n">listbox_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">date_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">int_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subpi</span><span class="p">,</span> <span class="n">GooeyParser</span><span class="p">):</span>
-        <span class="n">listbox_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Listbox&quot;</span>
-        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;DateChooser&quot;</span>
-        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">&quot;widget&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;IntegerField&quot;</span>
-        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">&quot;gooey_options&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+        <span class="n">listbox_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Listbox"</span>
+        <span class="n">date_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"DateChooser"</span>
+        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">"widget"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"IntegerField"</span>
+        <span class="n">int_kwargs</span><span class="p">[</span><span class="s2">"gooey_options"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
 
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--short&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;?&quot;</span><span class="p">,</span>
+        <span class="s2">"--short"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"?"</span><span class="p">,</span>
         <span class="n">const</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Filter for tasks of short duration. &quot;</span>
-        <span class="s2">&quot;All items with a duration &lt;= # mins, will be returned &quot;</span>
-        <span class="s2">&quot;if the number # is specified.&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Filter for tasks of short duration. "</span>
+        <span class="s2">"All items with a duration &lt;= # mins, will be returned "</span>
+        <span class="s2">"if the number # is specified."</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-t&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--tags&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Filter tasks by tags. Items are returned if they contain any of the tags listed&quot;</span><span class="p">,</span>
+        <span class="s2">"-t"</span><span class="p">,</span>
+        <span class="s2">"--tags"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Filter tasks by tags. Items are returned if they contain any of the tags listed"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-s&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--stati&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span>
+        <span class="s2">"-s"</span><span class="p">,</span>
+        <span class="s2">"--stati"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
         <span class="n">choices</span><span class="o">=</span><span class="n">TODO_STATI</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Filter tasks with specific stati&quot;</span><span class="p">,</span>
-        <span class="n">default</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;started&quot;</span><span class="p">],</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Filter tasks with specific stati"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">[</span><span class="s2">"started"</span><span class="p">],</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
         <span class="o">**</span><span class="n">listbox_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-o&quot;</span><span class="p">,</span> <span class="s2">&quot;--outstandingreview&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;List outstanding reviews&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-o"</span><span class="p">,</span> <span class="s2">"--outstandingreview"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"List outstanding reviews"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-v"</span><span class="p">,</span> <span class="s2">"--verbose"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Also print the notes of each task"</span><span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-a&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--assigned-to&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Filter tasks that are assigned to this user id. Default id is saved in user.json. &quot;</span><span class="p">,</span>
+        <span class="s2">"-a"</span><span class="p">,</span>
+        <span class="s2">"--assigned-to"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Filter tasks that are assigned to this user id. Default id is saved in user.json. "</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-b&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--assigned-by&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;?&quot;</span><span class="p">,</span>
-        <span class="n">const</span><span class="o">=</span><span class="s2">&quot;default_id&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Filter tasks that are assigned to other members by this user id. Default id is saved in user.json. &quot;</span><span class="p">,</span>
+        <span class="s2">"-b"</span><span class="p">,</span>
+        <span class="s2">"--assigned-by"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"?"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">const</span><span class="o">=</span><span class="s2">"default_id"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Filter tasks that are assigned to other members by this user id. Default id is saved in user.json. "</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--date&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Enter a date such that the helper can calculate how many days are left &quot;</span>
-        <span class="s2">&quot;from that date to the due-date. Default is today.&quot;</span><span class="p">,</span>
+        <span class="s2">"--date"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Enter a date such that the helper can calculate how many days are left "</span>
+        <span class="s2">"from that date to the due-date. Default is today."</span><span class="p">,</span>
         <span class="o">**</span><span class="n">date_kwargs</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;-f&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;--filter&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Search this collection by giving key element pairs. &#39;-f description paper&#39; will return tasks &quot;</span>
-        <span class="s2">&quot;with description containing &#39;paper&#39; &quot;</span><span class="p">,</span>
+        <span class="s2">"-f"</span><span class="p">,</span>
+        <span class="s2">"--filter"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">strip_str</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Search this collection by giving key element pairs. '-f description paper' will return tasks "</span>
+        <span class="s2">"with description containing 'paper' "</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">subpi</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-i"</span><span class="p">,</span>
+        <span class="s2">"--index"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"List only the tasks with these indices. '-i 12 15' will return tasks 12 and 15"</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">subpi</span></div>
@@ -186,145 +213,170 @@
 
 <div class="viewcode-block" id="TodoListerHelper">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_todohelper.TodoListerHelper">[docs]</a>
-<span class="k">class</span> <span class="nc">TodoListerHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for listing the to-do tasks.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TodoListerHelper</span><span class="p">(</span><span class="n">SoutHelperBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper for listing the to-do tasks.</span>
 
-<span class="sd">    Tasks are gathered from people.yml, milestones, and group meeting actions.&quot;&quot;&quot;</span>
+<span class="sd">    Tasks are gathered from people.yml, milestones, and group meeting</span>
+<span class="sd">    actions.</span>
+<span class="sd">    """</span>
 
     <span class="c1"># btype must be the same as helper target in helper.py</span>
     <span class="n">btype</span> <span class="o">=</span> <span class="n">HELPER_TARGET</span>
-    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;refereeReports&quot;</span><span class="p">,</span> <span class="s2">&quot;proposalReviews&quot;</span><span class="p">]</span>
+    <span class="n">needed_colls</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"refereeReports"</span><span class="p">,</span> <span class="s2">"proposalReviews"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="TodoListerHelper.construct_global_ctx">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_todohelper.TodoListerHelper.construct_global_ctx">[docs]</a>
-    <span class="k">def</span> <span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the global context&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_global_ctx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constructs the global context."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">construct_global_ctx</span><span class="p">()</span>
         <span class="n">gtx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
-        <span class="k">if</span> <span class="s2">&quot;groups&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"groups"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">pi_id</span> <span class="o">=</span> <span class="n">get_pi_id</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span>
-        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">colls</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">collname</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span> <span class="k">for</span> <span class="n">collname</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span>
-        <span class="p">]</span>
-        <span class="k">for</span> <span class="n">db</span><span class="p">,</span> <span class="n">coll</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">,</span> <span class="n">colls</span><span class="p">):</span>
-            <span class="n">gtx</span><span class="p">[</span><span class="n">db</span><span class="p">]</span> <span class="o">=</span> <span class="n">coll</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;all_docs_from_collection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;float&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;str&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
-        <span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;zip&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
+        <span class="n">rc</span><span class="o">.</span><span class="n">coll</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TARGET_COLL</span><span class="si">}</span><span class="s2">"</span>
+        <span class="c1"># sout reads one document of the target collection by id, so only the</span>
+        <span class="c1"># collections it goes through in full are gathered here</span>
+        <span class="k">for</span> <span class="n">collname</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">needed_colls</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">collname</span> <span class="o">==</span> <span class="n">TARGET_COLL</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">gtx</span><span class="p">[</span><span class="n">collname</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="n">collname</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">_id_key</span><span class="p">)</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"all_docs_from_collection"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_docs_from_collection</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"float"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"str"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span>
+        <span class="n">gtx</span><span class="p">[</span><span class="s2">"zip"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">zip</span></div>
 
 
 <div class="viewcode-block" id="TodoListerHelper.sout">
 <a class="viewcode-back" href="../../../api/regolith.helpers.html#regolith.helpers.l_todohelper.TodoListerHelper.sout">[docs]</a>
-    <span class="k">def</span> <span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">rc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rc</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">default_user_id</span>
             <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span>
-                    <span class="s2">&quot;Please set default_user_id in &#39;~/.config/regolith/user.json&#39;, &quot;</span>
-                    <span class="s2">&quot;or you need to enter your group id in the command line&quot;</span>
+                    <span class="s2">"Please set default_user_id in '~/.config/regolith/user.json', "</span>
+                    <span class="s2">"or you need to enter your group id in the command line"</span>
                 <span class="p">)</span>
                 <span class="k">return</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">person</span> <span class="o">=</span> <span class="n">document_by_value</span><span class="p">(</span><span class="n">all_docs_from_collection</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="p">,</span> <span class="s2">&quot;todos&quot;</span><span class="p">),</span> <span class="s2">&quot;_id&quot;</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">)</span>
-            <span class="n">gather_todos</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;todos&quot;</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="n">person</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"todos"</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">)</span>
+            <span class="n">gather_todos</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"todos"</span><span class="p">,</span> <span class="p">[])</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The id you entered can&#39;t be found in todos.yml.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"The id you entered can't be found in todos.yml."</span><span class="p">)</span>
             <span class="k">return</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="p">:</span>
             <span class="n">today</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">today</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">date</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">stati</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;started&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">stati</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"started"</span><span class="p">]:</span>
             <span class="n">rc</span><span class="o">.</span><span class="n">stati</span> <span class="o">=</span> <span class="n">PROJECTUM_ACTIVE_STATI</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">filter</span><span class="p">:</span>
             <span class="n">gather_todos</span> <span class="o">=</span> <span class="n">key_value_pair_filter</span><span class="p">(</span><span class="n">gather_todos</span><span class="p">,</span> <span class="n">rc</span><span class="o">.</span><span class="n">filter</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+            <span class="n">gather_todos</span> <span class="o">=</span> <span class="p">[</span><span class="n">todo</span> <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">gather_todos</span> <span class="k">if</span> <span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"running_index"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">found_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"running_index"</span><span class="p">)</span> <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">gather_todos</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">index</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">found_indices</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"There is no task with index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">. "</span>
+                        <span class="s2">"Please check the index against the full list from regolith helper l_todo."</span>
+                    <span class="p">)</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">short</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">gather_todos</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
-                <span class="k">if</span> <span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;duration&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">float</span><span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;duration&quot;</span><span class="p">))</span> <span class="o">&gt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">short</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">float</span><span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">))</span> <span class="o">&gt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">short</span><span class="p">):</span>
                     <span class="n">gather_todos</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">todo</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">tags</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">gather_todos</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
                 <span class="n">takeme</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">rc</span><span class="o">.</span><span class="n">tags</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tags&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+                    <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">,</span> <span class="p">[]):</span>
                         <span class="n">takeme</span> <span class="o">=</span> <span class="kc">True</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">takeme</span><span class="p">:</span>
                     <span class="n">gather_todos</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">todo</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span> <span class="o">==</span> <span class="s2">&quot;default_id&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span> <span class="o">==</span> <span class="s2">"default_id"</span><span class="p">:</span>
                 <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span> <span class="o">=</span> <span class="n">rc</span><span class="o">.</span><span class="n">default_user_id</span>
             <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">gather_todos</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
-                <span class="k">if</span> <span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;assigned_by&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assigned_by"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_by</span><span class="p">:</span>
                     <span class="n">gather_todos</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">todo</span><span class="p">)</span>
-        <span class="n">len_of_started_tasks</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">len_of_started_tasks</span><span class="p">,</span> <span class="n">len_of_backburner_tasks</span><span class="p">,</span> <span class="n">len_of_cancelled_tasks</span><span class="p">,</span> <span class="n">len_of_finished_tasks</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
         <span class="n">milestones</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">gather_todos</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;milestone: &quot;</span> <span class="ow">in</span> <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="s2">"milestone: "</span> <span class="ow">in</span> <span class="n">todo</span><span class="p">[</span><span class="s2">"description"</span><span class="p">]:</span>
                 <span class="n">milestones</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="k">elif</span> <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;started&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">todo</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"started"</span><span class="p">:</span>
                 <span class="n">len_of_started_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">todo</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"backburner"</span><span class="p">:</span>
+                <span class="n">len_of_backburner_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">todo</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"cancelled"</span><span class="p">:</span>
+                <span class="n">len_of_cancelled_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">todo</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"finished"</span><span class="p">:</span>
+                <span class="n">len_of_finished_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">" item with invalid status: </span><span class="si">{</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'description'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'running_index'</span><span class="p">)</span><span class="si">}</span><span class="s2">), "</span>
+                    <span class="sa">f</span><span class="s2">"status: </span><span class="si">{</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'status'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+        <span class="n">finished_start</span> <span class="o">=</span> <span class="n">len_of_backburner_tasks</span> <span class="o">+</span> <span class="n">len_of_cancelled_tasks</span>
+        <span class="n">finished_end</span> <span class="o">=</span> <span class="n">finished_start</span> <span class="o">+</span> <span class="n">len_of_finished_tasks</span>
         <span class="n">len_of_tasks</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">gather_todos</span><span class="p">)</span>  <span class="c1"># - milestones</span>
         <span class="k">for</span> <span class="n">todo</span> <span class="ow">in</span> <span class="n">gather_todos</span><span class="p">:</span>
             <span class="n">_format_todos</span><span class="p">(</span><span class="n">todo</span><span class="p">,</span> <span class="n">today</span><span class="p">)</span>
-        <span class="n">gather_todos</span><span class="p">[:</span><span class="n">len_of_tasks</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">gather_todos</span><span class="p">[:</span><span class="n">len_of_tasks</span><span class="p">],</span>
-            <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="s2">&quot;importance&quot;</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="s2">&quot;order&quot;</span><span class="p">],</span> <span class="o">-</span><span class="n">k</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;duration&quot;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)),</span>
+        <span class="n">gather_todos</span><span class="p">[:]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">gather_todos</span><span class="p">[:],</span>
+            <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="s2">"importance"</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="s2">"order"</span><span class="p">],</span> <span class="o">-</span><span class="n">k</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)),</span>
         <span class="p">)</span>
-        <span class="n">gather_todos</span><span class="p">[</span><span class="n">len_of_started_tasks</span><span class="p">:</span><span class="n">len_of_tasks</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">gather_todos</span><span class="p">[</span><span class="n">len_of_started_tasks</span><span class="p">:</span><span class="n">len_of_tasks</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">k</span><span class="p">[</span><span class="s2">&quot;sort_finished&quot;</span><span class="p">])</span>
+        <span class="n">gather_todos</span><span class="p">[</span><span class="n">finished_start</span><span class="p">:</span><span class="n">finished_end</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">gather_todos</span><span class="p">[</span><span class="n">finished_start</span><span class="p">:</span><span class="n">finished_end</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="s2">"sort_finished"</span><span class="p">])</span>
         <span class="p">)</span>
         <span class="n">gather_todos</span><span class="p">[</span><span class="n">len_of_tasks</span><span class="p">:]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">gather_todos</span><span class="p">[</span><span class="n">len_of_tasks</span><span class="p">:],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="s2">&quot;order&quot;</span><span class="p">],</span> <span class="o">-</span><span class="n">k</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;duration&quot;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">))</span>
+            <span class="n">gather_todos</span><span class="p">[</span><span class="n">len_of_tasks</span><span class="p">:],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="s2">"order"</span><span class="p">],</span> <span class="o">-</span><span class="n">k</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">,</span> <span class="mi">10000</span><span class="p">))</span>
         <span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="s2">&quot;If the indices are far from being in numerical order, please renumber them &quot;</span>
-            <span class="s2">&quot;by running regolith helper u_todo -r&quot;</span>
+            <span class="s2">"If the indices are far from being in numerical order, please renumber them "</span>
+            <span class="s2">"by running regolith helper u_todo -r"</span>
         <span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(index) action (days to due date|importance|expected duration (mins)|tags|assigned by)&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">80</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"(index) action (days to due date|importance|expected duration (mins)|tags|assigned by)"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">80</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">gather_todos</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">print_task</span><span class="p">(</span><span class="n">gather_todos</span><span class="p">,</span> <span class="n">stati</span><span class="o">=</span><span class="n">rc</span><span class="o">.</span><span class="n">stati</span><span class="p">)</span>
+            <span class="n">print_task</span><span class="p">(</span><span class="n">gather_todos</span><span class="p">,</span> <span class="n">stati</span><span class="o">=</span><span class="n">rc</span><span class="o">.</span><span class="n">stati</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">rc</span><span class="o">.</span><span class="n">verbose</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">outstandingreview</span><span class="p">:</span>
-            <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;proposalReviews&quot;</span><span class="p">]</span>
-            <span class="n">man</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">&quot;refereeReports&quot;</span><span class="p">]</span>
+            <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"proposalReviews"</span><span class="p">]</span>
+            <span class="n">man</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtx</span><span class="p">[</span><span class="s2">"refereeReports"</span><span class="p">]</span>
             <span class="n">outstanding_todo</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">for</span> <span class="n">manuscript</span> <span class="ow">in</span> <span class="n">man</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;reviewer&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reviewer"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">:</span>
                     <span class="k">continue</span>
-                <span class="k">if</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;status&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="n">STATI</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">STATI</span><span class="p">:</span>
                     <span class="n">out</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Manuscript by </span><span class="si">{</span><span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;first_author_last_name&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;journal&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;is due on </span><span class="si">{</span><span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;due_date&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Manuscript by </span><span class="si">{</span><span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'first_author_last_name'</span><span class="p">)</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'journal'</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
+                        <span class="sa">f</span><span class="s2">"is due on </span><span class="si">{</span><span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'due_date'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
-                    <span class="n">outstanding_todo</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">out</span><span class="p">,</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;due_date&quot;</span><span class="p">),</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;status&quot;</span><span class="p">)))</span>
+                    <span class="n">outstanding_todo</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">out</span><span class="p">,</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"due_date"</span><span class="p">),</span> <span class="n">manuscript</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)))</span>
             <span class="k">for</span> <span class="n">proposal</span> <span class="ow">in</span> <span class="n">prop</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;reviewer&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reviewer"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rc</span><span class="o">.</span><span class="n">assigned_to</span><span class="p">:</span>
                     <span class="k">continue</span>
-                <span class="k">if</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;status&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="n">STATI</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;names&quot;</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
-                        <span class="n">name</span> <span class="o">=</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;names&quot;</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">STATI</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"names"</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
+                        <span class="n">name</span> <span class="o">=</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"names"</span><span class="p">))</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">name</span> <span class="o">=</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;names&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                        <span class="n">name</span> <span class="o">=</span> <span class="n">HumanName</span><span class="p">(</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"names"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                     <span class="n">out</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Proposal by </span><span class="si">{</span><span class="n">name</span><span class="o">.</span><span class="n">last</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;agency&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;requester&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;is due on </span><span class="si">{</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;due_date&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Proposal by </span><span class="si">{</span><span class="n">name</span><span class="o">.</span><span class="n">last</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'agency'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'requester'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+                        <span class="sa">f</span><span class="s2">"is due on </span><span class="si">{</span><span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'due_date'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
-                    <span class="n">outstanding_todo</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">out</span><span class="p">,</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;due_date&quot;</span><span class="p">),</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;status&quot;</span><span class="p">)))</span>
+                    <span class="n">outstanding_todo</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">out</span><span class="p">,</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"due_date"</span><span class="p">),</span> <span class="n">proposal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)))</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">outstanding_todo</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Outstanding Reviews:&quot;</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Outstanding Reviews:"</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
             <span class="n">outstanding_todo</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">outstanding_todo</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
             <span class="k">for</span> <span class="n">stati</span> <span class="ow">in</span> <span class="n">STATI</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">stati</span> <span class="ow">in</span> <span class="p">[</span><span class="n">output</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">output</span> <span class="ow">in</span> <span class="n">outstanding_todo</span><span class="p">]:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stati</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stati</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">continue</span>
                 <span class="k">for</span> <span class="n">output</span> <span class="ow">in</span> <span class="n">outstanding_todo</span><span class="p">:</span>
@@ -336,8 +388,8 @@
 
 
 
-<span class="k">def</span> <span class="nf">_format_todos</span><span class="p">(</span><span class="n">todo</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;datify dates, set orders etc and update to-do items in place</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_format_todos</span><span class="p">(</span><span class="n">todo</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Datify dates, set orders etc and update to-do items in place.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -347,18 +399,14 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    nothing</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">&quot;due_date&quot;</span><span class="p">],</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;due_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">&quot;due_date&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;end_date&quot;</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">&quot;end_date&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-    <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;days_to_due&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;due_date&quot;</span><span class="p">)</span> <span class="o">-</span> <span class="n">today</span><span class="p">)</span><span class="o">.</span><span class="n">days</span>
-    <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;sort_finished&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;end_date&quot;</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">1900</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">-</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">1900</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">days</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;order&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">&quot;days_to_due&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)))</span>
-    <span class="k">except</span> <span class="ne">OverflowError</span><span class="p">:</span>
-        <span class="n">todo</span><span class="p">[</span><span class="s2">&quot;order&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">"due_date"</span><span class="p">],</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">todo</span><span class="p">[</span><span class="s2">"due_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">"due_date"</span><span class="p">])</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"end_date"</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">todo</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">date_parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">"end_date"</span><span class="p">])</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
+    <span class="n">todo</span><span class="p">[</span><span class="s2">"days_to_due"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"due_date"</span><span class="p">)</span> <span class="o">-</span> <span class="n">today</span><span class="p">)</span><span class="o">.</span><span class="n">days</span>
+    <span class="n">todo</span><span class="p">[</span><span class="s2">"sort_finished"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">todo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"end_date"</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">1900</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">-</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">1900</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">days</span>
+    <span class="n">todo</span><span class="p">[</span><span class="s2">"order"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_todo_order</span><span class="p">(</span><span class="n">todo</span><span class="p">[</span><span class="s2">"days_to_due"</span><span class="p">])</span>
     <span class="k">return</span>
 </pre></div>
 
@@ -369,7 +417,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

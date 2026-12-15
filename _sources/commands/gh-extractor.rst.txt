@@ -1,0 +1,16 @@
+gh-extractor
+============
+
+.. code-block:: bash
+
+	usage: regolith gh-extractor [-h] [--repo REPO] [--all] [--token TOKEN] owner
+
+	positional arguments:
+	  owner          GitHub owner or organization
+
+	options:
+	  -h, --help     show this help message and exit
+	  --repo REPO    Single repository name
+	  --all          Extract all active repositories
+	  --token TOKEN  GitHub token (or set GITHUB_TOKEN)
+

@@ -7,22 +7,25 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Software &mdash; Regolith - Academic group content management system</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
     <link rel="shortcut icon" href="../_static/regolith-logo.ico"/>
     <link rel="canonical" href="https://regro.github.io/regolith/collections/software.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=016a97bc"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=cca77546"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Students" href="students.html" />
-    <link rel="prev" title="Refereereports" href="refereeReports.html" /> 
+    <link rel="prev" title="Slides" href="slides.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -49,6 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../mission-control.html">Mission Control</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html">Top-level Configuration Keys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#keys-usually-set-by-cli">Keys Usually Set by CLI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rc.html#user-configuration">User Configuration</a></li>
@@ -69,6 +75,9 @@
 <li class="toctree-l2"><a class="reference internal" href="groups.html">Groups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="institutions.html">Institutions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="jobs.html">Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_goals.html">Mc_Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_projects.html">Mc_Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mc_tasks.html">Mc_Tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meetings.html">Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="news.html">News</a></li>
 <li class="toctree-l2"><a class="reference internal" href="people.html">People</a></li>
@@ -79,6 +88,7 @@
 <li class="toctree-l2"><a class="reference internal" href="proposals.html">Proposals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reading_lists.html">Reading_Lists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="refereeReports.html">Refereereports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slides.html">Slides</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Software</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#schema">Schema</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#yaml-example">YAML Example</a></li>
@@ -86,12 +96,18 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="students.html">Students</a></li>
+<li class="toctree-l2"><a class="reference internal" href="talks.html">Talks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="todos.html">Todos</a></li>
 </ul>
 </li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Regolith API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">regolith package</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/regolith.html">Package API</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../commands/index.html">Regolith Commands</a></li>
@@ -117,6 +133,7 @@
           <li class="breadcrumb-item"><a href="index.html">Collections</a></li>
       <li class="breadcrumb-item active">Software</li>
       <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/regro/regolith/blob/main/docs/source/collections/software.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -130,50 +147,277 @@
 <section id="schema">
 <h2>Schema<a class="headerlink" href="#schema" title="Link to this heading"></a></h2>
 <p>The following lists key names mapped to its type and meaning for each entry.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">_id<span class="colon">:</span></dt>
 <dd class="field-odd"><p>string, package id, required</p>
 </dd>
 <dt class="field-even">active<span class="colon">:</span></dt>
 <dd class="field-even"><p>boolean, the status whether the package is actively maintained or not., required</p>
 </dd>
-<dt class="field-odd">grants<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list, grant(s) that supported package development/maintenance, required</p>
+<dt class="field-odd">author<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list, The authors that contribute to the software., required</p>
 </dd>
-<dt class="field-even">groups<span class="colon">:</span></dt>
-<dd class="field-even"><p>list, research group(s) that develop the package., required</p>
+<dt class="field-even">grants<span class="colon">:</span></dt>
+<dd class="field-even"><p>list, grant(s) that supported package development/maintenance, required</p>
 </dd>
-<dt class="field-odd">url<span class="colon">:</span></dt>
-<dd class="field-odd"><p>string, url to the package on GitHub or GitLab, etc., required</p>
+<dt class="field-odd">org_name<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, The organization name of the released software., required</p>
+</dd>
+<dt class="field-even">platform_name<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, The platform that the software releases., required</p>
+</dd>
+<dt class="field-odd">program_description<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, The short description of the software., required</p>
+</dd>
+<dt class="field-even">release<span class="colon">:</span></dt>
+<dd class="field-even"><p>list, The release information of the software., required</p>
+<dl class="field-list">
+<dt class="field-odd">type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict, optional</p>
+<dl class="field-list">
+<dt class="field-odd">major<span class="colon">:</span></dt>
+<dd class="field-odd"><p>integer, The major release number of the software at the release., optional</p>
+</dd>
+<dt class="field-even">minor<span class="colon">:</span></dt>
+<dd class="field-even"><p>integer, The minor release number of the software at the release., optional</p>
+</dd>
+<dt class="field-odd">patch<span class="colon">:</span></dt>
+<dd class="field-odd"><p>integer, The patch number of the software at the release., optional</p>
+</dd>
+<dt class="field-even">release_type<span class="colon">:</span></dt>
+<dd class="field-even"><p>string, The type of release: ‘major’, ‘minor’, ‘patch’, or ‘pre-release’., optional</p>
+<dl class="simple">
+<dt>Allowed values:</dt><dd><ul class="simple">
+<li><p>major</p></li>
+<li><p>minor</p></li>
+<li><p>patch</p></li>
+<li><p>pre-release</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">pre_release<span class="colon">:</span></dt>
+<dd class="field-odd"><p>integer, The number of the release candidate when the release_type is ‘pre-release’. Pattern follows major.minor.patch-rc.pre_release., optional</p>
+</dd>
+<dt class="field-even">release_date<span class="colon">:</span></dt>
+<dd class="field-even"><p>[‘string’, ‘date’], The date of release of the software., optional</p>
+</dd>
+<dt class="field-odd">summary<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, The summary of main updates in the release., optional</p>
+</dd>
+<dt class="field-even">changes<span class="colon">:</span></dt>
+<dd class="field-even"><p>list, Brief list of changes in the release., optional</p>
+</dd>
+<dt class="field-odd">release_id<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, The id of the release in the GH page of the released software, which is used to build the url pointing to the release given the ‘org_name’ and ‘repo_name’., optional</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">repo_name<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string, The repository name of the released software., required</p>
 </dd>
 </dl>
 </section>
 <section id="yaml-example">
 <h2>YAML Example<a class="headerlink" href="#yaml-example" title="Link to this heading"></a></h2>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">unique-package-id</span><span class="p">:</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">diffpy.distanceprinter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Xiaohao Yang</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dasun Abeykoon</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Scopatz, A</span>
+<span class="w">  </span><span class="nt">grants</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NSF Funding</span>
+<span class="w">  </span><span class="nt">org_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">diffpy</span>
+<span class="w">  </span><span class="nt">platform_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Github</span>
+<span class="w">  </span><span class="nt">program_description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Distance Printer, calculate the inter atomic distances.</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">Part of xPDFsuite</span>
+<span class="w">  </span><span class="nt">release</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">changes</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Python 3.14 and something else</span>
+<span class="w">      </span><span class="nt">major</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">      </span><span class="nt">minor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">patch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">      </span><span class="nt">release_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2025-10-26'</span>
+<span class="w">      </span><span class="nt">release_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0.0</span>
+<span class="w">      </span><span class="nt">release_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minor</span>
+<span class="w">      </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Python 3.14 and something else</span>
+<span class="w">  </span><span class="nt">repo_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">diffpy.distanceprinter</span>
+<span class="nt">diffpy.srxplanar</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Xiaohao Yang</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rundong Hua</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Zhiming Xu</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scopatz</span>
+<span class="w">  </span><span class="nt">grants</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NSF Funding</span>
+<span class="w">  </span><span class="nt">org_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">diffpy</span>
+<span class="w">  </span><span class="nt">platform_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Github</span>
+<span class="w">  </span><span class="nt">program_description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2D diffraction image integration using non splitting</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">pixel algorithm.</span>
+<span class="w">  </span><span class="nt">release</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">changes</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fix loadimage function correctly finds files when passed a relative</span>
+<span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">path.</span>
+<span class="w">      </span><span class="nt">major</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">minor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">      </span><span class="nt">patch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">release_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2025-10-26'</span>
+<span class="w">      </span><span class="nt">release_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0.1</span>
+<span class="w">      </span><span class="nt">release_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">patch</span>
+<span class="w">      </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Python 3.14 and something else</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">changes</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Change package to scikit-package level-5 standard.</span>
+<span class="w">      </span><span class="nt">major</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">      </span><span class="nt">minor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">patch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">pre_release</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">      </span><span class="nt">release_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2025-10-20'</span>
+<span class="w">      </span><span class="nt">release_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1.1-rc.2</span>
+<span class="w">      </span><span class="nt">release_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pre-release</span>
+<span class="w">      </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Package pre-release</span>
+<span class="w">  </span><span class="nt">repo_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">diffpy.srxplanar</span>
+<span class="nt">diffpy.utils</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sanjoon Bob Lee</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Zhiming Xu</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Tieqiong Zhang</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scopatz</span>
 <span class="w">  </span><span class="nt">grants</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dmref15</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SymPy-1.1</span>
-<span class="w">  </span><span class="nt">groups</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ergs</span>
-<span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/diffpy/diffpy.utils</span>
+<span class="w">  </span><span class="nt">org_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">diffpy</span>
+<span class="w">  </span><span class="nt">platform_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Github</span>
+<span class="w">  </span><span class="nt">program_description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">General utilities for analyzing diffraction data</span>
+<span class="w">  </span><span class="nt">release</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">changes</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deprecated Python 2 feature</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Changed to scikit-packaged standard</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Add some functionality</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Modify existing function to make convenient</span>
+<span class="w">      </span><span class="nt">major</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">      </span><span class="nt">minor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">patch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">      </span><span class="nt">release_date</span><span class="p">:</span><span class="w"> </span><span class="s">'2025-10-25'</span>
+<span class="w">      </span><span class="nt">release_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.1.0</span>
+<span class="w">      </span><span class="nt">release_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">major</span>
+<span class="w">      </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Python 3.14 and something else</span>
+<span class="w">  </span><span class="nt">repo_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">diffpy.utils</span>
 </pre></div>
 </div>
 </section>
 <section id="json-mongo-example">
 <h2>JSON/Mongo Example<a class="headerlink" href="#json-mongo-example" title="Link to this heading"></a></h2>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unique-package-id&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;grants&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;dmref15&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;SymPy-1.1&quot;</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy.distanceprinter"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Xiaohao Yang"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Dasun Abeykoon"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Scopatz, A"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;groups&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;ergs&quot;</span>
+<span class="w">    </span><span class="nt">"grants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"NSF Funding"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://github.com/diffpy/diffpy.utils&quot;</span>
+<span class="w">    </span><span class="nt">"org_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Github"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program_description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Distance Printer, calculate the inter atomic distances. Part of xPDFsuite"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"release"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"changes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"Python 3.14 and something else"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"major"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"minor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"patch"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-10-26"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"minor"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3.14 and something else"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"repo_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy.distanceprinter"</span>
+<span class="p">}</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy.srxplanar"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Xiaohao Yang"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Rundong Hua"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Zhiming Xu"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"scopatz"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"grants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"NSF Funding"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"org_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Github"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program_description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2D diffraction image integration using non splitting pixel algorithm."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"release"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"changes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"Fix loadimage function correctly finds files when passed a relative path."</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"major"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"minor"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"patch"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-10-26"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"patch"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3.14 and something else"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"changes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"Change package to scikit-package level-5 standard."</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"major"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"minor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"patch"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"pre_release"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-10-20"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.1-rc.2"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pre-release"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Package pre-release"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"repo_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy.srxplanar"</span>
+<span class="p">}</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nt">"_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy.utils"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Sanjoon Bob Lee"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Zhiming Xu"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Tieqiong Zhang"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"scopatz"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"grants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"dmref15"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"org_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Github"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program_description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"General utilities for analyzing diffraction data"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"release"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"changes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"Deprecated Python 2 feature"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"Changed to scikit-packaged standard"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"Add some functionality"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"Modify existing function to make convenient"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"major"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"minor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"patch"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-10-25"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.1.0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"release_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"major"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3.14 and something else"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"repo_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diffpy.utils"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -184,14 +428,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="refereeReports.html" class="btn btn-neutral float-left" title="Refereereports" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="slides.html" class="btn btn-neutral float-left" title="Slides" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="students.html" class="btn btn-neutral float-right" title="Students" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2024 The Trustees of Columbia University in the City of New York.</p>
+    <p>&#169; Copyright 2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-2026.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -28,7 +28,6 @@ The following lists key names mapped to its type and meaning for each entry.
 			* paused
 			* cancelled
 			* finished
-			* all
 	:type: string, type of deliverable, optional
 :description: string, explanation of projectum, optional
 :end_date: ['date', 'string'], projectum end date, yyyy-mm-dd., optional
@@ -53,7 +52,6 @@ The following lists key names mapped to its type and meaning for each entry.
 			* paused
 			* cancelled
 			* finished
-			* all
 	:type: string, type of kickoff deliverable. In general will be 'meeting'Allowed values are {', '.join(MILESTONE_TYPES)}, optional
 
 		Allowed values: 
@@ -100,7 +98,6 @@ The following lists key names mapped to its type and meaning for each entry.
 				* paused
 				* cancelled
 				* finished
-				* all
 		:type: string, type of milestone deliverable. Allowed values are {', '.join(MILESTONE_TYPES)}, optional
 
 			Allowed values: 
@@ -136,7 +133,6 @@ The following lists key names mapped to its type and meaning for each entry.
 		* paused
 		* cancelled
 		* finished
-		* all
 :supplementary_info_urls: list, list of urls that are links to repos gdocs, etc. that contain supplementary info such as data or code snippets, optional
 
 
@@ -224,10 +220,11 @@ YAML Example
 	    due_date: '2021-05-05'
 	    notes:
 	      - deliverable note
-	    platform: description of how and where the audience will access the deliverable.  Journal
-	      if it is a paper
+	    platform: description of how and where the audience will access the 
+	      deliverable.  Journal if it is a paper
 	    roll_out:
-	      - steps that the audience will take to access and interact with the deliverable
+	      - steps that the audience will take to access and interact with the 
+	        deliverable
 	      - not needed for paper submissions
 	    scope:
 	      - UCs that are supported or some other scope description if it is software
@@ -269,9 +266,9 @@ YAML Example
 	          - token that dereferences a figure or image in group local storage db
 	        slides_urls:
 	          - url to slides describing the development, e.g. Google slides url
-	        text: The samples have been synthesized and places in the sample cupboard.
-	          They turned out well and are blue as expected
-	      status: proposed
+	        text: The samples have been synthesized and places in the sample 
+	          cupboard. They turned out well and are blue as expected
+	      status: started
 	      tasks:
 	        - 1saefadf-wdaagea2
 	      type: meeting
@@ -471,7 +468,7 @@ JSON/Mongo Example
 	                ],
 	                "text": "The samples have been synthesized and places in the sample cupboard. They turned out well and are blue as expected"
 	            },
-	            "status": "proposed",
+	            "status": "started",
 	            "tasks": [
 	                "1saefadf-wdaagea2"
 	            ],

@@ -43,8 +43,8 @@ YAML Example
 	  actions:
 	    - (Everyone) Update overdue milestones
 	    - (Professor Billinge) Explore, and plan a machine learning project for DSI
-	    - (Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition
-	      for this DSI project
+	    - (Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle 
+	      competition for this DSI project
 	    - (Emil) Set up the slack channel for the DSI project
 	  agenda:
 	    - Review actions
@@ -84,12 +84,12 @@ YAML Example
 	    - Talked about fargo, and the merits (or lack thereof) of the Dakotas
 	    - Celebrated finished prums
 	    - Songhsheng holds journal club presentation on Machine Learning techniques
-	    - Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution
-	      and other ML topics
+	    - Discussed Linear Classification, Gradient Descent, Perceptrons, 
+	      Convolution and other ML topics
 	    - Discussed how we can derive scientific meaning from ML algorithms
 	    - Discussed real space versus reciprocal space
-	    - Finished journal club, had to postpone Akshay's presentation, and the Yoga session
-	      to next week
+	    - Finished journal club, had to postpone Akshay's presentation, and the Yoga
+	      session to next week
 	  month: 1
 	  place: Mudd 1106
 	  presentation:
@@ -105,8 +105,8 @@ YAML Example
 	  actions:
 	    - (Everyone) Update overdue milestones
 	    - (Professor Billinge) Explore, and plan a machine learning project for DSI
-	    - (Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle competition
-	      for this DSI project
+	    - (Professor Billinge, Emil, Yevgeny, Songsheng) Come up with a Kaggle 
+	      competition for this DSI project
 	    - (Emil) Set up the slack channel for the DSI project
 	  agenda:
 	    - Review actions
@@ -145,12 +145,12 @@ YAML Example
 	    - Talked about fargo, and the merits (or lack thereof) of the Dakotas
 	    - Celebrated finished prums
 	    - Songhsheng holds journal club presentation on Machine Learning techniques
-	    - Discussed Linear Classification, Gradient Descent, Perceptrons, Convolution
-	      and other ML topics
+	    - Discussed Linear Classification, Gradient Descent, Perceptrons, 
+	      Convolution and other ML topics
 	    - Discussed how we can derive scientific meaning from ML algorithms
 	    - Discussed real space versus reciprocal space
-	    - Finished journal club, had to postpone Akshay's presentation, and the Yoga session
-	      to next week
+	    - Finished journal club, had to postpone Akshay's presentation, and the Yoga
+	      session to next week
 	  month: 1
 	  place: Mudd 1106
 	  presentation:
