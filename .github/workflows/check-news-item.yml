@@ -1,16 +1,16 @@
-name: Check for News
+  name: Check for News
 
-on:
-  pull_request_target:
-    branches:
-      - main  # GitHub does not evaluate expressions in trigger filters; edit this value if your base branch is not main
+  on:
+    pull_request:
+      branches:
+        - main # GitHub does not evaluate expressions in trigger filters; edit this value if your base branch is not main
 
-permissions: 
-   contents: read
-   pull-requests: write
+  permissions:
+    contents: read
+    pull-requests: read
 
-jobs:
-  check-news-item:
-    uses: scikit-package/release-scripts/.github/workflows/_check-news-item.yml@0.1.0-rc.0
-    with:
-      project: regolith
+  jobs:
+    check-news-item:
+      uses: scikit-package/release-scripts/.github/workflows/_check-news-item.yml@0.2.0-rc.0
+      with:
+        project: regolith

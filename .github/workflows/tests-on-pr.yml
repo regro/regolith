@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   tests-on-pr:
-    uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.1.0-rc.0
+    uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.2.0-rc.0
     with:
       project: regolith
       c_extension: false
