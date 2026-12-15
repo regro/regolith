@@ -5,6 +5,10 @@ on:
     branches:
       - main  # GitHub does not evaluate expressions in trigger filters; edit this value if your base branch is not main
 
+permissions: 
+   contents: read
+   pull-requests: write
+
 jobs:
   check-news-item:
     uses: scikit-package/release-scripts/.github/workflows/_check-news-item.yml@0.1.0-rc.0
