@@ -59,6 +59,26 @@ def meals_by_day(expense):
     return sorted(days.items())
 
 
+def summarize_meals(rows):
+    """Work out the figures the expense report asks for about a meals
+    log.
+
+    Parameters
+    ----------
+    rows : list
+        The rows of the log, as returned by meals_by_day, with at least one row.
+
+    Returns
+    -------
+    tuple
+        The date of the last day on the log and the total amount requested over
+        all of its days.
+    """
+    last_date = max(date for date, _ in rows)
+    total = round(sum(sum(amounts.values()) for _, amounts in rows), 2)
+    return last_date, total
+
+
 def fill_form(template, rows, filename):
     """Write one copy of the meals log with the given rows filled in.
 
@@ -190,3 +210,9 @@ class MealsLogBuilder(BuilderBase):
                 filename = os.path.join(self.bldir, "{}{}.pdf".format(expense["_id"], suffix))
                 fill_form(self.template, chunk, filename)
                 print("built {}".format(filename))
+            last_date, total = summarize_meals(rows)
+            print(
+                "{}: last entry {}, total requested {:.2f}".format(
+                    expense["_id"], last_date.strftime(DATE_FORMAT), total
+                )
+            )
