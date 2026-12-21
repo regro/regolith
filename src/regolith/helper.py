@@ -1,6 +1,7 @@
 """Generic helper."""
 
 import os
+import sys
 
 from regolith.lazy import LazyRegistry
 
@@ -266,3 +267,29 @@ def gui_rule(target, environ=None):
         return None
     dashes = "-" * RULE_DASHES
     return f"{dashes} {target} {dashes}"
+
+
+def follow_system_dark_mode(environ=None, platform=None):
+    """Ask wxWidgets to draw the helper GUI dark when Windows is dark.
+
+    On Windows, wxWidgets draws dark windows only for a program that
+    asks for them, so without this the GUI is light whatever the system
+    is set to.  Setting WX_MSW_DARK_MODE to 1 asks for dark windows when
+    the system is dark and light ones when it is light.  A value the
+    user has already set is kept, so 0 still means always light and 2
+    always dark.  This must be called before Gooey creates the wx.App.
+    Other platforms follow the system without being asked.
+
+    Parameters
+    ----------
+    environ : mutable mapping, optional
+        The environment to set the variable in.  The default is the
+        process's own.
+    platform : str, optional
+        The platform name, as in ``sys.platform``.  The default is the
+        one the program is running on.
+    """
+    environ = os.environ if environ is None else environ
+    platform = sys.platform if platform is None else platform
+    if platform == "win32":
+        environ.setdefault("WX_MSW_DARK_MODE", "1")
