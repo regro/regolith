@@ -12,7 +12,7 @@ import tomllib
 
 import pytest
 
-from regolith.helper import HELPERS, gui_rule
+from regolith.helper import HELPERS, follow_system_dark_mode, gui_rule
 
 
 def parser_for(target):
@@ -73,6 +73,43 @@ def test_the_old_helper_gui_name_still_runs():
 )
 def test_a_gui_run_starts_with_a_rule(environ, expected_rule):
     assert gui_rule("l-talks", environ) == expected_rule
+
+
+@pytest.mark.parametrize(
+    "platform, environ, expected_environ",
+    [
+        # Test that the GUI asks wxWidgets to follow the system's dark or
+        # light setting on Windows, where wxWidgets draws light windows
+        # unless the program asks otherwise, and leaves a user's choice alone
+        pytest.param(  # C1: Windows, nothing set, expect follow-the-system
+            "win32",
+            {},
+            {"WX_MSW_DARK_MODE": "1"},
+            id="windows-unset",
+        ),
+        pytest.param(  # C2: Windows, user forces light, expect it kept
+            "win32",
+            {"WX_MSW_DARK_MODE": "0"},
+            {"WX_MSW_DARK_MODE": "0"},
+            id="windows-user-forces-light",
+        ),
+        pytest.param(  # C3: Windows, user forces dark, expect it kept
+            "win32",
+            {"WX_MSW_DARK_MODE": "2"},
+            {"WX_MSW_DARK_MODE": "2"},
+            id="windows-user-forces-dark",
+        ),
+        pytest.param(  # C4: not Windows, expect the environment untouched
+            "linux",
+            {},
+            {},
+            id="not-windows",
+        ),
+    ],
+)
+def test_the_gui_follows_the_system_dark_mode(platform, environ, expected_environ):
+    follow_system_dark_mode(environ, platform)
+    assert environ == expected_environ
 
 
 def test_the_targets_are_listed_in_the_order_they_are_read_in():

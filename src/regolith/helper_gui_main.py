@@ -6,7 +6,7 @@ from gooey import Gooey, GooeyParser
 from regolith import commands
 from regolith.commands import CONNECTED_COMMANDS
 from regolith.database import connect
-from regolith.helper import HELPERS, gui_rule
+from regolith.helper import HELPERS, follow_system_dark_mode, gui_rule
 from regolith.runcontrol import DEFAULT_RC, filter_databases, load_rcfile
 from regolith.schemas import SCHEMAS
 from regolith.tools import update_schemas
@@ -38,6 +38,7 @@ def create_parser():
 
 
 def main(args=None):
+    follow_system_dark_mode()
     rc = DEFAULT_RC
     parser = create_parser()
     ns = parser.parse_args()
