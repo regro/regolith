@@ -14,6 +14,7 @@ from regolith.builders.mealslogbuilder import (
     MealsLogBuilder,
     fill_form,
     meals_by_day,
+    summarize_meals,
 )
 from regolith.builders.presentationbuilder import PresentationBuilder, number_affiliations
 from regolith.main import main
@@ -590,6 +591,65 @@ def test_fill_form_keeps_the_form_fillable(tmp_path):
     assert len(reader.pages) == 1
     # without this some viewers show the values we wrote as blank
     assert reader.trailer["/Root"]["/AcroForm"]["/NeedAppearances"]
+
+
+@pytest.mark.parametrize(
+    "rows, expected_summary",
+    [
+        # Test that a log is summed up as its last day and the total over all its days
+        pytest.param(  # C1: Several days with several meals each, expect the latest date and the sum of every meal
+            [
+                (dt.date(2020, 6, 20), {"breakfast": 15.84, "lunch": 17.82, "dinner": 50.05, "incidentals": 8.89}),
+                (dt.date(2020, 6, 21), {"breakfast": 16.42, "lunch": 23.55, "incidentals": 9.10}),
+            ],
+            (dt.date(2020, 6, 21), 141.67),
+            id="several-days",
+        ),
+        pytest.param(  # C2: A log that runs over a month end, expect the date in the later month
+            [
+                (dt.date(2020, 6, 30), {"dinner": 55.0}),
+                (dt.date(2020, 7, 1), {"breakfast": 15.0}),
+            ],
+            (dt.date(2020, 7, 1), 70.0),
+            id="over-a-month-end",
+        ),
+        pytest.param(  # C3: A single day with a single meal, expect that day and that amount
+            [(dt.date(2020, 6, 20), {"lunch": 22.0})],
+            (dt.date(2020, 6, 20), 22.0),
+            id="single-meal",
+        ),
+        pytest.param(  # C4: Amounts whose floating point sum is not a whole cent, expect it rounded to the cent
+            [(dt.date(2020, 6, 20), {"breakfast": 0.1, "lunch": 0.2})],
+            (dt.date(2020, 6, 20), 0.3),
+            id="rounded-to-the-cent",
+        ),
+    ],
+)
+def test_summarize_meals(rows, expected_summary):
+    assert summarize_meals(rows) == expected_summary
+
+
+def test_meals_log_builder_prints_the_last_date_and_total(tmp_path, capsys):
+    # Test that a build reports, once per expense, the last date and the total
+    # requested over every copy of the form, since the expense report asks for both
+    first_day = dt.date(2020, 6, 1)
+    days = ROWS_PER_FORM + 1
+    expense = {
+        "_id": "2006sb_paris",
+        "payee": "sbillinge",
+        "status": "unsubmitted",
+        "itemized_expenses": [_meal(first_day + dt.timedelta(days=day), "lunch", 10.25) for day in range(days)],
+    }
+    builder = MealsLogBuilder.__new__(MealsLogBuilder)
+    builder.rc = FakeRc(["_id:2006sb_paris"])
+    builder.gtx = {"expenses": [expense], "people": []}
+    builder.bldir = str(tmp_path)
+    builder.template = str(MEALS_LOG_TEMPLATE)
+    builder.pdf_form()
+    printed_lines = capsys.readouterr().out.splitlines()
+    assert (tmp_path / "2006sb_paris_2.pdf").exists()
+    assert printed_lines[-1] == "2006sb_paris: last entry 06/20/2020, total requested 205.00"
+    assert len([line for line in printed_lines if "last entry" in line]) == 1
 
 
 MEALS_EXPENSES = [
