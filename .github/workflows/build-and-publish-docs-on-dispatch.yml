@@ -3,14 +3,15 @@ name: Build and Publish Docs on Dispatch
 on:
   workflow_dispatch:
 
+# The docs are pushed to the gh-pages branch.
 permissions:
   contents: write
 
 jobs:
   docs:
-    uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.2.0-rc.1
+    uses: scikit-package/release-scripts/.github/workflows/_release-docs.yml@0.2.0
     with:
       project: regolith
       c_extension: false
       headless: false
-      python_version: 0
+      python_version: 0 # 0 means the latest Python version listed in pyproject.toml

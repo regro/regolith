@@ -4,12 +4,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+# The tests only read the repository.
 permissions:
   contents: read
 
 jobs:
   tests-on-pr:
-    uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.2.0-rc.1
+    uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.2.0
     with:
       project: regolith
       c_extension: false

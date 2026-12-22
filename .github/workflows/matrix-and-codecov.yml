@@ -10,9 +10,13 @@ on:
       - published
   workflow_dispatch:
 
+# The tests only read the repository.
+permissions:
+  contents: read
+
 jobs:
   matrix-coverage:
-    uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@0.2.0-rc.1
+    uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov-on-merge-to-main.yml@0.2.0
     with:
       project: regolith
       c_extension: false
