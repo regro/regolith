@@ -15,7 +15,7 @@ description = "Python package for research group content management system"
 keywords = ['content management system']
 readme = "README.rst"
 requires-python = ">=3.13, <3.16"
-license = "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication"
+license = "CC0-1.0"
 license-files = ["LICENSE.rst"]
 classifiers = [
         'Development Status :: 5 - Production/Stable',
