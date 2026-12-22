@@ -52,6 +52,18 @@ namespaces = false  # to disable scanning PEP 420 namespaces (true by default)
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements/pip.txt"]}
 
+[tool.setuptools]
+script-files = [
+    "scripts/regolith",
+    "scripts/helper-gui",
+    "scripts/helper-connect",
+    # the old spellings, which say where they went and then run
+    "scripts/helper_gui",
+    "scripts/helper_connect",
+    "scripts/profile-regolith",
+    "scripts/profile-helper-gui",
+]
+
 [tool.codespell]
 exclude-file = ".codespell/ignore-lines.txt"
 ignore-words = ".codespell/ignore-words.txt"
