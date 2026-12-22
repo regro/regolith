@@ -89,9 +89,10 @@ def mc_repo(tmp_path):
                     }
                 ],
             }
-        )
+        ),
+        encoding="utf-8",
     )
-    (mcdir / "pei.md").write_text(DOCUMENT)
+    (mcdir / "pei.md").write_text(DOCUMENT, encoding="utf-8")
     os.chdir(tmp_path)
     yield tmp_path, mcdir
 
@@ -165,7 +166,7 @@ def stored(where, collection, _id):
 def test_an_edit_reaches_the_collection(edit, collection, _id, field, expected, mc_repo):
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(edit(path.read_text()))
+    path.write_text(edit(path.read_text(encoding="utf-8")), encoding="utf-8")
     main(["helper", "u-mcsync"])
     assert stored(mc_repo, collection, _id)[field] == expected
 
@@ -175,7 +176,9 @@ def test_a_line_taken_out_is_dropped(mc_repo):
     # nothing is lost to a slip of the keyboard
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text().replace("- [ ] 1.1.1  a task  ^mct001\n", ""))
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("- [ ] 1.1.1  a task  ^mct001\n", ""), encoding="utf-8"
+    )
     main(["helper", "u-mcsync", "--force"])
     assert stored(mc_repo, "mc_tasks", "mct001")["status"] == "dropped"
 
@@ -187,8 +190,8 @@ def test_a_document_that_lost_most_of_itself_is_left_alone(mc_repo, capsys):
     # that --force is for
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    kept = path.read_text().split("## Goals")[0]
-    path.write_text(kept)
+    kept = path.read_text(encoding="utf-8").split("## Goals")[0]
+    path.write_text(kept, encoding="utf-8")
     main(["helper", "u-mcsync"])
     said = capsys.readouterr().out
     assert "more like damage than editing" in said
@@ -205,8 +208,10 @@ def test_a_document_that_stopped_being_one_is_left_alone_even_forced(mc_repo, ca
     # document to apply
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    stripped = path.read_text().replace("#", "").replace("- ", "").replace("[ ]", "").replace("**", "")
-    path.write_text(stripped)
+    stripped = (
+        path.read_text(encoding="utf-8").replace("#", "").replace("- ", "").replace("[ ]", "").replace("**", "")
+    )
+    path.write_text(stripped, encoding="utf-8")
     main(["helper", "u-mcsync", "--force"])
     said = capsys.readouterr().out
     assert "nothing in it that a mission control document has" in said
@@ -220,7 +225,9 @@ def test_a_document_that_cannot_be_read_is_skipped_whole(mc_repo, capsys):
     # applying the half of it that made sense
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text() + "- [ ] 9.9.9  a task under nothing  ^mct999\n")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "- [ ] 9.9.9  a task under nothing  ^mct999\n", encoding="utf-8"
+    )
     main(["helper", "u-mcsync"])
     out = capsys.readouterr().out
     assert "was not read" in out and "there is no goal 9.9" in out
@@ -238,7 +245,9 @@ def test_a_document_that_brings_the_sync_down_does_not_lose_the_others(mc_repo, 
         repo / "db" / "people.yaml",
         {"pliu": {"_id": "pliu", "name": "Pei Liu"}, "awu": {"_id": "awu", "name": "Ann Wu"}},
     )
-    (mcdir / "ann.md").write_text("# Mission control — Ann Wu\n\n## Projects\n\n1. **a new project**\n")
+    (mcdir / "ann.md").write_text(
+        "# Mission control — Ann Wu\n\n## Projects\n\n1. **a new project**\n", encoding="utf-8"
+    )
     from regolith.helpers.mcsynchelper import MCSyncHelper
 
     read_one = MCSyncHelper.read_one
@@ -261,7 +270,9 @@ def test_a_dry_run_says_what_it_would_do_and_does_nothing(mc_repo, capsys):
     # Test that the run which changes nothing still reports what it found
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text().replace("a task  ^mct001", "~~a task~~  ^mct001"))
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("a task  ^mct001", "~~a task~~  ^mct001"), encoding="utf-8"
+    )
     main(["helper", "u-mcsync", "--dry-run"])
     assert "would write" in capsys.readouterr().out
     assert stored(mc_repo, "mc_tasks", "mct001")["status"] == "active"
@@ -281,7 +292,9 @@ def test_what_was_dropped_is_not_dropped_again(mc_repo, capsys):
     # deletion nobody made, and enough of them would read as a damaged file
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text().replace("- [ ] 1.1.1  a task  ^mct001\n", ""))
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("- [ ] 1.1.1  a task  ^mct001\n", ""), encoding="utf-8"
+    )
     main(["helper", "u-mcsync"])
     capsys.readouterr()
     main(["helper", "u-mcsync"])
@@ -296,10 +309,11 @@ def test_a_project_typed_in_is_stored_under_a_readable_id(mc_repo):
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
     path.write_text(
-        path.read_text().replace(
+        path.read_text(encoding="utf-8").replace(
             "1. **a project**  ^mc-a-project",
             "1. **a project**  ^mc-a-project\n\n2. **A Second Project**",
-        )
+        ),
+        encoding="utf-8",
     )
     main(["helper", "u-mcsync"])
     assert stored(mc_repo, "mc_projects", "pl-a-second-project")["name"] == "A Second Project"
@@ -385,10 +399,12 @@ def test_a_copied_line_is_settled_or_refused(copied_line, expected_said, expecte
     original = "- 1.1  a goal  ^mcg001"
     if expected_written is None:
         # reword the original too, so that neither line says what is stored
-        document = path.read_text().replace(original, "- 1.1  a goal, reworded  ^mcg001\n" + copied_line)
+        document = path.read_text(encoding="utf-8").replace(
+            original, "- 1.1  a goal, reworded  ^mcg001\n" + copied_line
+        )
     else:
-        document = path.read_text().replace(original, original + "\n" + copied_line)
-    path.write_text(document)
+        document = path.read_text(encoding="utf-8").replace(original, original + "\n" + copied_line)
+    path.write_text(document, encoding="utf-8")
 
     main(["helper", "u-mcsync"])
     said = capsys.readouterr().out
@@ -436,7 +452,10 @@ def test_a_task_copied_into_the_coming_week_is_rolled(mc_repo, capsys):
     path = mcdir / "pei.md"
     old_week = "## By Mon 2026-09-07"
     path.write_text(
-        path.read_text().replace(old_week, f"## By Mon 2026-09-14\n\n- [ ] 1.1.1  a task  ^mct001\n\n{old_week}")
+        path.read_text(encoding="utf-8").replace(
+            old_week, f"## By Mon 2026-09-14\n\n- [ ] 1.1.1  a task  ^mct001\n\n{old_week}"
+        ),
+        encoding="utf-8",
     )
 
     main(["helper", "u-mcsync"])
@@ -449,7 +468,7 @@ def test_a_task_copied_into_the_coming_week_is_rolled(mc_repo, capsys):
     assert str(tasks["mct001"]["first_due_date"]) == "2026-09-07"
 
     main(["build", "mission-control"])
-    built = path.read_text()
+    built = path.read_text(encoding="utf-8")
     assert built.count("a task  ^mct001") == 1
     assert old_week not in built
 
@@ -461,7 +480,9 @@ def test_a_task_copied_on_deck_is_rolled_there(mc_repo, capsys):
     # take the line out of its week rather than refuse the document.
     repo, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text() + "\n## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "\n## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n", encoding="utf-8"
+    )
 
     main(["helper", "u-mcsync"])
     said = capsys.readouterr().out
@@ -472,7 +493,7 @@ def test_a_task_copied_on_deck_is_rolled_there(mc_repo, capsys):
     assert str(tasks["mct001"]["first_due_date"]) == "2026-09-07"
 
     main(["build", "mission-control"])
-    built = path.read_text()
+    built = path.read_text(encoding="utf-8")
     assert built.count("a task  ^mct001") == 1
     assert built.index("## On-deck tasks") < built.index("a task  ^mct001")
 
@@ -482,7 +503,9 @@ def ask_for_a_todo(tmp_path, mcdir, task_text):
     for."""
     dump_yaml(tmp_path / "db" / "todos.yaml", {"pliu": {"_id": "pliu"}, "sbillinge": {"_id": "sbillinge"}})
     path = mcdir / "pei.md"
-    path.write_text(path.read_text().replace("a task  ^mct001", f"{task_text}  ^mct001"))
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("a task  ^mct001", f"{task_text}  ^mct001"), encoding="utf-8"
+    )
 
 
 def test_a_person_in_braces_is_given_a_todo(mc_repo, capsys):
@@ -539,7 +562,9 @@ def test_a_task_reworded_does_not_ask_again(mc_repo):
     ask_for_a_todo(tmp_path, mcdir, "Send Pei the data {sbillinge}")
     main(["helper", "u-mcsync"])
     path = mcdir / "pei.md"
-    path.write_text(path.read_text().replace("Send Pei the data", "Send Pei all the data"))
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("Send Pei the data", "Send Pei all the data"), encoding="utf-8"
+    )
     main(["helper", "u-mcsync"])
     assert len(load_yaml(tmp_path / "db" / "todos.yaml")["sbillinge"]["todos"]) == 1
 
@@ -594,19 +619,19 @@ def test_a_build_waits_for_the_sync_to_read_an_edit(edited_line, expected_after,
     main(["helper", "u-mcsync"])
     main(["build", "mission-control"])
     capsys.readouterr()
-    edited = path.read_text().replace("- [ ] 1.1.1  a task  ^mct001", edited_line)
-    path.write_text(edited)
+    edited = path.read_text(encoding="utf-8").replace("- [ ] 1.1.1  a task  ^mct001", edited_line)
+    path.write_text(edited, encoding="utf-8")
 
     main(["build", "mission-control"])
-    assert path.read_text() == edited
+    assert path.read_text(encoding="utf-8") == edited
     assert "edited since it was last read" in capsys.readouterr().out
 
     main(["helper", "u-mcsync"])
     main(["build", "mission-control"])
     if expected_after is None:
-        assert path.read_text() == edited
+        assert path.read_text(encoding="utf-8") == edited
     else:
-        assert expected_after in path.read_text()
+        assert expected_after in path.read_text(encoding="utf-8")
 
 
 def test_a_document_named_for_nobody_says_so(mc_repo, capsys):
@@ -614,7 +639,7 @@ def test_a_document_named_for_nobody_says_so(mc_repo, capsys):
     # in silence, since a document that is never read looks exactly like one
     # that had nothing to say
     _, mcdir = mc_repo
-    (mcdir / "whoever.md").write_text("# Mission control — Whoever\n")
+    (mcdir / "whoever.md").write_text("# Mission control — Whoever\n", encoding="utf-8")
     main(["helper", "u-mcsync"])
     assert "whoever.md is not named for anybody" in capsys.readouterr().out
 
@@ -625,7 +650,8 @@ def test_a_project_nobody_leads_is_named_na(mc_repo):
     # with a project of the same name that somebody leads
     _, mcdir = mc_repo
     (mcdir / "unassigned.md").write_text(
-        "# Mission control — unassigned\n\n## Projects\n\n1. **Software maintenance**\n"
+        "# Mission control — unassigned\n\n## Projects\n\n1. **Software maintenance**\n",
+        encoding="utf-8",
     )
     main(["helper", "u-mcsync"])
     assert stored(mc_repo, "mc_projects", "na-software-maintenance")["status"] == "proposed"
@@ -638,7 +664,10 @@ def test_the_sync_says_how_many_lines_were_new(mc_repo, capsys):
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
     path.write_text(
-        path.read_text().replace("- 1.1  a goal  ^mcg001", "- 1.1  a goal  ^mcg001\n- 1.2  a new goal")
+        path.read_text(encoding="utf-8").replace(
+            "- 1.1  a goal  ^mcg001", "- 1.1  a goal  ^mcg001\n- 1.2  a new goal"
+        ),
+        encoding="utf-8",
     )
     main(["helper", "u-mcsync"])
     assert "1 of them new" in capsys.readouterr().out
@@ -650,9 +679,9 @@ def test_a_record_is_written_where_it_is_already_stored(mc_repo):
     # copy shadowing the real one
     tmp_path, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text().replace("a goal", "a goal, reworded"))
+    path.write_text(path.read_text(encoding="utf-8").replace("a goal", "a goal, reworded"), encoding="utf-8")
     main(["helper", "u-mcsync"])
-    stored_in_db = (tmp_path / "db" / "mc_goals.yaml").read_text()
+    stored_in_db = (tmp_path / "db" / "mc_goals.yaml").read_text(encoding="utf-8")
     assert "a goal, reworded" in stored_in_db
 
 
@@ -666,19 +695,19 @@ def test_a_record_in_two_databases_is_written_where_a_read_shows_it(mc_repo, cap
     second = tmp_path / "db2"
     second.mkdir()
     dump_yaml(second / "mc_goals.yaml", load_yaml(tmp_path / "db" / "mc_goals.yaml"))
-    rc = json.loads((tmp_path / "regolithrc.json").read_text())
+    rc = json.loads((tmp_path / "regolithrc.json").read_text(encoding="utf-8"))
     rc["databases"].append({**rc["databases"][0], "name": "mc2", "path": "db2"})
-    (tmp_path / "regolithrc.json").write_text(json.dumps(rc))
+    (tmp_path / "regolithrc.json").write_text(json.dumps(rc), encoding="utf-8")
     path = mcdir / "pei.md"
-    path.write_text(path.read_text().replace("a goal", "a goal, reworded"))
+    path.write_text(path.read_text(encoding="utf-8").replace("a goal", "a goal, reworded"), encoding="utf-8")
 
     main(["helper", "u-mcsync"])
     said = capsys.readouterr().out
     assert "mcg001 is stored in both mc and mc2" in said
-    assert "a goal, reworded" in (second / "mc_goals.yaml").read_text()
-    assert "a goal, reworded" not in (tmp_path / "db" / "mc_goals.yaml").read_text()
+    assert "a goal, reworded" in (second / "mc_goals.yaml").read_text(encoding="utf-8")
+    assert "a goal, reworded" not in (tmp_path / "db" / "mc_goals.yaml").read_text(encoding="utf-8")
     main(["build", "mission-control"])
-    assert "a goal, reworded" in path.read_text()
+    assert "a goal, reworded" in path.read_text(encoding="utf-8")
 
 
 def test_a_held_thing_of_no_project_is_not_dropped_on_the_next_sync(mc_repo):
@@ -687,7 +716,10 @@ def test_a_held_thing_of_no_project_is_not_dropped_on_the_next_sync(mc_repo):
     # find it missing and drop what somebody had just written down
     _, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text() + "\n## Wishlist goals\n\n- an idea nobody has taken on\n")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "\n## Wishlist goals\n\n- an idea nobody has taken on\n",
+        encoding="utf-8",
+    )
     main(["helper", "u-mcsync"])
     rc = copy.copy(DEFAULT_RC)
     rc._update(load_rcfile("regolithrc.json"))
@@ -710,9 +742,10 @@ def test_a_task_pasted_down_and_back_up_keeps_its_record(mc_repo):
     path = mcdir / "pei.md"
     week = "## By Mon 2026-09-07\n\n- [ ] 1.1.1  a task  ^mct001\n"
     path.write_text(
-        path.read_text().replace(
+        path.read_text(encoding="utf-8").replace(
             week, "## By Mon 2026-09-07\n\n## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n"
-        )
+        ),
+        encoding="utf-8",
     )
     main(["helper", "u-mcsync"])
     task = stored(mc_repo, "mc_tasks", "mct001")
@@ -721,7 +754,7 @@ def test_a_task_pasted_down_and_back_up_keeps_its_record(mc_repo):
     assert str(task["first_due_date"]) == "2026-09-07"
 
     main(["build", "mission-control"])
-    built = path.read_text()
+    built = path.read_text(encoding="utf-8")
     assert "## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001" in built
 
     this_week = f"## {by_heading(target_date(dt.date.today()))}\n"
@@ -729,7 +762,8 @@ def test_a_task_pasted_down_and_back_up_keeps_its_record(mc_repo):
     path.write_text(
         built.replace("## On-deck tasks\n\n- [ ] 1.1.1  a task  ^mct001\n", "## On-deck tasks\n").replace(
             this_week, this_week + "\n- [ ] 1.1.1  a task  ^mct001\n"
-        )
+        ),
+        encoding="utf-8",
     )
     main(["helper", "u-mcsync"])
     task = stored(mc_repo, "mc_tasks", "mct001")
@@ -744,14 +778,17 @@ def test_a_task_typed_on_deck_is_of_no_goal_yet(mc_repo):
     # read, until somebody moves it up and numbers it
     repo, mcdir = mc_repo
     path = mcdir / "pei.md"
-    path.write_text(path.read_text() + "\n## On-deck tasks\n\n- [ ] something to pick up  ^mct777\n")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "\n## On-deck tasks\n\n- [ ] something to pick up  ^mct777\n",
+        encoding="utf-8",
+    )
     main(["helper", "u-mcsync"])
     task = stored(mc_repo, "mc_tasks", "mct777")
     assert task["goal"] == "tbd"
     assert task["lead"] == "pliu"
     assert task["status"] == "on-deck"
     main(["build", "mission-control"])
-    assert "- [ ] something to pick up  ^mct777" in path.read_text()
+    assert "- [ ] something to pick up  ^mct777" in path.read_text(encoding="utf-8")
 
 
 def test_a_finished_project_keeps_its_goals_though_the_document_drops_them(mc_repo, capsys):
@@ -764,7 +801,8 @@ def test_a_finished_project_keeps_its_goals_though_the_document_drops_them(mc_re
     dump_yaml(tmp_path / "db" / "mc_projects.yaml", projects)
     (mcdir / "pei.md").write_text(
         "# Mission control — Pei Liu\n\n## Projects\n\n## Archive\n\n"
-        "- ~~a project~~  (finished 2026-09-01)  ^mc-a-project\n"
+        "- ~~a project~~  (finished 2026-09-01)  ^mc-a-project\n",
+        encoding="utf-8",
     )
     main(["helper", "u-mcsync"])
     said = capsys.readouterr().out
@@ -835,7 +873,8 @@ def test_a_document_that_has_not_caught_up_does_not_remake_what_moved(mc_repo):
     dump_yaml(tmp_path / "db" / "mc_projects.yaml", projects)
     # the document it used to be in, written before the lead was changed
     (mcdir / "unassigned.md").write_text(
-        "# Mission control — unassigned\n\n## Projects\n\n1. **a project**  ^mc-a-project\n"
+        "# Mission control — unassigned\n\n## Projects\n\n1. **a project**  ^mc-a-project\n",
+        encoding="utf-8",
     )
     main(["helper", "u-mcsync"])
     project = stored(mc_repo, "mc_projects", "mc-a-project")
