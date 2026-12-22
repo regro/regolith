@@ -1,11 +1,13 @@
 #!/usr/bin/env python
 ##############################################################################
 #
-# (c) 2024-2025 The Trustees of Columbia University in the City of New York.
-# (c) 2025 Contributors to Regolith
+# (c) 2026 Simon Billinge, Anthony Scopatz
+# and contributors to the Regolith project.
 # All rights reserved.
 #
-# File coded by: Simon Billinge, Anthony Scopatz and Contributors to Regolith.
+# File coded by: Simon Billinge, Anthony Scopatz
+# and contributors to the Regolith project,
+# and contributors to the regolith project.
 #
 # See GitHub contributions for a more detailed list of contributors.
 # https://github.com/regro/regolith/graphs/contributors
@@ -20,3 +22,5 @@ from regolith.version import __version__  # noqa
 
 # silence the pyflakes syntax checker
 assert __version__ or True
+
+# End of file
