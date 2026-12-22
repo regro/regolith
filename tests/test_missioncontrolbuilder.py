@@ -813,10 +813,10 @@ def test_a_build_writes_a_document_that_holds_nothing_new(tmp_path):
     # writing it over loses nothing and it is written
     builder = render_into(tmp_path, BUILDABLE)
     builder.render()
-    written = (builder.mcdir / "pei.md").read_text()
+    written = (builder.mcdir / "pei.md").read_text(encoding="utf-8")
     assert "^g1" in written
     builder.render()
-    assert (builder.mcdir / "pei.md").read_text() == written
+    assert (builder.mcdir / "pei.md").read_text(encoding="utf-8") == written
 
 
 def test_a_build_leaves_a_document_that_holds_work_of_its_own(tmp_path, capsys):
@@ -827,11 +827,13 @@ def test_a_build_leaves_a_document_that_holds_work_of_its_own(tmp_path, capsys):
     builder = render_into(tmp_path, BUILDABLE)
     builder.render()
     path = builder.mcdir / "pei.md"
-    typed = path.read_text().replace("## On-deck tasks", "ask about the beamtime\n\n## On-deck tasks")
-    path.write_text(typed)
+    typed = path.read_text(encoding="utf-8").replace(
+        "## On-deck tasks", "ask about the beamtime\n\n## On-deck tasks"
+    )
+    path.write_text(typed, encoding="utf-8")
 
     builder.render()
-    assert path.read_text() == typed
+    assert path.read_text(encoding="utf-8") == typed
     said = capsys.readouterr().out
     assert "was left alone" in said
     assert "ask about the beamtime" in said
@@ -847,18 +849,18 @@ def test_a_build_leaves_a_document_edited_since_it_was_read(tmp_path, capsys):
     builder = render_into(tmp_path, BUILDABLE)
     builder.render()
     path = builder.mcdir / "pei.md"
-    deleted = "\n".join(line for line in path.read_text().splitlines() if "^g1" not in line) + "\n"
-    path.write_text(deleted)
+    deleted = "\n".join(line for line in path.read_text(encoding="utf-8").splitlines() if "^g1" not in line) + "\n"
+    path.write_text(deleted, encoding="utf-8")
 
     builder.render()
-    assert path.read_text() == deleted
+    assert path.read_text(encoding="utf-8") == deleted
     said = capsys.readouterr().out
     assert "edited since it was last read" in said
     assert "u-mcsync" in said
     # once the sync has read it, the build goes ahead
     mark_read(builder.bldir, "pei.md", deleted)
     builder.render()
-    assert "^g1" in path.read_text()
+    assert "^g1" in path.read_text(encoding="utf-8")
 
 
 def test_a_build_keeps_the_document_it_wrote_over(tmp_path):
@@ -866,10 +868,10 @@ def test_a_build_keeps_the_document_it_wrote_over(tmp_path):
     # that loses nothing by its own reckoning may still surprise somebody
     builder = render_into(tmp_path, BUILDABLE)
     builder.render()
-    first = (builder.mcdir / "pei.md").read_text()
+    first = (builder.mcdir / "pei.md").read_text(encoding="utf-8")
     builder.gtx = dict(BUILDABLE, mc_goals=[dict(BUILDABLE["mc_goals"][0], text="a stored goal")])
     builder.render()
-    assert (tmp_path / "build" / "mission-control-previous" / "pei.md").read_text() == first
+    assert (tmp_path / "build" / "mission-control-previous" / "pei.md").read_text(encoding="utf-8") == first
 
 
 GROUP = [
@@ -1137,7 +1139,7 @@ def test_a_document_written_before_a_project_finished_is_still_written_over(tmp_
             },
         )
         builder.render()
-        return (builder.mcdir / "pei.md").read_text()
+        return (builder.mcdir / "pei.md").read_text(encoding="utf-8")
 
     before = build("active")
     assert "deliverable: Submit the paper" in before
@@ -1201,10 +1203,10 @@ def test_retiring_a_project_is_not_taken_for_losing_it(tmp_path):
     builder = a_finished_build(tmp_path, build_all=True)
     builder.render()
     path = builder.mcdir / "pei.md"
-    assert "^p-old" in path.read_text()
+    assert "^p-old" in path.read_text(encoding="utf-8")
 
     builder = a_finished_build(tmp_path)
     builder.render()
-    written = path.read_text()
+    written = path.read_text(encoding="utf-8")
     assert "^p-old" not in written
     assert "^p-new" in written
