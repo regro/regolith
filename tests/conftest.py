@@ -234,6 +234,7 @@ def make_mongodb():
 
     This will yield the path to the repo.
     """
+    cwd = os.getcwd()
     forked = False
     name = "regolith_mongo_fake"
     repo = os.path.join(tempfile.gettempdir(), name)
@@ -285,6 +286,7 @@ def make_mongodb():
                 "to install the mongodb community edition with the following link: \n"
                 "https://docs.mongodb.com/manual/installation/"
             )
+            os.chdir(cwd)
             yield False
             return
         cmd = ["mongostat", "--host", "localhost", "-n", "1"]
@@ -301,11 +303,13 @@ def make_mongodb():
             "\nthe following link:\n"
             "https://docs.mongodb.com/manual/installation/"
         )
+        os.chdir(cwd)
         yield False
         return
     try:
         exemplars_to_mongo(REGOLITH_MONGODB_NAME)
     except ConnectionError:
+        os.chdir(cwd)
         yield False
         return
     yield repo
@@ -318,6 +322,7 @@ def make_mongodb():
             f'"db.dropDatabase()"" into command line manually'
         )
     shut_down_fork(forked, repo)
+    os.chdir(cwd)
     if not OUTPUT_FAKE_DB:
         rmtree(repo)
 
@@ -394,6 +399,7 @@ def make_mixed_db():
                 "to install the mongodb community edition with the following link: \n"
                 "https://docs.mongodb.com/manual/installation/"
             )
+            os.chdir(cwd)
             yield False
             return
         cmd = ["mongostat", "--host", "localhost", "-n", "1"]
@@ -409,6 +415,7 @@ def make_mixed_db():
             "the following link:\n"
             "https://docs.mongodb.com/manual/installation/"
         )
+        os.chdir(cwd)
         yield False
         return
     # Write one collection doc in mongo
@@ -416,6 +423,7 @@ def make_mixed_db():
     try:
         exemplars_to_mongo(REGOLITH_MONGODB_NAME, collection_list=[mongo_coll])
     except ConnectionError:
+        os.chdir(cwd)
         yield False
         return
     # Write one collection doc in file system
@@ -568,6 +576,7 @@ def make_migration_db(fs_to_mongo_true__mongo_to_fs_false):
                 "to install the mongodb community edition with the following link: \n"
                 "https://docs.mongodb.com/manual/installation/"
             )
+            os.chdir(cwd)
             yield False
             return
         cmd = ["mongostat", "--host", "localhost", "-n", "1"]
@@ -583,6 +592,7 @@ def make_migration_db(fs_to_mongo_true__mongo_to_fs_false):
             "the following link:\n"
             "https://docs.mongodb.com/manual/installation/"
         )
+        os.chdir(cwd)
         yield False
         return
     if fs_to_mongo_true__mongo_to_fs_false:

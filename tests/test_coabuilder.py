@@ -1,12 +1,12 @@
 import datetime as dt
 import os
-import subprocess
 from pathlib import Path
 
 import openpyxl
 import pytest
 
 from regolith.builders.coabuilder import get_editorial_board_collaborators
+from regolith.main import main
 
 PEOPLE = [{"_id": "chief", "name": "Ann Chief", "aka": ["A. Chief"]}]
 CONTACTS = [
@@ -105,7 +105,7 @@ def test_get_editorial_board_collaborators(service, expected_editors, expected_m
 def test_editorial_boards_fill_table_5(make_db):
     # Test that the editorial board in scopatz's service fills table 5 of the NSF form
     os.chdir(make_db)
-    subprocess.run(["regolith", "build", "recent-collabs", "--no-pdf", "--people", "scopatz"], check=True)
+    main(["build", "recent-collabs", "--no-pdf", "--people", "scopatz"])
     sheet = openpyxl.load_workbook(Path(make_db) / "_build" / "recent-collabs" / "scopatz_nsf.xlsx").worksheets[0]
     actual_rows = [[sheet[f"{column}{row}"].value for column in "ABCD"] for row in (64, 65)]
     expected_rows = [
