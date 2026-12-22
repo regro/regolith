@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://regro.github.io/regolith/release.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=1472573b"></script>
+      <script src="_static/documentation_options.js?v=1a9b1e2b"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -104,7 +104,261 @@
   <section id="release-notes">
 <span id="index-0"></span><h1>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>0.10.1<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h2>0.11.0<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><strong>Added:</strong></p>
+<ul class="simple">
+<li><p>The meals-log builder prints the date of the last entry and the total amount requested for each expense, which are needed when entering the log in Concur.</p></li>
+<li><p>A person’s id in braces in a mission control task, <code class="docutils literal notranslate"><span class="pre">{sbillinge}</span></code>, gives them the sentence before it as a todo when <code class="docutils literal notranslate"><span class="pre">u-mcsync</span></code> reads the document.</p></li>
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">u_proposal</span></code> helper to move a proposal through its statuses and update its dates, amount, title, call for proposals and notes. Setting the status to submitted or pending records today as the submitted date when there is none.</p></li>
+<li><p>Add the <code class="docutils literal notranslate"><span class="pre">synergistic-activities</span></code> builder, which writes the NSF synergistic activities document from up to five entries of a person, such as service, chosen by uuid with <code class="docutils literal notranslate"><span class="pre">--kwargs</span> <span class="pre">uuid:&lt;uuid&gt;</span></code>; run without them it lists the entries to choose from</p></li>
+<li><p>The a_grant helper now gives each new grant a budget with one period per grant year, sharing the amount between them by their length, or taking an amount for each year with –annual-amounts.</p></li>
+<li><p>The u_grant helper can now change a grant’s budget: –edit-budget opens the budget periods in your text editor, checks them when you save and lets you fix any problem; –budget-file reads them from a YAML file, for the helper GUI; and –annual-amounts makes one period per grant year with the amounts given.</p></li>
+</ul>
+<p>consolidate-mission-control-news.
+* Add the l_hiringplan helper to work out how many students and postdocs the grants can support. It tries every number of new students and postdocs up to –students-most and –postdocs-most against the grants’ budgets, the appointments already made and the current group members, and suggests the most hires that the new funding expected keeps up with, month by month. New funding is pending proposals times –success-rate, plus –new-funding-per-year for proposals not yet written. Unspent months carry forward within a grant, and federal grants are assumed to get a one-year no-cost extension, used only when nothing else can pay. –plan shows any plan year by year.
+* Add hiring_plan.py with the calculations behind l_hiringplan.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* The l_grants helper with –verbose now lists the details each grant is still missing, such as the award number or account.
+* The l_grants helper with –verbose now prints each grant’s _id under its alias, so it can be given to u_grant.
+* The u_grant helper now finds a grant by its id or its alias, in any case, and lists the grants it might mean when given part of one or an alias two grants share.
+* The u_grant budget editor now shows student_months, postdoc_months and ss_months in every budget period, as 0 when a period has none, so the months used for planning appointments can be filled in.
+consolidate-mission-control-news.
+* Add <code class="docutils literal notranslate"><span class="pre">has_dates</span></code> to <code class="docutils literal notranslate"><span class="pre">dates.py</span></code> to tell whether a document carries any date information, in ISO or legacy form.
+consolidate-mission-control-news.
+* A documentation page for mission control: the shape of a document, what a person types and what regolith types, the round trip through <code class="docutils literal notranslate"><span class="pre">u-mcsync</span></code>, and the helpers.
+* Add the u_grant helper to update a grant’s award number, account, dates, amount, status and other details. Each detail is written to the database already holding it, and a new one goes to the public or private database.
+* The a_grant helper now stores a grant’s public details (title, amount, currency, award number, funder, team and dates) in the database marked public in regolithrc.json and the rest, such as the account and budget, in the database marked private. Choose other databases with –public-database and –private-database.
+* insert_one and update_one take partial=True for a document that is one part of a record split across databases, so that a Mongo database checks its fields without requiring the fields stored in the other part.
+* Add <code class="docutils literal notranslate"><span class="pre">REGOLITH_LOG_LEVEL</span></code>.  Set it to <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> to see which collections a
+command reads and which database each came from, which is the quickest way to
+find out why a command is slow.
+* Add the <code class="docutils literal notranslate"><span class="pre">u_service_uuids</span></code> helper, which gives a uuid to every <code class="docutils literal notranslate"><span class="pre">people</span></code> <code class="docutils literal notranslate"><span class="pre">service</span></code> entry that lacks one, for everyone or for the people named
+* Add the u_appointments helper to plan and update a group member’s appointments. Without options it prints their appointments from today with alerts; –edit opens them in your text editor with the gaps until their funded position ends filled quarter by quarter on future_grant; –file reads them from a YAML file, for the helper GUI. They are stored in the private database.
+* Appointments can be paid by outside funding, such as a fellowship or a TA, with outside_funding in place of a grant, and with a loading so a quarter can be split between outside funding and a grant.
+* Add appointments.py with the checks behind u_appointments: gaps, more than full time, appointments past a grant’s end, grants running out of money, unknown grants, and positions with no end date.
+* <strong>Mission control</strong>, a way of running a group from a document rather than a
+form.  Each person has a markdown file they type into — their projects, the
+goals of the period, the tasks of the week — and regolith reads it back into
+the collections and writes it out again.  Nobody has to learn the command
+line to use it, and nothing anybody types is lost to a build.
+* <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">build</span> <span class="pre">mission-control</span></code> writes a document per person, and one
+for the projects nobody leads.  It writes for the people currently in the
+group; <code class="docutils literal notranslate"><span class="pre">--all</span></code> writes for everybody, and <code class="docutils literal notranslate"><span class="pre">--people</span></code> names whoever
+should be written whatever their standing.
+* <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">mc-sync</span></code> reads the documents back.  A line typed with
+no id is given one, a line taken out marks its record dropped rather than
+deleting it, and a document that has lost most of what it held, or that
+has stopped looking like a mission control document at all, is left alone
+and says why.
+* <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">a-mcproject</span></code> writes a project down in the moment it is
+mentioned: a name is all that is required, and what nobody has said yet
+says <code class="docutils literal notranslate"><span class="pre">tbd</span></code>.  It seeds a goal and a task so the document has the headings
+and numbering to type over.
+* <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">u-mcproject</span></code> sets any field of a project by id, for what
+the document does not show — the grant, the principal investigator, the
+status — and for changing the same field of several projects at once.
+* <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">l-mcprojects</span></code> and <code class="docutils literal notranslate"><span class="pre">l-mcgoals</span></code> replace <code class="docutils literal notranslate"><span class="pre">l_projecta</span></code>
+and <code class="docutils literal notranslate"><span class="pre">l_milestones</span></code>.  <code class="docutils literal notranslate"><span class="pre">--orphans</span></code> lists the work nobody is doing:
+projects with no lead, and projects led by somebody who has left.
+* Three collections hold it: <code class="docutils literal notranslate"><span class="pre">mc_projects</span></code>, <code class="docutils literal notranslate"><span class="pre">mc_goals</span></code> and <code class="docutils literal notranslate"><span class="pre">mc_tasks</span></code>.
+A goal belongs to a project, a task to a goal, and anything hanging off
+neither is a todo, which is a separate thing and stays separate.
+* Three runcontrol settings, all optional: <code class="docutils literal notranslate"><span class="pre">mission_control_dir</span></code>, where the
+documents are written; <code class="docutils literal notranslate"><span class="pre">mission_control_periods</span></code>, what the periods of the
+year are called and when each starts, semesters by default; and
+<code class="docutils literal notranslate"><span class="pre">mission_control_keep_finished_days</span></code>, how long a finished project stays in
+the document, a year by default.
+consolidate-mission-control-news.
+* Add an <code class="docutils literal notranslate"><span class="pre">a_grant</span></code> helper. With <code class="docutils literal notranslate"><span class="pre">--from-proposal</span></code> it seeds the grant from a funded proposal, copying its title, amount, currency, funder, call, dates (written as ISO dates even when the proposal used day, month and year), team, institution, person-months and scope, applies any overrides such as the actual <code class="docutils literal notranslate"><span class="pre">--begin-date</span></code> or awarded <code class="docutils literal notranslate"><span class="pre">--amount</span></code>, links the grant to the proposal and marks the proposal accepted. Team members without an institution are looked up in people and contacts, and anything still missing is reported all at once before the grant is written.
+* Add <code class="docutils literal notranslate"><span class="pre">--submitted-date</span></code>, <code class="docutils literal notranslate"><span class="pre">--status</span></code> and <code class="docutils literal notranslate"><span class="pre">--call-for-proposals</span></code> options to the <code class="docutils literal notranslate"><span class="pre">a_proposal</span></code> helper.
+* <code class="docutils literal notranslate"><span class="pre">mission_control_week_start</span></code> in <code class="docutils literal notranslate"><span class="pre">regolithrc.json</span></code> sets the day a mission control week starts on, so a group can run its weeks from Wednesday to Wednesday.
+* Add the a_person helper to add a group member, with their position in the group and the date they are expected to leave, to the public database.
+* Add the a_service helper to add a service entry to a person, by default yourself, in the public database or with –private in the private one. Each entry is given a uuid.
+* Add the u_person helper to update a person: simple details as options, –end-date to set when their current position in the group ends, and –edit to change a list such as employment, education or service in your text editor, grouped by the database each part is stored in, so entries can be moved between public and private.
+* Add the l_person helper to list what a person’s record holds and where each part is stored, and with –field to show a list in full as u_person –edit shows it, with –since to show only recent entries.
+* Add person_records.py with the shared code for finding and writing a person’s record across databases.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Option -i (–index) for l_todo that lists only the tasks with the given indices.
+* The u_appointments helper plans up to five years ahead by default, so a position with a placeholder end date far in the future does not fill decades of quarters. Plan further with –until.
+* <code class="docutils literal notranslate"><span class="pre">mission_control_also_build</span></code> in the runcontrol names the people a group
+writes a mission control document for besides its own members, so that
+somebody who has graduated and is still collaborating keeps their document
+without being marked active.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Option -v (–verbose) for l_todo that prints the notes of each task.
+* <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">build</span> <span class="pre">--all</span></code> builds everything a target has rather than the part
+of it that is current, for the builders that narrow by default.  It reads
+the same way as <code class="docutils literal notranslate"><span class="pre">--all</span></code> on the listers.
+* Add the l_proposals helper, which lists proposals by status and shows the grant seeded from each, so a funded proposal still waiting to become a grant is easy to spot.
+* <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">regolith</span></code> runs regolith.
+consolidate-mission-control-news.
+* Add an optional <code class="docutils literal notranslate"><span class="pre">uuid</span></code> to <code class="docutils literal notranslate"><span class="pre">people</span></code> <code class="docutils literal notranslate"><span class="pre">service</span></code> entries so builders can select individual entries
+* Add an optional <code class="docutils literal notranslate"><span class="pre">editorial_board</span></code> to <code class="docutils literal notranslate"><span class="pre">people</span></code> <code class="docutils literal notranslate"><span class="pre">service</span></code> entries holding the journal, the person’s role on the board, and the other board members and their roles
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* <code class="docutils literal notranslate"><span class="pre">helper-gui</span></code> starts each run’s output with the helper’s name between dashes, so one run’s output can be told from the next in the console. The command line is unchanged
+* The CV and publication-list LaTeX templates load the <code class="docutils literal notranslate"><span class="pre">chemformula</span></code> package, so chemical formulas in titles typeset.</p>
+<p><strong>Changed:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">u-mcsync</span> <span class="pre">--database</span></code> now also names the database those todos are written to.</p></li>
+</ul>
+<p>consolidate-mission-control-news.
+consolidate-mission-control-news.
+* The <code class="docutils literal notranslate"><span class="pre">recent-collabs</span></code> builder fills table 5 of the NSF form from the editorial boards in <code class="docutils literal notranslate"><span class="pre">people</span></code> <code class="docutils literal notranslate"><span class="pre">service</span></code> entries, and once the forms are written exits listing every board member found in neither <code class="docutils literal notranslate"><span class="pre">people</span></code> nor <code class="docutils literal notranslate"><span class="pre">contacts</span></code>
+* List a task marked with <code class="docutils literal notranslate"><span class="pre">--deadline</span></code> only under Deadlines in <code class="docutils literal notranslate"><span class="pre">l_todo</span></code>, <code class="docutils literal notranslate"><span class="pre">f_todo</span></code> and <code class="docutils literal notranslate"><span class="pre">u_todo</span></code>, not also under its status.
+* <code class="docutils literal notranslate"><span class="pre">u-mcsync</span></code> says a task rolled into another week in one short line, quoting only the start of the task
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Describe the <code class="docutils literal notranslate"><span class="pre">begin_</span></code>/<code class="docutils literal notranslate"><span class="pre">end_</span></code>/<code class="docutils literal notranslate"><span class="pre">submitted_</span></code> day, month and year fields of <code class="docutils literal notranslate"><span class="pre">proposals</span></code> and <code class="docutils literal notranslate"><span class="pre">grants</span></code> as legacy in the schema and point to <code class="docutils literal notranslate"><span class="pre">begin_date</span></code>, <code class="docutils literal notranslate"><span class="pre">end_date</span></code> and <code class="docutils literal notranslate"><span class="pre">submitted_date</span></code>; entries using them still validate and build.
+* Date the <code class="docutils literal notranslate"><span class="pre">dmref15</span></code> proposal and <code class="docutils literal notranslate"><span class="pre">SymPy-2.0</span></code> grant exemplars with ISO dates.
+* Helper targets can be typed with hyphens or with underscores, whichever way
+they are listed, so <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">l-todo</span></code> and <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">l_todo</span></code>
+are the same command.  The mission control helpers are listed with hyphens.
+* Sort keys in <code class="docutils literal notranslate"><span class="pre">sorters.py</span></code>, the facilities, patents, licenses and awards filters in <code class="docutils literal notranslate"><span class="pre">tools.py</span></code>, and the most-recent-organization lookup in <code class="docutils literal notranslate"><span class="pre">coabuilder.py</span></code> now read dates through <code class="docutils literal notranslate"><span class="pre">get_dates</span></code>, so ISO <code class="docutils literal notranslate"><span class="pre">begin_date</span></code>/<code class="docutils literal notranslate"><span class="pre">end_date</span></code>/<code class="docutils literal notranslate"><span class="pre">date</span></code> values work everywhere the legacy <code class="docutils literal notranslate"><span class="pre">begin_year</span></code>/<code class="docutils literal notranslate"><span class="pre">end_month</span></code> style did. The legacy style still works.
+consolidate-mission-control-news.
+* A task copied from its week onto On-deck tasks in a mission control document, id and all, is now rolled on deck rather than refused, as a task copied into another week is rolled there.
+* Speed up every command, most of all those that work with todos.  Starting up
+no longer imports every builder and helper, and with them pandas, matplotlib
+and pypdf, so a command pays only for the target it was asked for.  A
+collection is read when it is first used rather than when the databases are
+opened, only from the databases that hold it, and with a faster YAML reader
+unless it is going to be written.  The todo helpers fetch the one person’s
+record they need by id, and write back only the task they changed, instead of
+reading and rewriting the whole collection.  On a group database with todos on
+MongoDB Atlas, adding a task went from 21 s to about 5 s, and listing,
+updating and finishing one from about 9 s to under 4 s.
+* Leave the database files untouched when a command only reads them.  Every
+command used to rewrite every collection it had loaded on the way out, and a
+git backed database was committed and pushed after a read.
+* The makeappointments and l_currentappointments helpers now recognise appointments paid by outside funding.
+* regolith reads and writes bibtex with bibtexparser 2, and the requirements
+ask for it.  The bibtex files it writes are unchanged, to the character.
+* The helper GUI is started with <code class="docutils literal notranslate"><span class="pre">helper-gui</span></code> rather than <code class="docutils literal notranslate"><span class="pre">helper_gui</span></code>,
+which is how the rest of the command line is spelled.  <code class="docutils literal notranslate"><span class="pre">helper_gui</span></code> still
+works and says where it went.
+* <code class="docutils literal notranslate"><span class="pre">a_proposal</span></code> now builds the proposal team from the PI and <code class="docutils literal notranslate"><span class="pre">--authors</span></code> (as co-PIs), using people’s full names where they are in the people collection, instead of writing an empty placeholder team member.
+* <code class="docutils literal notranslate"><span class="pre">a_proposal</span></code> leaves out dates that were not given instead of writing <code class="docutils literal notranslate"><span class="pre">tbd</span></code>.
+* <code class="docutils literal notranslate"><span class="pre">a_proposal</span></code> error messages now say how to fix the problem.
+* Allow outreach as a service type, which the activity log builder already reports.
+* <code class="docutils literal notranslate"><span class="pre">mc_sync</span></code> is now <code class="docutils literal notranslate"><span class="pre">u-mcsync</span></code>.  It writes to the collections, so it is
+named and grouped with the updaters.
+* <code class="docutils literal notranslate"><span class="pre">grants</span></code> on a mission control project is a list of grant ids, as the adder has always written it, rather than a list or a bare string.  The period examples in the schema, the exemplars and <code class="docutils literal notranslate"><span class="pre">l-mcgoals</span> <span class="pre">--help</span></code> say <code class="docutils literal notranslate"><span class="pre">2026fall</span></code>, as the default periods are written, rather than <code class="docutils literal notranslate"><span class="pre">2026Q3</span></code>.
+* The makeappointments helper now includes every grant still running on or after the projection date, not only grants with appointments, so a current grant no one is appointed on yet shows as unspent and is plotted.
+* The makeappointments helper now plots only grants that end on or after the projection date, unless –verbose is given; before, grants that ended up to two years earlier were plotted too.
+consolidate-mission-control-news.
+* l_todo no longer prints the notes of each task unless -v is given.
+* The mission control holding sections are <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">On-deck</span> <span class="pre">tasks</span></code> and <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Wishlist</span> <span class="pre">goals</span></code>. A task line is pasted down on deck, and a goal line to the wishlist, as they are, number and id and all; the id keeps it the same record, the number is not read, and a line typed there is of no goal or project until it is moved up and numbered. A line whose id is in two places is refused, so a thing is moved by cutting it. The old <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">On-deck</span></code> and <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Wishlist</span></code> headings are still read, into the wishlist
+* Mission control tasks are grouped under the date they are due by, headed <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">By</span> <span class="pre">Wed</span> <span class="pre">2026-12-09</span></code>, rather than under the week they fall in. A heading’s date can be changed by hand, with or without the day, and the tasks keep it. A new task is due by the first meeting day at least a week away, and a todo asked for in a task is due by the task’s date.
+* <code class="docutils literal notranslate"><span class="pre">mission_control_week_start</span></code> in <code class="docutils literal notranslate"><span class="pre">regolithrc.json</span></code> is now <code class="docutils literal notranslate"><span class="pre">mission_control_meeting_day</span></code>. The old name is still read.
+* <code class="docutils literal notranslate"><span class="pre">helper_connect</span></code> is now <code class="docutils literal notranslate"><span class="pre">helper-connect</span></code>, and the profiling commands are
+<code class="docutils literal notranslate"><span class="pre">profile-regolith</span></code> and <code class="docutils literal notranslate"><span class="pre">profile-helper-gui</span></code>.  <code class="docutils literal notranslate"><span class="pre">helper_connect</span></code> still
+works and says where it went.
+consolidate-mission-control-news.
+* The a_grant helper now says when no proposal was given with –from-proposal, and lists the proposals that have not yet been turned into a grant.
+* Every helper target is spelled with hyphens: <code class="docutils literal notranslate"><span class="pre">regolith</span> <span class="pre">helper</span> <span class="pre">l-todo</span></code>,
+<code class="docutils literal notranslate"><span class="pre">a-projectum</span></code>, <code class="docutils literal notranslate"><span class="pre">u-milestone</span></code>.  The underscored spelling of any of them
+still works, so no alias breaks.
+* The helper GUI lists the helpers grouped by what they do and sorted within
+each group: the listers first, then the adders, the finishers and the
+updaters.</p>
+<p><strong>Fixed:</strong></p>
+<p>consolidate-mission-control-news.
+* The helper GUI opens again.  An argument taking a name and a value labelled
+its field with a tuple, which brought the window down before it appeared.
+* Clear the example text left in the optional column of the NSF form tables filled by the <code class="docutils literal notranslate"><span class="pre">recent-collabs</span></code> builder
+consolidate-mission-control-news.
+* The CV and resume builders write the years of an employment or education entry dated with <code class="docutils literal notranslate"><span class="pre">begin_date</span></code> and <code class="docutils literal notranslate"><span class="pre">end_date</span></code>, instead of <code class="docutils literal notranslate"><span class="pre">present</span> <span class="pre">-</span> <span class="pre">present</span></code>
+* regolith helper &lt;helper&gt; -h now shows that helper’s options, instead of only the general help.
+* Correct the grants <code class="docutils literal notranslate"><span class="pre">end_date</span></code> schema description, which said it was the start date.
+consolidate-mission-control-news.
+* An updater helper writes a record held by two databases to the one a chained read takes its fields from, the last listed, rather than the first; written to the first, the change was stored and never shown.
+* Fix <code class="docutils literal notranslate"><span class="pre">awards</span></code> crashing on honors with a <code class="docutils literal notranslate"><span class="pre">begin_year</span></code>, and <code class="docutils literal notranslate"><span class="pre">filter_licenses</span></code> crashing when no <code class="docutils literal notranslate"><span class="pre">since</span></code> date is given.
+* updated to scikit-package 0.4.0 standards
+* A mission control goal carried from an earlier period and finished in this one, which the build writes with two notes, reads back as itself on the next sync instead of becoming a new goal whose words hold the first note
+consolidate-mission-control-news.
+* The a_grant helper now marks the seeded proposal accepted in the database holding it, not in the first database.
+* Fix <code class="docutils literal notranslate"><span class="pre">f_todo</span></code> and <code class="docutils literal notranslate"><span class="pre">u_todo</span></code> failing with <code class="docutils literal notranslate"><span class="pre">OverflowError:</span> <span class="pre">math</span> <span class="pre">range</span> <span class="pre">error</span></code>
+for a task due, or overdue, by more than about two years, and <code class="docutils literal notranslate"><span class="pre">l_todo</span></code>
+ordering such a task as the most urgent rather than the least.
+* Fix listing the collections of a MongoDB database, and backing one up to the
+filesystem, both of which raised <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> on pymongo 4.
+* Fix <code class="docutils literal notranslate"><span class="pre">deploy</span></code> and <code class="docutils literal notranslate"><span class="pre">store</span></code> failing to report a failed <code class="docutils literal notranslate"><span class="pre">git</span></code> command,
+raising <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> instead of the intended warning.
+* The l_members helper with –verbose now shows each person’s own current organization and position; before, everyone was shown with those of one person. It also reads the group from groupname in regolithrc.json instead of assuming the group bg.
+* The makeappointments helper no longer assumes the group bg, and no longer stops when a group member’s employment has no end date; the employment it read was never used.
+* The makeappointments helper now checks from the projection date on. Before, it reported gaps, outdated and depleted appointments, and underspent grants from the beginning of time, whatever date was given.
+* Find people for the publist builder by id, name or aka, as the cv builder does, and stop with a message naming anyone not found instead of silently building nothing.
+* Include publications that list a person by their id in that person’s publist, so the publist and cv list the same papers.
+consolidate-mission-control-news.
+* <code class="docutils literal notranslate"><span class="pre">helper-gui.bat</span></code> starts the GUI on Windows.  It ran <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span>
+<span class="pre">helper_gui</span></code>, and there is no module of that name.
+* <code class="docutils literal notranslate"><span class="pre">a_proposal</span></code> computes the end date from <code class="docutils literal notranslate"><span class="pre">--duration</span></code> in calendar months, so a 36 month grant beginning 2026-09-01 ends 2029-08-31 rather than a few days later.
+* The test of <code class="docutils literal notranslate"><span class="pre">l_todo</span> <span class="pre">-i</span></code> with a missing index no longer expects the task notes that <code class="docutils literal notranslate"><span class="pre">l_todo</span></code> now prints only with <code class="docutils literal notranslate"><span class="pre">-v</span></code>.
+* A mission control line copied, id and all, to where a line is of another kind, such as a task copied under On-deck, is refused with a message naming the line and what to do, instead of bringing <code class="docutils literal notranslate"><span class="pre">u-mcsync</span></code> down
+* A document <code class="docutils literal notranslate"><span class="pre">u-mcsync</span></code> falls over on is reported and skipped, and what the other documents said is still written, instead of every document’s writes being lost after each was reported as written
+* A mission control task numbered like a goal, such as <code class="docutils literal notranslate"><span class="pre">2.2</span></code>, is refused with a message saying to give it three parts, instead of being stored under the project where no build could show it
+consolidate-mission-control-news.
+* <code class="docutils literal notranslate"><span class="pre">u-mcproject</span></code> names <code class="docutils literal notranslate"><span class="pre">l-mcprojects</span></code> with its hyphen when it cannot find a project.
+* The makeappointments helper now finds a grant whatever case an appointment names its id or alias in, and lists appointments on grants it cannot find, grants with no budget or no dates, and grants whose budget does not span the grant, instead of stopping at the first.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* A mission control period typed in another case, such as <code class="docutils literal notranslate"><span class="pre">2026Fall</span></code>, is the same period as <code class="docutils literal notranslate"><span class="pre">2026fall</span></code>: the sync stores it spelled the group’s way, and the builder and the goals lister read a stored one so, instead of it sorting as a later period and taking over the goals section
+consolidate-mission-control-news.
+* The u_appointments helper now finds the group when the groupname in regolithrc.json is one of the group’s akas, such as “The Billinge Group”, and not only its name. Before, it found no funded positions and filled no gaps.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* <code class="docutils literal notranslate"><span class="pre">l-talks</span></code> run from the GUI no longer filters every talk against the year 1900: the year field can be left blank, and then talks of every year are listed
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Somebody whose people record does not say whether they are active counts as
+active, which is what the schema says the field defaults to.  They were
+being treated as having left the group, so their projects were reported as
+orphaned.
+* The Windows launchers start something.  Every <code class="docutils literal notranslate"><span class="pre">.bat</span></code> ran <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span></code>
+against its own file name, and none of those was an importable module, so
+none of them worked.
+* <code class="docutils literal notranslate"><span class="pre">profile-regolith</span></code> and <code class="docutils literal notranslate"><span class="pre">profile-helper-gui</span></code> profile what their names
+say.  Both called <code class="docutils literal notranslate"><span class="pre">main()</span></code> without importing one, and neither had ever
+run.
+* Allow integer grant award numbers in schema validation and format them as text in the grants listing without changing the stored values.
+* <code class="docutils literal notranslate"><span class="pre">helper-gui</span></code> comes up dark on Windows when Windows is set to dark.
+wxWidgets draws dark windows there only for a program that asks for
+them, and the GUI never asked.  Set <code class="docutils literal notranslate"><span class="pre">WX_MSW_DARK_MODE</span></code> to <code class="docutils literal notranslate"><span class="pre">0</span></code> to
+keep it light or <code class="docutils literal notranslate"><span class="pre">2</span></code> to keep it dark.
+consolidate-mission-control-news.
+* <code class="docutils literal notranslate"><span class="pre">u-mcproject</span></code> and <code class="docutils literal notranslate"><span class="pre">f-mcproject</span></code> are registered as the updaters they are
+rather than as listers, so they no longer appear among the listing helpers.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Grants whose ISO dates differ from their proposal’s year, month and day no longer crash the annual-activity and other grant-listing builders with an invalid date such as 31 April.
+* The annual-activity builder lists a non-article with a DOI, such as a conference paper, once, so writing its bibliography no longer fails with a duplicate-key error.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* The CV, resume, publist and annual-activity builders write their <code class="docutils literal notranslate"><span class="pre">.bib</span></code>
+file again.  bibtexparser 2 dropped the modules regolith writes bibtex with,
+and the requirements did not pin a version, so a fresh install silently
+produced documents with no bibliography.  A bibliography that cannot be
+written now says so rather than going missing quietly.</p>
+<p><strong>Removed:</strong></p>
+<ul class="simple">
+<li><p>Remove the unused co-editor lookup from <code class="docutils literal notranslate"><span class="pre">employment</span></code> entries with position <code class="docutils literal notranslate"><span class="pre">editor</span></code> in the <code class="docutils literal notranslate"><span class="pre">recent-collabs</span></code> builder</p></li>
+<li><p>old unused matrix and docs publish workflow files</p></li>
+<li><p>Remove the <code class="docutils literal notranslate"><span class="pre">xonsh</span></code> and <code class="docutils literal notranslate"><span class="pre">rever</span></code> dependencies.  Neither is needed to run</p></li>
+</ul>
+<p>regolith, and importing <code class="docutils literal notranslate"><span class="pre">xonsh</span></code> alone accounted for about a third of the
+time a command took to start.
+* <code class="docutils literal notranslate"><span class="pre">BuilderBase.bibdb</span></code> and <code class="docutils literal notranslate"><span class="pre">BuilderBase.bibwriter</span></code>, which nothing used.
+* Remove the unused <code class="docutils literal notranslate"><span class="pre">appraisalbuilder.py</span></code>, an early draft of the <code class="docutils literal notranslate"><span class="pre">annual-activity</span></code> builder that was never registered and could not be run.</p>
+</section>
+<section id="id2">
+<h2>0.10.1<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><strong>Added:</strong></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--date</span></code> option to the <code class="docutils literal notranslate"><span class="pre">a_proprev</span></code> helper, so tests can fix the date that the</p></li>
@@ -168,8 +422,8 @@ python 3.14.  A posix-style <code class="docutils literal notranslate"><span cla
 string, producing a filename such as <code class="docutils literal notranslate"><span class="pre">..\../rg-db-private/db\people.yml</span></code> that mixes
 <code class="docutils literal notranslate"><span class="pre">/</span></code> and <code class="docutils literal notranslate"><span class="pre">\</span></code> separators.</p>
 </section>
-<section id="id2">
-<h2>0.10.0<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h2>0.10.0<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p><strong>Added:</strong></p>
 <ul class="simple">
 <li><p>article synopsis and professional summary added to grant-report citation list</p></li>
@@ -243,8 +497,8 @@ affiliation, which made an undefined control sequence.
 <li><p>Python 3.11 support</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>0.9.1<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h2>0.9.1<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p><strong>Fixed:</strong></p>
 <ul class="simple">
 <li><p>incorrectly named test for fs_to_mongo</p></li>
@@ -253,8 +507,8 @@ affiliation, which made an undefined control sequence.
 <li><p>change name and then fix tests for function that formats awards and honors</p></li>
 </ul>
 </section>
-<section id="id4">
-<h2>0.9.0<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h2>0.9.0<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p><strong>Added:</strong></p>
 <ul class="simple">
 <li><p>new helper_connect app added that will connect the databases then return back a prompt to input helper commands for
@@ -369,7 +623,7 @@ and ignore variables paths that have proven to be unstable</p></li>
 </div></blockquote>
 <ul class="simple">
 <li><dl class="simple">
-<dt>Standardized CLI option names by replacing the underscore with a hyphen in the</dt><dd><p>following: –end_date, –<a href="#id5"><span class="problematic" id="id6">begin_</span></a>-date, –submitted_date, –no_cal, –due_date,
+<dt>Standardized CLI option names by replacing the underscore with a hyphen in the</dt><dd><p>following: –end_date, –<a href="#id6"><span class="problematic" id="id7">begin_</span></a>-date, –submitted_date, –no_cal, –due_date,
 –group_members, –other_agencies, –months_academic, –months_summer,
 –assigned_to, –assigned_by, –loc_inst, –kv_filter, –return_fields,
 –helper_help, –school_aka, –school_name, –school-id, –dept_aka, –dept_name,
