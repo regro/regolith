@@ -1,10 +1,10 @@
 import os
-import subprocess
 from pathlib import Path
 
 import pytest
 
 from regolith.builders.synergisticactivitiesbuilder import activity_years, select_activities
+from regolith.main import main
 
 PERSON = {
     "_id": "me",
@@ -56,9 +56,8 @@ def test_activity_years(entry, expected_years):
 def test_build_synergistic_activities(make_db):
     # Test that the activities chosen by uuid are written in the order given
     os.chdir(make_db)
-    subprocess.run(
+    main(
         [
-            "regolith",
             "build",
             "synergistic-activities",
             "--no-pdf",
@@ -67,8 +66,7 @@ def test_build_synergistic_activities(make_db):
             "--kwargs",
             "uuid:c4e7",
             "uuid:8a1d",
-        ],
-        check=True,
+        ]
     )
     tex = (Path(make_db) / "_build" / "synergistic-activities" / "scopatz-synergistic-activities.tex").read_text()
     actual_items = [line for line in tex.splitlines() if line.startswith(r"\item")]
