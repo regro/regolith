@@ -15,7 +15,7 @@
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helper_gui_main.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../_static/documentation_options.js?v=1472573b"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -107,7 +107,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">regolith</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">regolith.commands</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONNECTED_COMMANDS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">regolith.database</span><span class="w"> </span><span class="kn">import</span> <span class="n">connect</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">HELPERS</span><span class="p">,</span> <span class="n">gui_rule</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regolith.helper</span><span class="w"> </span><span class="kn">import</span> <span class="n">HELPERS</span><span class="p">,</span> <span class="n">follow_system_dark_mode</span><span class="p">,</span> <span class="n">gui_rule</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">regolith.runcontrol</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_RC</span><span class="p">,</span> <span class="n">filter_databases</span><span class="p">,</span> <span class="n">load_rcfile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">regolith.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCHEMAS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">regolith.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">update_schemas</span>
@@ -141,6 +141,7 @@
 <div class="viewcode-block" id="main">
 <a class="viewcode-back" href="../../api/regolith.html#regolith.helper_gui_main.main">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">follow_system_dark_mode</span><span class="p">()</span>
     <span class="n">rc</span> <span class="o">=</span> <span class="n">DEFAULT_RC</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">create_parser</span><span class="p">()</span>
     <span class="n">ns</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>

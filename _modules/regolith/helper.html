@@ -15,7 +15,7 @@
     <link rel="canonical" href="https://regro.github.io/regolith/_modules/regolith/helper.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../../_static/documentation_options.js?v=1472573b"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -102,6 +102,7 @@
 <span></span><span class="sd">"""Generic helper."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">regolith.lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">LazyRegistry</span>
 
@@ -372,6 +373,35 @@
         <span class="k">return</span> <span class="kc">None</span>
     <span class="n">dashes</span> <span class="o">=</span> <span class="s2">"-"</span> <span class="o">*</span> <span class="n">RULE_DASHES</span>
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dashes</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">dashes</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="follow_system_dark_mode">
+<a class="viewcode-back" href="../../api/regolith.html#regolith.helper.follow_system_dark_mode">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">follow_system_dark_mode</span><span class="p">(</span><span class="n">environ</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">platform</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ask wxWidgets to draw the helper GUI dark when Windows is dark.</span>
+
+<span class="sd">    On Windows, wxWidgets draws dark windows only for a program that</span>
+<span class="sd">    asks for them, so without this the GUI is light whatever the system</span>
+<span class="sd">    is set to.  Setting WX_MSW_DARK_MODE to 1 asks for dark windows when</span>
+<span class="sd">    the system is dark and light ones when it is light.  A value the</span>
+<span class="sd">    user has already set is kept, so 0 still means always light and 2</span>
+<span class="sd">    always dark.  This must be called before Gooey creates the wx.App.</span>
+<span class="sd">    Other platforms follow the system without being asked.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    environ : mutable mapping, optional</span>
+<span class="sd">        The environment to set the variable in.  The default is the</span>
+<span class="sd">        process's own.</span>
+<span class="sd">    platform : str, optional</span>
+<span class="sd">        The platform name, as in ``sys.platform``.  The default is the</span>
+<span class="sd">        one the program is running on.</span>
+<span class="sd">    """</span>
+    <span class="n">environ</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span> <span class="k">if</span> <span class="n">environ</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">environ</span>
+    <span class="n">platform</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="k">if</span> <span class="n">platform</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">platform</span>
+    <span class="k">if</span> <span class="n">platform</span> <span class="o">==</span> <span class="s2">"win32"</span><span class="p">:</span>
+        <span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"WX_MSW_DARK_MODE"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">)</span></div>
 
 </pre></div>
 

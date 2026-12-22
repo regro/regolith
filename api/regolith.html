@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://regro.github.io/regolith/api/regolith.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f539c95a"></script>
+      <script src="../_static/documentation_options.js?v=1472573b"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -273,6 +273,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-regolith.helper">regolith.helper module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#regolith.helper.follow_system_dark_mode"><code class="docutils literal notranslate"><span class="pre">follow_system_dark_mode()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#regolith.helper.gui_rule"><code class="docutils literal notranslate"><span class="pre">gui_rule()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#regolith.helper.helpr"><code class="docutils literal notranslate"><span class="pre">helpr()</span></code></a></li>
 </ul>
@@ -3071,6 +3072,29 @@ but fields the schema requires may be absent.</p></li>
 <section id="module-regolith.helper">
 <span id="regolith-helper-module"></span><h3>regolith.helper module<a class="headerlink" href="#module-regolith.helper" title="Link to this heading"></a></h3>
 <p>Generic helper.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="regolith.helper.follow_system_dark_mode">
+<span class="sig-prename descclassname"><span class="pre">regolith.helper.</span></span><span class="sig-name descname"><span class="pre">follow_system_dark_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">environ</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">platform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/regolith/helper.html#follow_system_dark_mode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#regolith.helper.follow_system_dark_mode" title="Link to this definition"></a></dt>
+<dd><p>Ask wxWidgets to draw the helper GUI dark when Windows is dark.</p>
+<p>On Windows, wxWidgets draws dark windows only for a program that
+asks for them, so without this the GUI is light whatever the system
+is set to.  Setting WX_MSW_DARK_MODE to 1 asks for dark windows when
+the system is dark and light ones when it is light.  A value the
+user has already set is kept, so 0 still means always light and 2
+always dark.  This must be called before Gooey creates the wx.App.
+Other platforms follow the system without being asked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>environ</strong> (<em>mutable mapping</em><em>, </em><em>optional</em>) – The environment to set the variable in.  The default is the
+process’s own.</p></li>
+<li><p><strong>platform</strong> (<em>str</em><em>, </em><em>optional</em>) – The platform name, as in <code class="docutils literal notranslate"><span class="pre">sys.platform</span></code>.  The default is the
+one the program is running on.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="regolith.helper.gui_rule">
 <span class="sig-prename descclassname"><span class="pre">regolith.helper.</span></span><span class="sig-name descname"><span class="pre">gui_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">environ</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/regolith/helper.html#gui_rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#regolith.helper.gui_rule" title="Link to this definition"></a></dt>
