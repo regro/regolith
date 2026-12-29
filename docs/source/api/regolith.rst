@@ -169,17 +169,6 @@ regolith.app module
 regolith.dates module
 ^^^^^^^^^^^^^^^^^^^^^
 
-``find_gaps_overlaps`` checks inclusive date ranges. With
-``overlaps_ok=True``, a range covering all of January and a second
-range covering January 5–7 still cover every day through January 31.
-A following range starting on February 1 is contiguous. Starting on
-February 2 leaves a gap.
-
-``is_current`` and ``has_started`` require a start date.
-``is_before`` and ``is_after`` require a specific day. When the
-required date is missing, the ``TypeError`` identifies the missing
-field and the document's ``_id``, if available.
-
 .. automodule:: regolith.dates
     :members:
     :undoc-members:
