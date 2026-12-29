@@ -4,6 +4,7 @@ from datetime import date
 import pytest
 
 from regolith.dates import (
+    convert_doc_iso_to_date,
     date_to_float,
     day_to_str_int,
     find_gaps_overlaps,
@@ -40,16 +41,22 @@ def test_month_to_str(input, expected):
 
 
 @pytest.mark.parametrize(
-    "input,expected",
+    "due_date",
     [
-        ("2020-05-01", datetime.date(2020, 5, 1)),
-        (datetime.date(2020, 5, 1), datetime.date(2020, 5, 1)),
-        (2020, True),
+        # C1: A date stored as ISO text, expect a parsed date
+        pytest.param("2020-05-01", id="iso-date"),
+        # C2: An existing date, expect the same day
+        pytest.param(date(2020, 5, 1), id="date-object"),
     ],
 )
-def test_get_due_date(input, expected):
-    with pytest.raises(Exception):
-        assert get_due_date(input) == expected
+def test_get_due_date(due_date):
+    assert get_due_date({"due_date": due_date}) == date(2020, 5, 1)
+
+
+def test_get_due_date_invalid_type():
+    # A year alone does not identify a due date.
+    with pytest.raises(RuntimeError, match="due date not a known type"):
+        get_due_date({"due_date": 2020})
 
 
 @pytest.mark.parametrize(
@@ -110,6 +117,38 @@ def test_day_to_str(input, expected):
 def test_find_gaps_overlaps(input, flag, expected):
     actual = find_gaps_overlaps(input, overlaps_ok=flag)
     assert actual == expected
+
+
+@pytest.mark.parametrize(
+    "next_start, overlaps_ok, expected",
+    [
+        # C1: The outer range covers January, expect no gap
+        pytest.param(date(2020, 2, 1), True, True, id="adjacent-to-outer"),
+        # C2: February 1 is uncovered, expect a gap
+        pytest.param(date(2020, 2, 2), True, False, id="gap-after-outer"),
+        # C3: The inner range overlaps the outer one, expect rejection
+        pytest.param(date(2020, 2, 1), False, False, id="strict"),
+    ],
+)
+def test_find_gaps_overlaps_nested(next_start, overlaps_ok, expected):
+    ranges = [
+        (date(2020, 1, 5), date(2020, 1, 7)),
+        (date(2020, 1, 1), date(2020, 1, 31)),
+        (next_start, date(2020, 2, 5)),
+    ]
+    assert find_gaps_overlaps(ranges, overlaps_ok=overlaps_ok) is expected
+
+
+def test_convert_doc_iso_to_date():
+    # Convert ISO values recursively, preserving container types and the original document.
+    doc = {
+        "dates": ["2020-02-29", ("2019-02-29", None), {"2020-03-01"}],
+        "other": [1, 2.5, TEST_DATE],
+    }
+    converted = convert_doc_iso_to_date(doc)
+    assert converted["dates"] == [date(2020, 2, 29), ("2019-02-29", None), {date(2020, 3, 1)}]
+    assert converted["other"] == doc["other"]
+    assert doc["dates"][0] == "2020-02-29"
 
 
 @pytest.mark.parametrize(
@@ -241,6 +280,36 @@ def test_find_gaps_overlaps(input, flag, expected):
 def test_get_dates(input, expected):
     actual = get_dates(input[0], input[1])
     assert actual == expected
+
+
+@pytest.mark.parametrize(
+    "fields, expected, warning",
+    [
+        pytest.param(  # C1: No beginning, expect only the end
+            {"end_year": 2020},
+            {"end_date": date(2020, 12, 31)},
+            "end_year specified without begin_year",
+            id="end-only",
+        ),
+        pytest.param(  # C2: A year overrides the start, expect a full year
+            {"year": 2020, "begin_year": 2018},
+            {"begin_date": date(2020, 1, 1), "end_date": date(2020, 12, 31)},
+            "both year and begin_year",
+            id="prefer-year",
+        ),
+        pytest.param(  # C3: A month narrows the year, expect all of February
+            {"year": 2020, "month": "Feb", "begin_year": 2018},
+            {"begin_date": date(2020, 2, 1), "end_date": date(2020, 2, 29)},
+            "both year and begin_year",
+            id="prefer-month",
+        ),
+    ],
+)
+def test_get_dates_warnings(fields, expected, warning, capsys):
+    assert get_dates({"_id": "grant-1", **fields}) == expected
+    output = capsys.readouterr().out
+    assert warning in output
+    assert "grant-1" in output
 
 
 # Test detection of date information in either the ISO or the legacy style
@@ -398,3 +467,35 @@ def test_is_after(thing, expected, now=TEST_DATE):
 )
 def test_is_between(thing, expected, start=TEST_START_DATE, end=TEST_END_DATE):
     assert is_between(thing, start=start, end=end) == expected
+
+
+def test_date_comparisons_default_to_today(mocker):
+    # Exercise the inclusive start and end, and strict point-in-time comparisons.
+    clock = mocker.patch("regolith.dates.datetime", wraps=datetime)
+    clock.date.today.return_value = TEST_DATE
+    period = {"begin_date": TEST_DATE, "end_date": TEST_DATE}
+    point = {"date": TEST_DATE}
+    assert is_current(period)
+    assert has_started(period)
+    assert not has_finished(period)
+    assert not is_before(point)
+    assert not is_after(point)
+    assert not is_between(point)
+
+
+@pytest.mark.parametrize(
+    "compare, field",
+    [
+        # C1: Current status requires a start, expect the missing start
+        pytest.param(is_current, "begin_date", id="current"),
+        # C2: Start status requires a start, expect the missing start
+        pytest.param(has_started, "begin_date", id="started"),
+        # C3: A before comparison requires a day, expect the missing date
+        pytest.param(is_before, "date", id="before"),
+        # C4: An after comparison requires a day, expect the missing date
+        pytest.param(is_after, "date", id="after"),
+    ],
+)
+def test_date_comparisons_missing_field(compare, field):
+    with pytest.raises(TypeError, match=f"Cannot find {field} .*grant-1"):
+        compare({"_id": "grant-1", "end_date": TEST_DATE}, now=TEST_DATE)

@@ -101,14 +101,18 @@ def find_gaps_overlaps(dateslist, overlaps_ok=False):
     -------
       True if there are no gaps or overlaps else False
     """
-    status = True
     dateslist.sort(key=lambda x: x[0])
-    for i in range(len(dateslist) - 1):
-        if dateslist[i + 1][0] <= dateslist[i][1] and not overlaps_ok:
-            status = False
-        elif (dateslist[i + 1][0] - dateslist[i][1]).days > 1:
-            status = False
-    return status
+    covered_until = None
+    for start, end in dateslist:
+        if covered_until is not None:
+            if not overlaps_ok and start <= covered_until:
+                return False
+            if (start - covered_until).days > 1:
+                return False
+        # A nested interval cannot shorten the span already covered.
+        if covered_until is None or end > covered_until:
+            covered_until = end
+    return True
 
 
 def last_day(year, month):
@@ -363,6 +367,15 @@ def get_due_date(thing):
     return due_date
 
 
+def _require_date(thing, dates, field):
+    if field not in dates:
+        document = thing.get("_id", "(no id)")
+        message = f"Cannot find {field} in document {document}."
+        raise TypeError(f"{message} Please provide {field} or its year, month and day.")
+    value = dates[field]
+    return value
+
+
 def is_current(thing, now=None):
     """Given a thing with dates, returns true if the thing is current
     looks for begin_ and end_ date things (date, year, month, day), or
@@ -383,14 +396,9 @@ def is_current(thing, now=None):
     if now is None:
         now = datetime.date.today()
     dates = get_dates(thing)
-    current = False
-    if not dates.get("end_date"):
-        dates["end_date"] = datetime.date(5000, 12, 31)
-    try:
-        if dates.get("begin_date") <= now <= dates.get("end_date"):
-            current = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find begin_date in document:\n {thing['_id']}")
+    begin_date = _require_date(thing, dates, "begin_date")
+    end_date = dates.get("end_date") or datetime.date(5000, 12, 31)
+    current = begin_date <= now <= end_date
     return current
 
 
@@ -411,12 +419,7 @@ def has_started(thing, now=None):
     if not now:
         now = datetime.date.today()
     dates = get_dates(thing)
-    started = False
-    try:
-        if dates.get("begin_date") <= now:
-            started = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find begin_date in document:\n {thing}")
+    started = _require_date(thing, dates, "begin_date") <= now
     return started
 
 
@@ -463,12 +466,7 @@ def is_before(thing, now=None):
     if not now:
         now = datetime.date.today()
     dates = get_dates(thing)
-    before = False
-    try:
-        if dates.get("date") < now:
-            before = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find date in document:\n {thing}")
+    before = _require_date(thing, dates, "date") < now
     return before
 
 
@@ -490,12 +488,7 @@ def is_after(thing, now=None):
     if not now:
         now = datetime.date.today()
     dates = get_dates(thing)
-    after = False
-    try:
-        if now < dates.get("date"):
-            after = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find date in document:\n {thing}")
+    after = now < _require_date(thing, dates, "date")
     return after
 
 
