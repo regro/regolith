@@ -163,6 +163,36 @@ def test_budget_notes(grant_amount, grant_dates, expected_notes):
     assert budget_notes(budget, grant_dates, grant_amount) == expected_notes
 
 
+# Test gaps between inclusive budget periods
+@pytest.mark.parametrize(
+    "periods, grant_dates, expected_notes",
+    [
+        # C1: consecutive periods, even one-day ones. Expect no note.
+        pytest.param([(1, 1), (2, 31)], None, [], id="consecutive"),
+        # C2: the outer dates match the grant. Expect the missing day in the middle to be named.
+        pytest.param(
+            [(1, 15), (17, 31)],
+            (D(2027, 1, 1), D(2027, 1, 31)),
+            ["No budget period covers 2027-01-16."],
+            id="one-day-gap",
+        ),
+        # C3: two gaps without grant dates. Expect both missing ranges in order.
+        pytest.param(
+            [(1, 7), (10, 15), (20, 31)],
+            None,
+            [
+                "No budget period covers 2027-01-08 through 2027-01-09.",
+                "No budget period covers 2027-01-16 through 2027-01-19.",
+            ],
+            id="two-gaps",
+        ),
+    ],
+)
+def test_budget_notes_gaps(periods, grant_dates, expected_notes):
+    budget = [{"begin_date": D(2027, 1, first), "end_date": D(2027, 1, last)} for first, last in periods]
+    assert budget_notes(budget, grant_dates) == expected_notes
+
+
 # Test choosing the text editor from the environment
 @pytest.mark.parametrize(
     "environment, expected_command",

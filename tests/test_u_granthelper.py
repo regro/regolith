@@ -103,6 +103,20 @@ def budget_dates_as_text(budget):
         ),
         # C4: closed without saving, expect the budget left as it was
         pytest.param([None], [], None, "The budget of dmref15 was not changed.", id="unchanged"),
+        # C5: an edit leaves a day uncovered. Expect a note and both periods stored as entered.
+        pytest.param(
+            [
+                "- begin_date: 2018-05-01\n  end_date: 2018-06-30\n"
+                "- begin_date: 2018-07-02\n  end_date: 2018-09-30\n"
+            ],
+            [],
+            [
+                {"begin_date": "2018-05-01", "end_date": "2018-06-30"},
+                {"begin_date": "2018-07-02", "end_date": "2018-09-30"},
+            ],
+            "Note: No budget period covers 2018-07-01.",
+            id="gap",
+        ),
     ],
 )
 def test_grant_budget_edited(
