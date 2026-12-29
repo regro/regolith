@@ -16,7 +16,7 @@
 
 **Fixed:**
 
-* Restore imports of ``HumanName`` on fresh installs by requiring ``nameparser < 3``.
+* Restore imports of ``HumanName`` on fresh pip installs by requiring ``nameparser < 3``.
 
 **Security:**
 

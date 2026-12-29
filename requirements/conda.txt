@@ -7,7 +7,7 @@ cerberus
 flatten-dict
 openpyxl
 pypdf
-nameparser <3
+nameparser
 pandas
 pymongo
 matplotlib-base
