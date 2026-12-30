@@ -87,28 +87,52 @@ def date_to_float(y, m, d=0):
 
 
 def find_gaps_overlaps(dateslist, overlaps_ok=False):
-    """Find whether there is a gap or an overlap in a list of date-
-    ranges.
+    """Check whether inclusive date ranges cover every day without a gap.
 
     Parameters
     ----------
-    dateslist: list of tuples of datetime.date objects
-      The list of date-ranges.
-    overlaps_ok: bool
-      Returns false if there are gaps but true if there are overlaps but no gaps
+    dateslist : list
+        The inclusive ranges as pairs of ``datetime.date`` objects.
+        The list is sorted in place by start date.
+    overlaps_ok : bool
+        The flag that permits a day to appear in more than one range.
+        By default, a shared day counts as an overlap and fails the check.
 
     Returns
     -------
-      True if there are no gaps or overlaps else False
+    bool
+        The result is True for uninterrupted coverage. By default,
+        each day must be covered exactly once. An empty list or a
+        single range passes the check.
+
+    Examples
+    --------
+    When overlaps are allowed, a range within January leaves the
+    whole month covered. A range starting on February 1 continues
+    that coverage. Starting on February 2 leaves one day uncovered.
+
+    >>> from datetime import date
+    >>> january = (date(2020, 1, 1), date(2020, 1, 31))
+    >>> nested = (date(2020, 1, 5), date(2020, 1, 7))
+    >>> february = (date(2020, 2, 1), date(2020, 2, 5))
+    >>> find_gaps_overlaps([january, nested, february], overlaps_ok=True)
+    True
+    >>> later = (date(2020, 2, 2), date(2020, 2, 5))
+    >>> find_gaps_overlaps([january, nested, later], overlaps_ok=True)
+    False
     """
-    status = True
     dateslist.sort(key=lambda x: x[0])
-    for i in range(len(dateslist) - 1):
-        if dateslist[i + 1][0] <= dateslist[i][1] and not overlaps_ok:
-            status = False
-        elif (dateslist[i + 1][0] - dateslist[i][1]).days > 1:
-            status = False
-    return status
+    covered_until = None
+    for start, end in dateslist:
+        if covered_until is not None:
+            if not overlaps_ok and start <= covered_until:
+                return False
+            if (start - covered_until).days > 1:
+                return False
+        # A nested interval cannot shorten the span already covered.
+        if covered_until is None or end > covered_until:
+            covered_until = end
+    return True
 
 
 def last_day(year, month):
@@ -161,9 +185,10 @@ def get_dates(thing, date_field_prefix=None):
     ----------
     thing: dict
       the dict that contains the dates
-    date_field_prefix: string (optional)
-      the prefix to look for before the date parameter. For example given "submission"
-      the function will search for submission_day, submission_year, etc.
+    date_field_prefix : str
+      The optional prefix for date fields. With ``"submission"``, the
+      function looks for ``submission_day``, ``submission_year`` and
+      the other submission fields. The default is no prefix.
 
     Returns
     -------
@@ -204,26 +229,26 @@ def get_dates(thing, date_field_prefix=None):
 
     Examples
     --------
-    >>> get_dates({'submission_day': 10, 'submission_year': 2020, 'submission_month': 'Feb'}, "submission")
+    With a submission prefix, a complete day supplies both date
+    fields and both endpoints.
 
-    This would return a dictionary consisting of the begin date, end, date, and date for the given input.
-    Instead of searching for "day" in the thing, it would search for "submission_day" since a prefix was
-    given. The following dictionary is returned (note that a submission_date and a date key are in the
-    dictionary):
-    {'begin_date': datetime.date(2020, 2, 10),
-     'end_date': datetime.date(2020, 2, 10),
-     'submission_date': datetime.date(2020, 2, 10),
-     'date': datetime.date(2020, 2, 10)
-    }
+    >>> record = {"submission_day": 10, "submission_year": 2020,
+    ...           "submission_month": "Feb"}
+    >>> dates = get_dates(record, "submission")
+    >>> sorted(dates)
+    ['begin_date', 'date', 'end_date', 'submission_date']
+    >>> dates["submission_date"]
+    datetime.date(2020, 2, 10)
+    >>> all(day == dates["submission_date"] for day in dates.values())
+    True
 
-    >>> get_dates({'begin_year': 2019, 'end_year': 2020, 'end_month': 'Feb'})
+    An end month without a day defaults to its last day, including
+    February 29 in a leap year.
 
-    This will return a dictionary consisting of the begin date, end date, and date for the given input.
-    Because no prefix string was passed in, the function will search for "date" in the input instead of
-    prefix_input. The following dictionary is returned:
-    {'begin_date': datetime.date(2019, 1, 1),
-     'end_date': datetime.date(2020, 2, 29),
-    }
+    >>> period = get_dates({"begin_year": 2019, "end_year": 2020,
+    ...                     "end_month": "Feb"})
+    >>> period["begin_date"], period["end_date"]
+    (datetime.date(2019, 1, 1), datetime.date(2020, 2, 29))
     """
     datenames = ["day", "month", "year", "date"]
     if date_field_prefix:
@@ -363,60 +388,72 @@ def get_due_date(thing):
     return due_date
 
 
+def _require_date(thing, dates, field):
+    if field not in dates:
+        document = thing.get("_id", "(no id)")
+        message = f"Cannot find {field} in document {document}."
+        raise TypeError(f"{message} Please provide {field} or its year, month and day.")
+    value = dates[field]
+    return value
+
+
 def is_current(thing, now=None):
-    """Given a thing with dates, returns true if the thing is current
-    looks for begin_ and end_ date things (date, year, month, day), or
-    just the date things themselves. e.g., begin_date, end_month, month,
-    and so on.
+    """Check whether a period includes the reference day.
 
     Parameters
     ----------
-    thing: dict
-      the thing that we want to know whether or not it is current
-    now: datetime.date object
-      a date for now.  If it is None it uses the current date.  Default is None
+    thing : dict
+        The document with a start date and an optional end date.
+        See ``get_dates`` for the supported date fields.
+    now : ``datetime.date``
+        The reference day. The default is today.
 
     Returns
     -------
-    True if the thing is current and false otherwise
+    bool
+        The result is True from the start date through the end date,
+        including both days. The default end date is ``5000-12-31``.
+
+    Raises
+    ------
+    TypeError
+        If the start date is missing. The message names ``begin_date``
+        and includes the document's ``_id`` when available.
     """
     if now is None:
         now = datetime.date.today()
     dates = get_dates(thing)
-    current = False
-    if not dates.get("end_date"):
-        dates["end_date"] = datetime.date(5000, 12, 31)
-    try:
-        if dates.get("begin_date") <= now <= dates.get("end_date"):
-            current = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find begin_date in document:\n {thing['_id']}")
+    begin_date = _require_date(thing, dates, "begin_date")
+    end_date = dates.get("end_date") or datetime.date(5000, 12, 31)
+    current = begin_date <= now <= end_date
     return current
 
 
 def has_started(thing, now=None):
-    """Given a thing with dates, returns true if the thing has started.
+    """Check whether a period has begun by the reference day.
 
     Parameters
     ----------
-    thing: dict
-      the thing that we want to know whether or not it is has started
-    now: datetime.date object
-      a date for now.  If it is None it uses the current date.  Default is None
+    thing : dict
+        The document with a start date in a form accepted by ``get_dates``.
+    now : ``datetime.date``
+        The reference day. The default is today.
 
     Returns
     -------
-    True if the thing has started and false otherwise
+    bool
+        The result is True on or after the start date.
+
+    Raises
+    ------
+    TypeError
+        If the start date is missing. The message names ``begin_date``
+        and includes the document's ``_id`` when available.
     """
     if not now:
         now = datetime.date.today()
     dates = get_dates(thing)
-    started = False
-    try:
-        if dates.get("begin_date") <= now:
-            started = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find begin_date in document:\n {thing}")
+    started = _require_date(thing, dates, "begin_date") <= now
     return started
 
 
@@ -446,56 +483,62 @@ def has_finished(thing, now=None):
 
 
 def is_before(thing, now=None):
-    """Given a thing with a date, returns true if the thing is before
-    the input date.
+    """Check whether an event falls before the reference day.
 
     Parameters
     ----------
-    thing: dict
-      the thing that we want to know whether or not is before a date
-    now: datetime.date object
-      a date for now.  If it is None it uses the current date.  Default is None
+    thing : dict
+        The document with an event date specified by ``date`` or by
+        ``year``, ``month`` and ``day`` together.
+    now : ``datetime.date``
+        The reference day. The default is today.
 
     Returns
     -------
-    True if the thing is before the date
+    bool
+        The result is True only if the event falls strictly earlier
+        than the reference day.
+
+    Raises
+    ------
+    TypeError
+        If the event day is missing. The message names ``date`` and
+        includes the document's ``_id`` when available.
     """
     if not now:
         now = datetime.date.today()
     dates = get_dates(thing)
-    before = False
-    try:
-        if dates.get("date") < now:
-            before = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find date in document:\n {thing}")
+    before = _require_date(thing, dates, "date") < now
     return before
 
 
 def is_after(thing, now=None):
-    """Given a thing with a date, returns true if the thing is after the
-    input date.
+    """Check whether an event falls after the reference day.
 
     Parameters
     ----------
-    thing: dict
-      the thing that we want to know whether or not is after a date
-    now: datetime.date object
-      a date for now.  If it is None it uses the current date.  Default is None
+    thing : dict
+        The document with an event date specified by ``date`` or by
+        ``year``, ``month`` and ``day`` together.
+    now : ``datetime.date``
+        The reference day. The default is today.
 
     Returns
     -------
-    True if the thing is after the date
+    bool
+        The result is True only if the event falls strictly later
+        than the reference day.
+
+    Raises
+    ------
+    TypeError
+        If the event day is missing. The message names ``date`` and
+        includes the document's ``_id`` when available.
     """
     if not now:
         now = datetime.date.today()
     dates = get_dates(thing)
-    after = False
-    try:
-        if now < dates.get("date"):
-            after = True
-    except RuntimeError:
-        raise RuntimeError(f"Cannot find date in document:\n {thing}")
+    after = now < _require_date(thing, dates, "date")
     return after
 
 

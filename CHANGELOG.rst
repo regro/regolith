@@ -4,6 +4,263 @@ Release notes
 
 .. current developments
 
+0.11.0
+=====
+
+**Added:**
+
+* The meals-log builder prints the date of the last entry and the total amount requested for each expense, which are needed when entering the log in Concur.
+* A person's id in braces in a mission control task, ``{sbillinge}``, gives them the sentence before it as a todo when ``u-mcsync`` reads the document.
+* Add a ``u_proposal`` helper to move a proposal through its statuses and update its dates, amount, title, call for proposals and notes. Setting the status to submitted or pending records today as the submitted date when there is none.
+* Add the ``synergistic-activities`` builder, which writes the NSF synergistic activities document from up to five entries of a person, such as service, chosen by uuid with ``--kwargs uuid:<uuid>``; run without them it lists the entries to choose from
+* The a_grant helper now gives each new grant a budget with one period per grant year, sharing the amount between them by their length, or taking an amount for each year with --annual-amounts.
+* The u_grant helper can now change a grant's budget: --edit-budget opens the budget periods in your text editor, checks them when you save and lets you fix any problem; --budget-file reads them from a YAML file, for the helper GUI; and --annual-amounts makes one period per grant year with the amounts given.
+consolidate-mission-control-news.
+* Add the l_hiringplan helper to work out how many students and postdocs the grants can support. It tries every number of new students and postdocs up to --students-most and --postdocs-most against the grants' budgets, the appointments already made and the current group members, and suggests the most hires that the new funding expected keeps up with, month by month. New funding is pending proposals times --success-rate, plus --new-funding-per-year for proposals not yet written. Unspent months carry forward within a grant, and federal grants are assumed to get a one-year no-cost extension, used only when nothing else can pay. --plan shows any plan year by year.
+* Add hiring_plan.py with the calculations behind l_hiringplan.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* The l_grants helper with --verbose now lists the details each grant is still missing, such as the award number or account.
+* The l_grants helper with --verbose now prints each grant's _id under its alias, so it can be given to u_grant.
+* The u_grant helper now finds a grant by its id or its alias, in any case, and lists the grants it might mean when given part of one or an alias two grants share.
+* The u_grant budget editor now shows student_months, postdoc_months and ss_months in every budget period, as 0 when a period has none, so the months used for planning appointments can be filled in.
+consolidate-mission-control-news.
+* Add ``has_dates`` to ``dates.py`` to tell whether a document carries any date information, in ISO or legacy form.
+consolidate-mission-control-news.
+* A documentation page for mission control: the shape of a document, what a person types and what regolith types, the round trip through ``u-mcsync``, and the helpers.
+* Add the u_grant helper to update a grant's award number, account, dates, amount, status and other details. Each detail is written to the database already holding it, and a new one goes to the public or private database.
+* The a_grant helper now stores a grant's public details (title, amount, currency, award number, funder, team and dates) in the database marked public in regolithrc.json and the rest, such as the account and budget, in the database marked private. Choose other databases with --public-database and --private-database.
+* insert_one and update_one take partial=True for a document that is one part of a record split across databases, so that a Mongo database checks its fields without requiring the fields stored in the other part.
+* Add ``REGOLITH_LOG_LEVEL``.  Set it to ``DEBUG`` to see which collections a
+command reads and which database each came from, which is the quickest way to
+find out why a command is slow.
+* Add the ``u_service_uuids`` helper, which gives a uuid to every ``people`` ``service`` entry that lacks one, for everyone or for the people named
+* Add the u_appointments helper to plan and update a group member's appointments. Without options it prints their appointments from today with alerts; --edit opens them in your text editor with the gaps until their funded position ends filled quarter by quarter on future_grant; --file reads them from a YAML file, for the helper GUI. They are stored in the private database.
+* Appointments can be paid by outside funding, such as a fellowship or a TA, with outside_funding in place of a grant, and with a loading so a quarter can be split between outside funding and a grant.
+* Add appointments.py with the checks behind u_appointments: gaps, more than full time, appointments past a grant's end, grants running out of money, unknown grants, and positions with no end date.
+* **Mission control**, a way of running a group from a document rather than a
+form.  Each person has a markdown file they type into — their projects, the
+goals of the period, the tasks of the week — and regolith reads it back into
+the collections and writes it out again.  Nobody has to learn the command
+line to use it, and nothing anybody types is lost to a build.
+* ``regolith build mission-control`` writes a document per person, and one
+for the projects nobody leads.  It writes for the people currently in the
+group; ``--all`` writes for everybody, and ``--people`` names whoever
+should be written whatever their standing.
+* ``regolith helper mc-sync`` reads the documents back.  A line typed with
+no id is given one, a line taken out marks its record dropped rather than
+deleting it, and a document that has lost most of what it held, or that
+has stopped looking like a mission control document at all, is left alone
+and says why.
+* ``regolith helper a-mcproject`` writes a project down in the moment it is
+mentioned: a name is all that is required, and what nobody has said yet
+says ``tbd``.  It seeds a goal and a task so the document has the headings
+and numbering to type over.
+* ``regolith helper u-mcproject`` sets any field of a project by id, for what
+the document does not show — the grant, the principal investigator, the
+status — and for changing the same field of several projects at once.
+* ``regolith helper l-mcprojects`` and ``l-mcgoals`` replace ``l_projecta``
+and ``l_milestones``.  ``--orphans`` lists the work nobody is doing:
+projects with no lead, and projects led by somebody who has left.
+* Three collections hold it: ``mc_projects``, ``mc_goals`` and ``mc_tasks``.
+A goal belongs to a project, a task to a goal, and anything hanging off
+neither is a todo, which is a separate thing and stays separate.
+* Three runcontrol settings, all optional: ``mission_control_dir``, where the
+documents are written; ``mission_control_periods``, what the periods of the
+year are called and when each starts, semesters by default; and
+``mission_control_keep_finished_days``, how long a finished project stays in
+the document, a year by default.
+consolidate-mission-control-news.
+* Add an ``a_grant`` helper. With ``--from-proposal`` it seeds the grant from a funded proposal, copying its title, amount, currency, funder, call, dates (written as ISO dates even when the proposal used day, month and year), team, institution, person-months and scope, applies any overrides such as the actual ``--begin-date`` or awarded ``--amount``, links the grant to the proposal and marks the proposal accepted. Team members without an institution are looked up in people and contacts, and anything still missing is reported all at once before the grant is written.
+* Add ``--submitted-date``, ``--status`` and ``--call-for-proposals`` options to the ``a_proposal`` helper.
+* ``mission_control_week_start`` in ``regolithrc.json`` sets the day a mission control week starts on, so a group can run its weeks from Wednesday to Wednesday.
+* Add the a_person helper to add a group member, with their position in the group and the date they are expected to leave, to the public database.
+* Add the a_service helper to add a service entry to a person, by default yourself, in the public database or with --private in the private one. Each entry is given a uuid.
+* Add the u_person helper to update a person: simple details as options, --end-date to set when their current position in the group ends, and --edit to change a list such as employment, education or service in your text editor, grouped by the database each part is stored in, so entries can be moved between public and private.
+* Add the l_person helper to list what a person's record holds and where each part is stored, and with --field to show a list in full as u_person --edit shows it, with --since to show only recent entries.
+* Add person_records.py with the shared code for finding and writing a person's record across databases.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Option -i (--index) for l_todo that lists only the tasks with the given indices.
+* The u_appointments helper plans up to five years ahead by default, so a position with a placeholder end date far in the future does not fill decades of quarters. Plan further with --until.
+* ``mission_control_also_build`` in the runcontrol names the people a group
+writes a mission control document for besides its own members, so that
+somebody who has graduated and is still collaborating keeps their document
+without being marked active.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Option -v (--verbose) for l_todo that prints the notes of each task.
+* ``regolith build --all`` builds everything a target has rather than the part
+of it that is current, for the builders that narrow by default.  It reads
+the same way as ``--all`` on the listers.
+* Add the l_proposals helper, which lists proposals by status and shows the grant seeded from each, so a funded proposal still waiting to become a grant is easy to spot.
+* ``python -m regolith`` runs regolith.
+consolidate-mission-control-news.
+* Add an optional ``uuid`` to ``people`` ``service`` entries so builders can select individual entries
+* Add an optional ``editorial_board`` to ``people`` ``service`` entries holding the journal, the person's role on the board, and the other board members and their roles
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* ``helper-gui`` starts each run's output with the helper's name between dashes, so one run's output can be told from the next in the console. The command line is unchanged
+* The CV and publication-list LaTeX templates load the ``chemformula`` package, so chemical formulas in titles typeset.
+
+**Changed:**
+
+* ``u-mcsync --database`` now also names the database those todos are written to.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* The ``recent-collabs`` builder fills table 5 of the NSF form from the editorial boards in ``people`` ``service`` entries, and once the forms are written exits listing every board member found in neither ``people`` nor ``contacts``
+* List a task marked with ``--deadline`` only under Deadlines in ``l_todo``, ``f_todo`` and ``u_todo``, not also under its status.
+* ``u-mcsync`` says a task rolled into another week in one short line, quoting only the start of the task
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Describe the ``begin_``/``end_``/``submitted_`` day, month and year fields of ``proposals`` and ``grants`` as legacy in the schema and point to ``begin_date``, ``end_date`` and ``submitted_date``; entries using them still validate and build.
+* Date the ``dmref15`` proposal and ``SymPy-2.0`` grant exemplars with ISO dates.
+* Helper targets can be typed with hyphens or with underscores, whichever way
+they are listed, so ``regolith helper l-todo`` and ``regolith helper l_todo``
+are the same command.  The mission control helpers are listed with hyphens.
+* Sort keys in ``sorters.py``, the facilities, patents, licenses and awards filters in ``tools.py``, and the most-recent-organization lookup in ``coabuilder.py`` now read dates through ``get_dates``, so ISO ``begin_date``/``end_date``/``date`` values work everywhere the legacy ``begin_year``/``end_month`` style did. The legacy style still works.
+consolidate-mission-control-news.
+* A task copied from its week onto On-deck tasks in a mission control document, id and all, is now rolled on deck rather than refused, as a task copied into another week is rolled there.
+* Speed up every command, most of all those that work with todos.  Starting up
+no longer imports every builder and helper, and with them pandas, matplotlib
+and pypdf, so a command pays only for the target it was asked for.  A
+collection is read when it is first used rather than when the databases are
+opened, only from the databases that hold it, and with a faster YAML reader
+unless it is going to be written.  The todo helpers fetch the one person's
+record they need by id, and write back only the task they changed, instead of
+reading and rewriting the whole collection.  On a group database with todos on
+MongoDB Atlas, adding a task went from 21 s to about 5 s, and listing,
+updating and finishing one from about 9 s to under 4 s.
+* Leave the database files untouched when a command only reads them.  Every
+command used to rewrite every collection it had loaded on the way out, and a
+git backed database was committed and pushed after a read.
+* The makeappointments and l_currentappointments helpers now recognise appointments paid by outside funding.
+* regolith reads and writes bibtex with bibtexparser 2, and the requirements
+ask for it.  The bibtex files it writes are unchanged, to the character.
+* The helper GUI is started with ``helper-gui`` rather than ``helper_gui``,
+which is how the rest of the command line is spelled.  ``helper_gui`` still
+works and says where it went.
+* ``a_proposal`` now builds the proposal team from the PI and ``--authors`` (as co-PIs), using people's full names where they are in the people collection, instead of writing an empty placeholder team member.
+* ``a_proposal`` leaves out dates that were not given instead of writing ``tbd``.
+* ``a_proposal`` error messages now say how to fix the problem.
+* Allow outreach as a service type, which the activity log builder already reports.
+* ``mc_sync`` is now ``u-mcsync``.  It writes to the collections, so it is
+named and grouped with the updaters.
+* ``grants`` on a mission control project is a list of grant ids, as the adder has always written it, rather than a list or a bare string.  The period examples in the schema, the exemplars and ``l-mcgoals --help`` say ``2026fall``, as the default periods are written, rather than ``2026Q3``.
+* The makeappointments helper now includes every grant still running on or after the projection date, not only grants with appointments, so a current grant no one is appointed on yet shows as unspent and is plotted.
+* The makeappointments helper now plots only grants that end on or after the projection date, unless --verbose is given; before, grants that ended up to two years earlier were plotted too.
+consolidate-mission-control-news.
+* l_todo no longer prints the notes of each task unless -v is given.
+* The mission control holding sections are ``## On-deck tasks`` and ``## Wishlist goals``. A task line is pasted down on deck, and a goal line to the wishlist, as they are, number and id and all; the id keeps it the same record, the number is not read, and a line typed there is of no goal or project until it is moved up and numbered. A line whose id is in two places is refused, so a thing is moved by cutting it. The old ``## On-deck`` and ``## Wishlist`` headings are still read, into the wishlist
+* Mission control tasks are grouped under the date they are due by, headed ``## By Wed 2026-12-09``, rather than under the week they fall in. A heading's date can be changed by hand, with or without the day, and the tasks keep it. A new task is due by the first meeting day at least a week away, and a todo asked for in a task is due by the task's date.
+* ``mission_control_week_start`` in ``regolithrc.json`` is now ``mission_control_meeting_day``. The old name is still read.
+* ``helper_connect`` is now ``helper-connect``, and the profiling commands are
+``profile-regolith`` and ``profile-helper-gui``.  ``helper_connect`` still
+works and says where it went.
+consolidate-mission-control-news.
+* The a_grant helper now says when no proposal was given with --from-proposal, and lists the proposals that have not yet been turned into a grant.
+* Every helper target is spelled with hyphens: ``regolith helper l-todo``,
+``a-projectum``, ``u-milestone``.  The underscored spelling of any of them
+still works, so no alias breaks.
+* The helper GUI lists the helpers grouped by what they do and sorted within
+each group: the listers first, then the adders, the finishers and the
+updaters.
+
+**Fixed:**
+
+consolidate-mission-control-news.
+* The helper GUI opens again.  An argument taking a name and a value labelled
+its field with a tuple, which brought the window down before it appeared.
+* Clear the example text left in the optional column of the NSF form tables filled by the ``recent-collabs`` builder
+consolidate-mission-control-news.
+* The CV and resume builders write the years of an employment or education entry dated with ``begin_date`` and ``end_date``, instead of ``present - present``
+* regolith helper <helper> -h now shows that helper's options, instead of only the general help.
+* Correct the grants ``end_date`` schema description, which said it was the start date.
+consolidate-mission-control-news.
+* An updater helper writes a record held by two databases to the one a chained read takes its fields from, the last listed, rather than the first; written to the first, the change was stored and never shown.
+* Fix ``awards`` crashing on honors with a ``begin_year``, and ``filter_licenses`` crashing when no ``since`` date is given.
+* updated to scikit-package 0.4.0 standards
+* A mission control goal carried from an earlier period and finished in this one, which the build writes with two notes, reads back as itself on the next sync instead of becoming a new goal whose words hold the first note
+consolidate-mission-control-news.
+* The a_grant helper now marks the seeded proposal accepted in the database holding it, not in the first database.
+* Fix ``f_todo`` and ``u_todo`` failing with ``OverflowError: math range error``
+for a task due, or overdue, by more than about two years, and ``l_todo``
+ordering such a task as the most urgent rather than the least.
+* Fix listing the collections of a MongoDB database, and backing one up to the
+filesystem, both of which raised ``AttributeError`` on pymongo 4.
+* Fix ``deploy`` and ``store`` failing to report a failed ``git`` command,
+raising ``AttributeError`` instead of the intended warning.
+* The l_members helper with --verbose now shows each person's own current organization and position; before, everyone was shown with those of one person. It also reads the group from groupname in regolithrc.json instead of assuming the group bg.
+* The makeappointments helper no longer assumes the group bg, and no longer stops when a group member's employment has no end date; the employment it read was never used.
+* The makeappointments helper now checks from the projection date on. Before, it reported gaps, outdated and depleted appointments, and underspent grants from the beginning of time, whatever date was given.
+* Find people for the publist builder by id, name or aka, as the cv builder does, and stop with a message naming anyone not found instead of silently building nothing.
+* Include publications that list a person by their id in that person's publist, so the publist and cv list the same papers.
+consolidate-mission-control-news.
+* ``helper-gui.bat`` starts the GUI on Windows.  It ran ``python -m
+helper_gui``, and there is no module of that name.
+* ``a_proposal`` computes the end date from ``--duration`` in calendar months, so a 36 month grant beginning 2026-09-01 ends 2029-08-31 rather than a few days later.
+* The test of ``l_todo -i`` with a missing index no longer expects the task notes that ``l_todo`` now prints only with ``-v``.
+* A mission control line copied, id and all, to where a line is of another kind, such as a task copied under On-deck, is refused with a message naming the line and what to do, instead of bringing ``u-mcsync`` down
+* A document ``u-mcsync`` falls over on is reported and skipped, and what the other documents said is still written, instead of every document's writes being lost after each was reported as written
+* A mission control task numbered like a goal, such as ``2.2``, is refused with a message saying to give it three parts, instead of being stored under the project where no build could show it
+consolidate-mission-control-news.
+* ``u-mcproject`` names ``l-mcprojects`` with its hyphen when it cannot find a project.
+* The makeappointments helper now finds a grant whatever case an appointment names its id or alias in, and lists appointments on grants it cannot find, grants with no budget or no dates, and grants whose budget does not span the grant, instead of stopping at the first.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* A mission control period typed in another case, such as ``2026Fall``, is the same period as ``2026fall``: the sync stores it spelled the group's way, and the builder and the goals lister read a stored one so, instead of it sorting as a later period and taking over the goals section
+consolidate-mission-control-news.
+* The u_appointments helper now finds the group when the groupname in regolithrc.json is one of the group's akas, such as "The Billinge Group", and not only its name. Before, it found no funded positions and filled no gaps.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* ``l-talks`` run from the GUI no longer filters every talk against the year 1900: the year field can be left blank, and then talks of every year are listed
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Somebody whose people record does not say whether they are active counts as
+active, which is what the schema says the field defaults to.  They were
+being treated as having left the group, so their projects were reported as
+orphaned.
+* The Windows launchers start something.  Every ``.bat`` ran ``python -m``
+against its own file name, and none of those was an importable module, so
+none of them worked.
+* ``profile-regolith`` and ``profile-helper-gui`` profile what their names
+say.  Both called ``main()`` without importing one, and neither had ever
+run.
+* Allow integer grant award numbers in schema validation and format them as text in the grants listing without changing the stored values.
+* ``helper-gui`` comes up dark on Windows when Windows is set to dark.
+wxWidgets draws dark windows there only for a program that asks for
+them, and the GUI never asked.  Set ``WX_MSW_DARK_MODE`` to ``0`` to
+keep it light or ``2`` to keep it dark.
+consolidate-mission-control-news.
+* ``u-mcproject`` and ``f-mcproject`` are registered as the updaters they are
+rather than as listers, so they no longer appear among the listing helpers.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* Grants whose ISO dates differ from their proposal's year, month and day no longer crash the annual-activity and other grant-listing builders with an invalid date such as 31 April.
+* The annual-activity builder lists a non-article with a DOI, such as a conference paper, once, so writing its bibliography no longer fails with a duplicate-key error.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+consolidate-mission-control-news.
+* The CV, resume, publist and annual-activity builders write their ``.bib``
+file again.  bibtexparser 2 dropped the modules regolith writes bibtex with,
+and the requirements did not pin a version, so a fresh install silently
+produced documents with no bibliography.  A bibliography that cannot be
+written now says so rather than going missing quietly.
+
+**Removed:**
+
+* Remove the unused co-editor lookup from ``employment`` entries with position ``editor`` in the ``recent-collabs`` builder
+* old unused matrix and docs publish workflow files
+* Remove the ``xonsh`` and ``rever`` dependencies.  Neither is needed to run
+regolith, and importing ``xonsh`` alone accounted for about a third of the
+time a command took to start.
+* ``BuilderBase.bibdb`` and ``BuilderBase.bibwriter``, which nothing used.
+* Remove the unused ``appraisalbuilder.py``, an early draft of the ``annual-activity`` builder that was never registered and could not be run.
+
+
 0.10.1
 =====
 

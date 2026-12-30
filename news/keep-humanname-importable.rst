@@ -16,7 +16,7 @@
 
 **Fixed:**
 
-* The CV and resume builders write the years of an employment or education entry dated with ``begin_date`` and ``end_date``, instead of ``present - present``
+* Restore imports of ``HumanName`` on fresh pip installs by requiring ``nameparser < 3``.
 
 **Security:**
 
