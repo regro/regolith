@@ -11,7 +11,7 @@ permissions:
 jobs:
   tests-on-pr:
     uses: scikit-package/release-scripts/.github/workflows/_tests-on-pr.yml@0.3.0
-    with:
+\    with:
       project: regolith
       c_extension: false
       headless: false
