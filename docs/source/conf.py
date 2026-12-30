@@ -83,9 +83,7 @@ master_doc = "index"
 
 # General information about the project.
 project = "regolith"
-copyright = (
-    "2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-%Y"
-)
+copyright = "2015-2017 Anthony Scopatz, 2018-2025 The Trustees of Columbia University in the City of New York, 2026-%Y The Contributors to the regolith project"
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
