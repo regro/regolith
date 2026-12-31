@@ -5,11 +5,14 @@ import os
 import shlex
 import subprocess
 import tempfile
+from itertools import pairwise
 from pathlib import Path
 
 from dateutil.relativedelta import relativedelta
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
+
+from regolith.dates import find_gaps_overlaps
 
 # The fields of a budget period, in the order they are shown for editing
 PERIOD_FIELDS = ("begin_date", "end_date", "amount", "student_months", "postdoc_months", "ss_months")
@@ -230,15 +233,17 @@ def budget_from_text(text):
 
 
 def budget_notes(budget, grant_dates=None, grant_amount=None):
-    """Return the ways a good budget differs from its grant.
+    """Report differences from the grant and gaps between budget
+    periods.
 
-    These do not stop a budget being stored, since a grant may be
-    rebudgeted, but they are worth a look.
+    Each gap is reported by its first and last uncovered day, even
+    when the grant dates are unknown. These notes do not stop a
+    budget being stored, since a grant may be rebudgeted.
 
     Parameters
     ----------
     budget : list of dict
-        The budget periods, with dates as datetime.date.
+        The ordered, non-overlapping periods, with dates as datetime.date.
     grant_dates : tuple of datetime.date, optional
         The begin and end dates of the grant.
     grant_amount : float, optional
@@ -247,7 +252,7 @@ def budget_notes(budget, grant_dates=None, grant_amount=None):
     Returns
     -------
     list of str
-        The differences found.
+        The differences and gaps found.
     """
     notes = []
     amounts = [period.get("amount") for period in budget]
@@ -262,6 +267,13 @@ def budget_notes(budget, grant_dates=None, grant_amount=None):
             )
         if budget[-1]["end_date"] != grant_dates[1]:
             notes.append(f"The last period ends on {budget[-1]['end_date']}, not on the grant's {grant_dates[1]}.")
+    periods = ((period["begin_date"], period["end_date"]) for period in budget)
+    for previous, current in pairwise(periods):
+        if not find_gaps_overlaps([previous, current], overlaps_ok=True):
+            first = previous[1] + dt.timedelta(days=1)
+            last = current[0] - dt.timedelta(days=1)
+            uncovered = str(first) if first == last else f"{first} through {last}"
+            notes.append(f"No budget period covers {uncovered}.")
     return notes
 
 
