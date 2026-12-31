@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   matrix-coverage:
-    uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.0
+    uses: scikit-package/release-scripts/.github/workflows/_matrix-and-codecov.yml@0.3.1
     with:
       project: regolith
       c_extension: false
